@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" data-theme="noor" data-mode="auto">
+<head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#0F6B4E"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Manzil Numa">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F0">
+<title>نام کا آئینہ</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,800&display=swap");
+/*!
+ * ============================================================================
+ *  NOOR DESIGN SYSTEM · v1.0
+ *  Sacred-geometry, premium, bilingual (Urdu RTL / English LTR) UI kit.
+ *  Extracted from "Hum Aahangi ka Aaina" and cleaned up into a reusable form.
+ * ============================================================================
+ *
+ *  QUICK START
+ *  -----------
+ *  <html lang="ur" dir="rtl" data-theme="noor" data-mode="auto">
+ *  <head>
+ *    <link rel="stylesheet" href="noor.css">
+ *    <script src="noor.js" defer></script>
+ *  </head>
+ *  <body class="n-body">
+ *    <div class="n-wrap"> ... components ... </div>
+ *  </body>
+ *
+ *  ATTRIBUTES ON <html>
+ *    data-theme="noor"            required, activates the system
+ *    data-mode="light|dark|auto"  auto (or absent) follows the OS setting
+ *    dir="rtl|ltr" + lang         all spacing uses logical properties
+ *  CLASS ON <body>
+ *    .n-body                      base typography + background decor
+ *    .n-en                        switches to the English type scale (noor.js sets it)
+ *
+ *  RE-SKINNING FOR A NEW PRODUCT
+ *    Override only the tokens in section 1, e.g.
+ *      html[data-theme="noor"]{ --n-accent:#1d4ed8; --n-gold:#b08d3c; }
+ *    Every component reads tokens. There are no hard-coded colours below section 1.
+ *
+ *  NAMING
+ *    .n-block, .n-block__part, .n-block--variant, .is-state
+ *    Every class uses the "n-" prefix, so it is safe to drop into any app.
+ *
+ *  CONTENTS
+ *    0. Fonts            6. Buttons            12. Tables
+ *    1. Tokens           7. Forms              13. Disclosure (details)
+ *    2. Dark tokens      8. Cards & panels     14. Modal / sheet
+ *    3. Base / reset     9. Score ring & hero  15. Badges, alerts, misc
+ *    4. Layout          10. Pills & lists      16. Motion
+ *    5. Header & ayah   11. Callouts & notes   17. Utilities
+ * ========================================================================== */
+
+/* ============================== 0. FONTS ================================= */
+
+
+/* ============================== 1. TOKENS ================================ */
+html[data-theme="noor"]{
+  /* --- Surfaces --- */
+  --n-bg:          #FAF7F0;   /* page */
+  --n-surface:     #FFFFFF;   /* cards, panels */
+  --n-surface-2:   #FFFCF6;   /* inputs, modal, ghost buttons */
+  --n-soft:        #F7F0DC;   /* chips, table heads, segmented */
+  --n-soft-2:      #F3E9D2;   /* callouts, inner dividers */
+
+  /* --- Text --- */
+  --n-ink:         #1E2E2C;
+  --n-muted:       #6B7A78;
+  --n-heading:     #0B5D4D;   /* h1/h2/h3 colour */
+
+  /* --- Lines --- */
+  --n-line:        #E8DFC8;
+  --n-line-soft:   #F3E9D2;
+
+  /* --- Brand --- */
+  --n-accent:      #0B5D4D;   /* deep emerald */
+  --n-accent-ink:  #FFFFFF;   /* text on accent */
+  --n-gold:        #C19A3F;   /* ornamental borders, rules */
+  --n-gold-text:   #C19A3F;   /* gold used as text (kickers) */
+  --n-err:         #B94A3A;
+  --n-ok:          #0FAE8A;
+
+  /* --- Score tiers (excellent → difficult) --- */
+  --n-t0:#0FAE8A; --n-t1:#C19A3F; --n-t2:#8FA3A0; --n-t3:#B94A3A; --n-flame:#C2410C; --n-water:#1D6FA5; --n-night:#14201E;
+  --n-ring-track:  #E8DFC8;
+
+  /* --- Interaction tints --- */
+  --n-hover:       rgba(11,93,77,.08);
+  --n-focus:       rgba(11,93,77,.15);
+  --n-selected:    rgba(11,93,77,.12);
+  --n-overlay:     rgba(10,18,28,.55);
+
+  /* --- Decorative --- */
+  --n-glow-gold:   rgba(193,154,63,.10);
+  --n-glow-accent: rgba(11,93,77,.07);
+  --n-rays:        rgba(193,154,63,.12);
+
+  /* --- Shadows --- */
+  --n-shadow-sm:   0 1px 2px rgba(30,46,44,.06), 0 12px 30px rgba(30,46,44,.08);
+  --n-shadow-md:   0 16px 36px rgba(30,46,44,.10);
+  --n-shadow-btn:  0 10px 24px rgba(11,93,77,.22);
+  --n-shadow-lg:   0 16px 40px rgba(0,0,0,.25);
+  --n-shadow-ring: 0 0 0 6px var(--n-soft-2), 0 0 0 7px var(--n-gold), 0 14px 30px rgba(0,0,0,.12);
+
+  /* --- Radius --- */
+  --n-r-sm:8px; --n-r-md:12px; --n-r-lg:16px; --n-r-xl:20px; --n-r-2xl:24px; --n-r-pill:999px;
+
+  /* --- Spacing (4-based) --- */
+  --n-s1:4px; --n-s2:8px; --n-s3:12px; --n-s4:16px; --n-s5:20px; --n-s6:24px; --n-s7:28px; --n-s8:40px;
+
+  /* --- Type --- */
+  --n-font-ur:  "Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
+  --n-font-ar:  "Noto Naskh Arabic","Amiri",Tahoma,serif;
+  --n-font-en:  Fraunces,Georgia,"Times New Roman",serif;
+  --n-font-ui:  system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --n-fs-base:17px;  --n-lh-base:2;      /* Urdu Nastaliq needs tall lines */
+  --n-fs-base-en:16px; --n-lh-base-en:1.6;
+
+  /* --- Controls --- */
+  --n-control-h: 52px;
+  --n-tap: 48px;           /* minimum tap target */
+  --n-maxw: 1080px;
+
+  /* --- Motion --- */
+  --n-ease: ease;
+  --n-dur-fast:.15s; --n-dur:.32s; --n-dur-rise:.42s;
+
+  color-scheme: light;
+}
+
+/* ============================ 2. DARK TOKENS ============================= */
+html[data-theme="noor"][data-mode="dark"]{
+  --n-bg:#0F1B19; --n-surface:#1A2B28; --n-surface-2:#0F1B19; --n-soft:#22332F; --n-soft-2:#22332F;
+  --n-ink:#F2EFE6; --n-muted:#A8B5B0; --n-heading:#2DD4BF;
+  --n-line:#2E3F3B; --n-line-soft:#2E3F3B;
+  --n-accent:#2DD4BF; --n-accent-ink:#062A26; --n-gold:#C19A3F; --n-gold-text:#E8C76A;
+  --n-err:#F87171; --n-ok:#2DD4BF;
+  --n-t0:#2DD4BF; --n-t1:#E8C76A; --n-t2:#94A3B8; --n-t3:#F87171; --n-flame:#FDBA74; --n-water:#5AA9E6; --n-night:#050A09; --n-ring-track:#2E3F3B;
+  --n-hover:rgba(45,212,191,.12); --n-focus:rgba(45,212,191,.18); --n-selected:rgba(45,212,191,.14);
+  --n-glow-gold:rgba(193,154,63,.14); --n-glow-accent:rgba(45,212,191,.10); --n-rays:rgba(232,199,106,.11);
+  --n-shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 12px 30px rgba(0,0,0,.35);
+  --n-shadow-md:0 16px 36px rgba(0,0,0,.40);
+  --n-shadow-btn:0 10px 24px rgba(45,212,191,.18);
+  --n-shadow-ring:0 0 0 6px var(--n-soft), 0 0 0 7px var(--n-gold), 0 14px 30px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="noor"]:not([data-mode="light"]):not([data-mode="dark"]),
+  html[data-theme="noor"][data-mode="auto"]{
+    --n-bg:#0F1B19; --n-surface:#1A2B28; --n-surface-2:#0F1B19; --n-soft:#22332F; --n-soft-2:#22332F;
+    --n-ink:#F2EFE6; --n-muted:#A8B5B0; --n-heading:#2DD4BF;
+    --n-line:#2E3F3B; --n-line-soft:#2E3F3B;
+    --n-accent:#2DD4BF; --n-accent-ink:#062A26; --n-gold:#C19A3F; --n-gold-text:#E8C76A;
+    --n-err:#F87171; --n-ok:#2DD4BF;
+    --n-t0:#2DD4BF; --n-t1:#E8C76A; --n-t2:#94A3B8; --n-t3:#F87171; --n-flame:#FDBA74; --n-water:#5AA9E6; --n-night:#050A09; --n-ring-track:#2E3F3B;
+    --n-hover:rgba(45,212,191,.12); --n-focus:rgba(45,212,191,.18); --n-selected:rgba(45,212,191,.14);
+    --n-glow-gold:rgba(193,154,63,.14); --n-glow-accent:rgba(45,212,191,.10); --n-rays:rgba(232,199,106,.11);
+    --n-shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 12px 30px rgba(0,0,0,.35);
+    --n-shadow-md:0 16px 36px rgba(0,0,0,.40);
+    --n-shadow-btn:0 10px 24px rgba(45,212,191,.18);
+    --n-shadow-ring:0 0 0 6px var(--n-soft), 0 0 0 7px var(--n-gold), 0 14px 30px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+
+/* ============================ 3. BASE / RESET ============================ */
+html[data-theme="noor"] *,
+html[data-theme="noor"] *::before,
+html[data-theme="noor"] *::after{box-sizing:border-box}
+html[data-theme="noor"]{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.n-body{
+  margin:0;
+  font-family:var(--n-font-ur); font-size:var(--n-fs-base); line-height:var(--n-lh-base);
+  color:var(--n-ink); background-color:var(--n-bg);
+  background-image:
+    radial-gradient(circle at 8% 0%,  var(--n-glow-gold)   0 180px, transparent 181px),
+    radial-gradient(circle at 95% 12%, var(--n-glow-accent) 0 140px, transparent 141px);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color var(--n-dur) var(--n-ease), color var(--n-dur) var(--n-ease);
+}
+.n-body.n-en, .n-en{font-family:var(--n-font-en); font-size:var(--n-fs-base-en); line-height:var(--n-lh-base-en)}
+.n-font-ui{font-family:var(--n-font-ui)}
+.n-font-ar{font-family:var(--n-font-ar)}
+
+.n-body h1,.n-body h2,.n-body h3,.n-body h4,.n-body h5{margin:0;font-weight:700}
+.n-body a{color:var(--n-accent)}
+.n-body :focus-visible{outline:2px solid var(--n-accent);outline-offset:2px}
+.n-body ::selection{background:var(--n-focus)}
+
+/* ============================== 4. LAYOUT ================================ */
+.n-wrap{
+  max-width:var(--n-maxw); margin:0 auto;
+  padding:var(--n-s2) 14px var(--n-s8);
+  padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));
+  padding-bottom:max(var(--n-s8),env(safe-area-inset-bottom));
+  transition:opacity .28s var(--n-ease), transform .28s var(--n-ease);
+  overflow-x:clip;   /* ayah rays bleed past the edge on phones; never allow a sideways wobble */
+}
+.n-wrap.is-fading{opacity:0;transform:translateY(6px)}
+.n-wrap.is-leaving{opacity:0;transform:translateY(-6px) scale(.985)}
+/* every page opens with a soft rise (fill-mode backwards so the fades above still work afterwards) */
+.n-wrap{animation:n-page-in .42s var(--n-ease) backwards}
+@keyframes n-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* phones: use more of the screen width so text is not cramped */
+@media (max-width:640px){ .n-wrap{ padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right)) } }
+
+/* Two-up grid that collapses to one column */
+.n-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:860px){ .n-grid--2{grid-template-columns:1fr 1fr;gap:18px} }
+@media (min-width:760px){ .n-grid--2-sm{grid-template-columns:1fr 1fr} }
+@media (min-width:960px){ .n-grid--3{grid-template-columns:repeat(3,1fr)} }
+.n-grid > *{min-width:0}
+
+.n-stack{display:flex;flex-direction:column;gap:var(--n-s3)}
+.n-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--n-s3)}
+.n-section{margin-top:18px}
+
+/* ========================= 5. HEADER & AYAH ============================= */
+.n-header{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--n-s3);
+  padding:6px 4px 6px; margin-bottom:12px; border-bottom:1px solid var(--n-gold);
+}
+.n-brand__title{font-size:2rem;line-height:1.9;color:var(--n-heading);font-weight:800;margin:0}
+.n-brand__sub{margin:0;color:var(--n-muted);font-size:1rem;line-height:1.9}
+.n-en .n-brand__title{font-size:2.15rem;line-height:1.15}
+.n-header__actions{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+
+/* Ayah / epigraph block with gold rays */
+.n-ayah{position:relative;isolation:isolate;text-align:center;padding:2px 10px 2px;max-width:680px;margin:0 auto}
+.n-ayah > *{position:relative;z-index:1}
+.n-ayah::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;inset:-12px -22px -6px;
+  background:repeating-conic-gradient(from -90deg at 50% 110%, var(--n-rays) 0deg 5deg, transparent 5deg 12deg);
+  -webkit-mask-image:radial-gradient(ellipse 72% 92% at 50% 55%, #000 38%, transparent 78%);
+          mask-image:radial-gradient(ellipse 72% 92% at 50% 55%, #000 38%, transparent 78%);
+}
+.n-ayah--plain::before{display:none}
+.n-ayah__ar{font-family:var(--n-font-ar);font-size:1.14rem;line-height:1.85;color:var(--n-heading);direction:rtl;margin:0}
+.n-ayah__tr{font-size:.84rem;line-height:1.75;color:var(--n-muted);margin:1px 0 0}
+.n-ayah__ref{font-family:var(--n-font-ui);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n-gold);font-weight:700;margin:2px 0 0}
+.n-ayah__rule{width:36px;height:1px;background:var(--n-gold);margin:6px auto 0;opacity:.65}
+/* back link row: slimmer than a full 48px tap row */
+.n-wrap > .n-btn--link:first-child{min-height:38px;display:inline-flex;align-items:center}
+
+/* Ornamental divider (gold hairline with centre diamond) */
+.n-divider{display:flex;align-items:center;gap:10px;color:var(--n-gold);margin:var(--n-s5) 0}
+.n-divider::before,.n-divider::after{content:"";flex:1;height:1px;background:var(--n-gold);opacity:.6}
+.n-divider > span{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--n-gold)}
+
+@media (max-width:640px){
+  .n-ayah{padding:8px 8px 0}
+  .n-ayah__ar{font-size:1.05rem;line-height:1.8}
+  .n-brand__title{font-size:1.5rem}
+  .n-header__actions{gap:0}
+}
+
+/* ============================== 6. BUTTONS =============================== */
+.n-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--n-s2);
+  min-height:58px;padding:var(--n-s2) var(--n-s6);
+  border:1px solid var(--n-gold);border-radius:var(--n-r-pill);
+  background:var(--n-accent);color:var(--n-accent-ink);
+  font:inherit;font-size:1.12rem;font-weight:700;cursor:pointer;text-decoration:none;
+  box-shadow:var(--n-shadow-btn);
+  transition:transform var(--n-dur-fast) var(--n-ease), filter .2s var(--n-ease), background-color var(--n-dur) var(--n-ease), color var(--n-dur) var(--n-ease);
+}
+.n-btn:hover{filter:brightness(1.06)}
+.n-btn:active{transform:translateY(1px)}
+.n-btn:disabled,.n-btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;filter:none;transform:none}
+.n-btn--block{width:100%}
+.n-btn--sm{min-height:var(--n-tap);font-size:.95rem;padding:var(--n-s2) var(--n-s4)}
+
+.n-btn--ghost{
+  background:var(--n-surface-2);color:var(--n-heading);border-color:var(--n-gold);
+  box-shadow:none;font-size:.95rem;min-height:var(--n-tap);padding:var(--n-s2) var(--n-s4);
+}
+.n-btn--link{
+  background:none;border:none;box-shadow:none;color:var(--n-muted);
+  text-decoration:underline;font-size:.95rem;font-weight:400;min-height:var(--n-tap);padding:0 var(--n-s2);
+}
+.n-btn--danger{background:var(--n-err);border-color:var(--n-err);box-shadow:none}
+
+/* Round icon button (dark-mode toggle etc.) */
+.n-icon-btn{
+  width:40px;height:40px;padding:0;margin:0;display:grid;place-items:center;
+  background:transparent;border:none;border-radius:50%;
+  font-size:1.25rem;line-height:1;color:var(--n-ink);cursor:pointer;
+  transition:transform var(--n-dur) var(--n-ease), background-color var(--n-dur) var(--n-ease);
+}
+.n-icon-btn:hover{background:var(--n-hover)}
+.n-icon-btn.is-spinning{transform:rotate(180deg)}
+
+/* Text toggle (language switch) */
+.n-text-btn{
+  background:transparent;border:none;border-radius:var(--n-r-pill);
+  min-height:40px;padding:8px 10px;font:inherit;font-size:.92rem;font-weight:700;
+  color:var(--n-heading);cursor:pointer;
+}
+.n-text-btn:hover{background:var(--n-hover)}
+
+.n-actions{margin:18px 0 6px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.n-actions--sticky{position:sticky;bottom:0;background:var(--n-bg);padding:8px 0;z-index:5}
+
+/* =============================== 7. FORMS ================================ */
+.n-field{margin-bottom:14px}
+.n-label{display:block;margin-bottom:6px;font-size:.95rem;font-weight:700;line-height:1.7;color:var(--n-ink)}
+.n-input,.n-select,.n-textarea{
+  width:100%;min-height:var(--n-control-h);padding:10px 12px;
+  font:inherit;font-size:16px;line-height:1.6;   /* 16px stops iOS zoom */
+  color:var(--n-ink);background:var(--n-surface-2);
+  border:1px solid var(--n-line);border-radius:var(--n-r-md);
+  outline:none;-webkit-appearance:none;appearance:none;
+  transition:border-color var(--n-dur) var(--n-ease), box-shadow var(--n-dur) var(--n-ease), background-color var(--n-dur) var(--n-ease);
+}
+.n-textarea{min-height:120px;resize:vertical}
+.n-select{
+  padding-inline-end:36px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--n-muted) 50%),linear-gradient(135deg,var(--n-muted) 50%,transparent 50%);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  background-position:calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+}
+[dir="rtl"] .n-select{background-position:18px 50%, 13px 50%}
+.n-input:focus,.n-select:focus,.n-textarea:focus{border-color:var(--n-accent);box-shadow:0 0 0 3px var(--n-focus)}
+.n-input[aria-invalid="true"],.n-select[aria-invalid="true"],.n-textarea[aria-invalid="true"]{border-color:var(--n-err)}
+.n-input::placeholder,.n-textarea::placeholder{color:var(--n-muted);opacity:.8}
+html[data-mode="dark"] .n-input::-webkit-calendar-picker-indicator{filter:invert(1)}
+
+.n-hint{margin:4px 0 0;font-size:.8rem;line-height:1.7;color:var(--n-muted)}
+.n-error{margin:6px 0 0;font-size:.86rem;line-height:1.7;color:var(--n-err)}
+.n-hint[hidden],.n-error[hidden]{display:none}
+
+/* Segmented control — buttons use aria-pressed */
+.n-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--n-s2)}
+.n-seg__btn{
+  min-height:var(--n-tap);padding:8px 12px;border-radius:var(--n-r-md);
+  border:1px solid var(--n-line);background:var(--n-soft);color:var(--n-ink);
+  font:inherit;font-size:16px;cursor:pointer;
+  transition:background-color var(--n-dur) var(--n-ease), color var(--n-dur) var(--n-ease), border-color var(--n-dur) var(--n-ease);
+}
+.n-seg__btn[aria-pressed="true"]{background:var(--n-accent);color:var(--n-accent-ink);border-color:var(--n-accent);font-weight:700}
+
+/* Checkbox / radio, styled natively */
+.n-check{display:flex;align-items:center;gap:10px;min-height:var(--n-tap);cursor:pointer}
+.n-check input{width:20px;height:20px;accent-color:var(--n-accent);margin:0}
+
+/* =========================== 8. CARDS & PANELS =========================== */
+.n-card{
+  position:relative;overflow:hidden;
+  background:var(--n-surface);border:1px solid var(--n-line);border-top:3px solid var(--n-gold);
+  border-radius:var(--n-r-xl);padding:var(--n-s6);box-shadow:var(--n-shadow-sm);
+  transition:background-color var(--n-dur) var(--n-ease), border-color var(--n-dur) var(--n-ease);
+}
+.n-card--flat{border-top-width:1px;border-top-color:var(--n-line)}
+.n-card__title{
+  font-size:1.25rem;line-height:1.8;color:var(--n-heading);font-weight:700;
+  margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--n-line-soft);
+}
+
+/* Panel: lighter card used in result columns */
+.n-panel{
+  background:var(--n-surface);border:1px solid var(--n-line);border-radius:var(--n-r-xl);
+  padding:18px var(--n-s5);box-shadow:var(--n-shadow-sm);
+}
+.n-panel__title{
+  font-size:1.08rem;line-height:1.8;color:var(--n-heading);font-weight:700;
+  margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--n-line-soft);
+}
+@media (max-width:640px){ .n-card{padding:14px} .n-panel{padding:12px 14px} .n-section{margin-top:12px} .n-card__title{margin-bottom:10px;padding-bottom:8px} }
+
+/* ======================== 9. SCORE RING & HERO ========================== */
+.n-hero{
+  display:flex;flex-direction:column;align-items:center;gap:var(--n-s4);
+  background:linear-gradient(180deg,var(--n-surface) 0%,var(--n-surface-2) 100%);
+  border:1px solid var(--n-gold);border-radius:var(--n-r-2xl);padding:var(--n-s7);box-shadow:var(--n-shadow-md);
+}
+@media (min-width:700px){ .n-hero{flex-direction:row;justify-content:space-around} }
+@media (max-width:640px){ .n-hero{padding:18px} }
+
+/* Usage: <div class="n-score n-tier-0" style="--p:84"> — p = 0..100 */
+.n-score{
+  --p:0; --tier:var(--n-t0); --size:190px; --hole:79%;
+  width:var(--size);height:var(--size);flex:0 0 auto;border-radius:50%;
+  background:conic-gradient(var(--tier) calc(var(--p) * 1%), var(--n-ring-track) 0);
+  display:grid;place-items:center;box-shadow:var(--n-shadow-ring);
+  transition:transform .25s var(--n-ease);
+}
+.n-score:hover{transform:scale(1.02)}
+.n-score--sm{--size:120px}
+@media (max-width:640px){ .n-score{--size:150px} .n-score--sm{--size:110px} }
+.n-score__inner{
+  width:var(--hole);height:var(--hole);border-radius:50%;background:var(--n-surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.n-score__num{font-family:var(--n-font-ui);font-size:calc(var(--size) * .153);font-weight:800;line-height:1;color:var(--tier);font-variant-numeric:tabular-nums}
+.n-score__of{font-family:var(--n-font-ui);font-size:.8rem;color:var(--n-muted);margin-top:8px;line-height:1}
+
+.n-tier-0{--tier:var(--n-t0)} .n-tier-1{--tier:var(--n-t1)} .n-tier-2{--tier:var(--n-t2)} .n-tier-3{--tier:var(--n-t3)}
+.n-tier-text{color:var(--tier)}
+
+.n-verdict{text-align:center}
+.n-verdict__label{font-size:1.25rem;font-weight:800;line-height:1.9;color:var(--tier,var(--n-heading))}
+.n-verdict__text{margin:6px 0 0;font-size:1rem;line-height:1.9}
+.n-en .n-verdict__label{line-height:1.4}
+
+/* Linear meter, same tier logic */
+.n-meter{--p:0;--tier:var(--n-t0);height:10px;border-radius:var(--n-r-pill);background:var(--n-ring-track);overflow:hidden}
+.n-meter > span{display:block;height:100%;width:calc(var(--p) * 1%);background:var(--tier);border-radius:inherit;transition:width .6s var(--n-ease)}
+.n-meter.n-tier-0{--tier:var(--n-t0)} .n-meter.n-tier-1{--tier:var(--n-t1)} .n-meter.n-tier-2{--tier:var(--n-t2)} .n-meter.n-tier-3{--tier:var(--n-t3)}
+
+/* ======================== 10. PILLS, KICKERS, LISTS ====================== */
+.n-list{margin:0;padding-inline-start:18px}
+.n-list > li{margin-bottom:12px;line-height:1.9;font-size:.94rem;position:relative}
+.n-en .n-list > li{line-height:1.6}
+.n-list--plain{list-style:none;padding:0}
+
+.n-kicker{display:block;font-size:.8rem;line-height:1.7;font-weight:800;letter-spacing:.02em;color:var(--n-gold-text)}
+
+.n-pill{
+  display:inline-block;margin-top:4px;padding:0 8px;
+  font-size:.8rem;line-height:1.9;font-variant-numeric:tabular-nums;color:var(--n-accent);
+  background:var(--n-soft);border:1px solid var(--n-line);border-radius:var(--n-r-sm);
+}
+button.n-pill,.n-pill--button{
+  font:inherit;font-size:.8rem;line-height:1.9;cursor:pointer;text-align:start;
+  padding:2px 10px;border-width:1.5px;
+}
+button.n-pill:hover,.n-pill--button:hover{border-color:var(--n-accent);box-shadow:0 0 0 3px var(--n-focus)}
+.n-pill__strong{font-weight:800;font-size:1.15em;color:var(--n-ink);padding:0 2px}
+.n-pill__hint{font-size:.75rem;color:var(--n-muted);margin-inline-start:6px}
+
+/* Key-value list (calculation breakdowns) */
+.n-kv{margin:6px 0 14px;padding-inline-start:18px;font-size:.88rem;line-height:1.9}
+.n-en .n-kv{line-height:1.6}
+
+/* ========================= 11. CALLOUTS & NOTES ========================== */
+.n-callout{
+  margin:12px 0 0;padding:16px 18px;border-radius:var(--n-r-lg);
+  background:var(--n-soft-2);border:1px solid var(--n-line);
+  font-size:1.02rem;line-height:1.9;
+}
+.n-en .n-callout{line-height:1.6}
+.n-note{margin:10px 0 0;font-size:.84rem;line-height:1.8;color:var(--n-muted)}
+.n-tiny{font-size:.78rem;line-height:1.8;color:var(--n-muted)}
+
+/* ============================== 12. TABLES =============================== */
+.n-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.n-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:8px 0 12px}
+.n-table th,.n-table td{border:1px solid var(--n-line);padding:6px 8px;text-align:start;line-height:1.7}
+.n-table th{background:var(--n-soft);color:var(--n-ink);font-weight:700}
+.n-table .is-num{text-align:center;font-variant-numeric:tabular-nums}
+.n-table tfoot td{background:var(--n-soft);font-weight:700}
+.n-table tr.is-current{background:var(--n-selected)}
+.n-table tr.is-current td{border-color:var(--n-accent)}
+.n-table--wide{min-width:460px}
+.n-table--center th,.n-table--center td{text-align:center}
+.n-table .is-letter{font-size:1.05rem;font-weight:700}
+
+/* ========================= 13. DISCLOSURE ================================ */
+.n-details{margin-top:14px;background:var(--n-surface);border:1px solid var(--n-line);border-radius:var(--n-r-xl);box-shadow:var(--n-shadow-sm)}
+.n-details > summary{
+  display:flex;align-items:center;gap:8px;min-height:var(--n-tap);padding:14px 16px;
+  font-weight:700;font-size:1.05rem;line-height:1.8;color:var(--n-heading);
+  cursor:pointer;list-style:none;border-radius:var(--n-r-xl);transition:background-color .2s var(--n-ease);
+}
+.n-details > summary::-webkit-details-marker{display:none}
+.n-details > summary::before{content:"▸";font-size:.9rem;transition:transform .2s var(--n-ease)}
+[dir="rtl"] .n-details > summary::before{content:"◂"}
+.n-details[open] > summary::before{transform:rotate(90deg)}
+[dir="rtl"] .n-details[open] > summary::before{transform:rotate(-90deg)}
+.n-details > summary:hover{background:var(--n-soft)}
+.n-details__body{padding:0 16px 16px;border-top:1px solid var(--n-line);animation:n-fade .28s var(--n-ease) both}
+.n-details__body h4{margin:18px 0 6px;font-size:1rem;line-height:1.8}
+.n-details__body h5{margin:12px 0 4px;font-size:.9rem;line-height:1.7;color:var(--n-muted)}
+.n-en .n-details > summary{line-height:1.4}
+
+/* =========================== 14. MODAL / SHEET =========================== */
+/* Bottom sheet on mobile, centred dialog from 700px */
+.n-modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;padding:16px;background:var(--n-overlay)}
+.n-modal.is-open{display:flex;animation:n-fade .2s var(--n-ease) both}
+.n-modal__box{
+  width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:18px;
+  background:var(--n-surface-2);color:var(--n-ink);
+  border:1px solid var(--n-gold);border-radius:22px 22px 16px 16px;box-shadow:var(--n-shadow-lg);
+}
+.n-modal.is-open .n-modal__box{animation:n-modal-up .26s var(--n-ease) both}
+.n-modal--wide .n-modal__box{max-width:860px}
+@media (min-width:700px){ .n-modal{align-items:center} .n-modal__box{border-radius:22px;padding:20px} }
+.n-modal__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.n-modal__title{margin:0;font-size:1.15rem;line-height:1.7;color:var(--n-heading)}
+.n-modal__intro{margin:4px 0 0;font-size:.9rem;line-height:1.8;color:var(--n-muted)}
+.n-modal__close{
+  flex:0 0 auto;min-width:44px;min-height:44px;border-radius:var(--n-r-md);
+  border:1px solid var(--n-line);background:var(--n-soft);color:var(--n-ink);font:inherit;cursor:pointer;
+}
+.n-lock{overflow:hidden}
+
+/* ======================= 15. BADGES, ALERTS, MISC ======================== */
+.n-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:0 10px;min-height:24px;
+  font-family:var(--n-font-ui);font-size:.75rem;font-weight:700;line-height:1;
+  border-radius:var(--n-r-pill);background:var(--n-soft);color:var(--n-heading);border:1px solid var(--n-line);
+}
+.n-badge--gold{background:transparent;color:var(--n-gold-text);border-color:var(--n-gold)}
+.n-badge--tier{background:transparent;color:var(--tier);border-color:var(--tier)}
+
+.n-alert{padding:12px 16px;border-radius:var(--n-r-md);border:1px solid var(--n-line);border-inline-start:4px solid var(--n-accent);background:var(--n-surface);font-size:.94rem}
+.n-alert--error{border-inline-start-color:var(--n-err);color:var(--n-ink)}
+.n-alert--gold{border-inline-start-color:var(--n-gold)}
+
+/* Toast (noor.js: Noor.toast("…")) */
+.n-toast-host{position:fixed;inset-inline:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.n-toast{pointer-events:auto;padding:10px 18px;border-radius:var(--n-r-pill);background:var(--n-ink);color:var(--n-bg);font-size:.92rem;box-shadow:var(--n-shadow-lg);animation:n-rise .3s var(--n-ease) both}
+
+/* Skeleton loader */
+.n-skeleton{border-radius:var(--n-r-md);background:linear-gradient(90deg,var(--n-soft) 25%,var(--n-soft-2) 50%,var(--n-soft) 75%);background-size:200% 100%;animation:n-shimmer 1.4s linear infinite;min-height:1em}
+
+/* =============================== 16. MOTION ============================== */
+@keyframes n-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes n-fade{from{opacity:0}to{opacity:1}}
+@keyframes n-modal-up{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes n-shimmer{to{background-position:-200% 0}}
+.n-rise{animation:n-rise var(--n-dur-rise) var(--n-ease) both}
+.n-fade-in{animation:n-fade .4s var(--n-ease) both}
+.n-delay-1{animation-delay:.08s} .n-delay-2{animation-delay:.14s} .n-delay-3{animation-delay:.2s}
+
+/* Smooth light/dark crossfade on themed surfaces */
+.n-card,.n-panel,.n-details,.n-hero,.n-callout,.n-pill,.n-modal__box,.n-badge{
+  transition:background-color var(--n-dur) var(--n-ease), color var(--n-dur) var(--n-ease), border-color var(--n-dur) var(--n-ease), box-shadow var(--n-dur) var(--n-ease);
+}
+
+@media (prefers-reduced-motion: reduce){
+  html[data-theme="noor"] *,html[data-theme="noor"] *::before,html[data-theme="noor"] *::after{
+    animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;
+  }
+}
+
+/* ============================== 17. UTILITIES ============================ */
+.n-muted{color:var(--n-muted)}
+.n-heading{color:var(--n-heading)}
+.n-gold{color:var(--n-gold-text)}
+.n-center{text-align:center}
+.n-num{font-variant-numeric:tabular-nums}
+.n-ltr{direction:ltr;unicode-bidi:isolate}
+.n-mt-0{margin-top:0} .n-mt-2{margin-top:var(--n-s2)} .n-mt-4{margin-top:var(--n-s4)} .n-mt-6{margin-top:var(--n-s6)}
+.n-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ============================ 18. STAT TILES & ELEMENT METERS ============== */
+.n-stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
+.n-stat{background:var(--n-surface);border:1px solid var(--n-line);border-radius:var(--n-r-lg);padding:12px;text-align:center}
+.n-stat__num{font-size:1.6rem;font-weight:800;display:block;line-height:1.4}
+.n-stat__label{font-size:.8rem;color:var(--n-muted);display:block}
+.n-bar-row{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+/* Element colours for .n-meter: add one of these next to .n-meter */
+.n-meter-fire{--tier:#C2410C} .n-meter-earth{--tier:#8A6D3B} .n-meter-air{--tier:#0B5D4D} .n-meter-water{--tier:#1D6FA5}
+html[data-mode="dark"] .n-meter-fire{--tier:#F07A3A} html[data-mode="dark"] .n-meter-earth{--tier:#C4A05A} html[data-mode="dark"] .n-meter-air{--tier:#2DD4BF} html[data-mode="dark"] .n-meter-water{--tier:#5AA9E6}
+@media (max-width:640px){ .n-stat-grid{grid-template-columns:1fr 1fr} .n-stat-grid .n-stat:last-child{grid-column:1 / -1} }
+
+
+/* 19. Fit rows (slim score rows with a tier stripe, number, title, description and bar) */
+.n-fitlist{display:grid;gap:10px}
+.n-fitrow{--tier:var(--n-t2);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 14px;background:var(--n-surface);border:1px solid var(--n-line);border-inline-start:6px solid var(--tier);border-radius:var(--n-r-lg)}
+.n-fitrow.n-tier-0{--tier:var(--n-t0)} .n-fitrow.n-tier-1{--tier:var(--n-t1)} .n-fitrow.n-tier-2{--tier:var(--n-t2)} .n-fitrow.n-tier-3{--tier:var(--n-t3)}
+.n-fitrow--na{--tier:var(--n-line) !important}
+.n-fitrow__num{font-size:1.7rem;font-weight:800;line-height:1.4;min-width:2.2ch;text-align:center;color:var(--tier)}
+.n-fitrow__title{margin:0;font-size:1rem;line-height:1.6;color:var(--n-heading)}
+.n-fitrow__desc{margin:0 0 8px;font-size:.84rem;line-height:1.75;color:var(--n-muted)}
+.n-fitrow__desc b{color:var(--n-ink)}
+.n-fitrow__main{min-width:0}
+</style>
+<style>
+/* Tool-only styles (Name). Colours only via var(--n-*). */
+.elemLetters { font-size:.82rem; color:var(--n-muted); line-height:1.9; margin-top:4px; min-height:22px; word-spacing:2px; }
+</style>
+<script>
+/*!
+ * NOOR DESIGN SYSTEM · noor.js v1.0
+ * Small, dependency-free behaviours that go with noor.css.
+ *
+ *   Noor.theme   light / dark / auto (follows the OS), remembered per browser
+ *   Noor.i18n    Urdu ⇄ English with a crossfade, flips dir + fonts, [data-i18n]
+ *   Noor.modal   accessible dialog / bottom sheet (focus trap, Esc, returns focus)
+ *   Noor.seg     segmented controls (aria-pressed) that fire "n:change"
+ *   Noor.field   show / clear field errors with proper aria wiring
+ *   Noor.urdu    Urdu-only input filter that works with phone IMEs
+ *   Noor.score   animated score ring + tier helper
+ *   Noor.toast   brief message at the bottom of the screen
+ *
+ * Declarative hooks (auto-wired on load, no JS needed):
+ *   <button data-noor-mode-toggle>            dark/light toggle (shows 🌙 / ☀️)
+ *   <button data-noor-lang-toggle>            language toggle (needs Noor.i18n.init)
+ *   <button data-noor-open="modalId">         opens .n-modal#modalId
+ *   <button data-noor-close>                  closes the modal it sits in
+ *   <div class="n-seg" data-noor-seg>         segmented group
+ *   <input data-noor-urdu data-noor-hint="id">  Urdu-only field (hint shown on rejection)
+ *   <div class="n-score" data-noor-score="84">  animates on load
+ */
+(function (global) {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function emit(el, name, detail) { el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail })); }
+  var reduceMotion = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------ THEME ------------------------------ */
+  var theme = {
+    key: 'noor-mode',
+    mq: global.matchMedia ? global.matchMedia('(prefers-color-scheme: dark)') : null,
+    /** Resolved mode actually on screen: 'light' | 'dark' */
+    current: function () {
+      var m = root.getAttribute('data-mode') || 'auto';
+      if (m === 'auto') return (theme.mq && theme.mq.matches) ? 'dark' : 'light';
+      return m;
+    },
+    /** mode: 'light' | 'dark' | 'auto' */
+    set: function (mode, persist) {
+      root.setAttribute('data-mode', mode);
+      if (persist !== false) store(theme.key, mode);
+      theme.sync();
+      emit(root, 'n:theme', { mode: mode, resolved: theme.current() });
+    },
+    toggle: function () { theme.set(theme.current() === 'dark' ? 'light' : 'dark'); },
+    sync: function () {
+      var dark = theme.current() === 'dark';
+      $$('[data-noor-mode-toggle]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(dark));
+        if (!b.hasAttribute('data-noor-keep-label')) b.textContent = dark ? '☀️' : '🌙';
+      });
+      var meta = $('meta[name="theme-color"]');
+      if (!meta) { meta = doc.createElement('meta'); meta.name = 'theme-color'; doc.head.appendChild(meta); }
+      meta.content = getComputedStyle(root).getPropertyValue('--n-bg').trim() || (dark ? '#0F1B19' : '#FAF7F0');
+    },
+    init: function () {
+      var saved = store(theme.key);
+      if (saved === 'light' || saved === 'dark' || saved === 'auto') root.setAttribute('data-mode', saved);
+      else if (!root.hasAttribute('data-mode')) root.setAttribute('data-mode', 'auto');
+      if (theme.mq) {
+        var onChange = function () { if ((root.getAttribute('data-mode') || 'auto') === 'auto') theme.sync(); };
+        theme.mq.addEventListener ? theme.mq.addEventListener('change', onChange) : theme.mq.addListener(onChange);
+      }
+      theme.sync();
+    }
+  };
+
+  /* ------------------------------ I18N ------------------------------- */
+  var i18n = {
+    strings: {}, lang: root.getAttribute('lang') || 'ur', rtl: ['ur', 'ar', 'fa', 'ps', 'sd'],
+    busy: false, queued: null, onChange: null, key: 'noor-lang',
+    /** opts: { strings:{ur:{},en:{}}, lang:'ur', remember:true, onChange:fn(lang) } */
+    init: function (opts) {
+      opts = opts || {};
+      i18n.strings = opts.strings || i18n.strings;
+      i18n.onChange = opts.onChange || null;
+      i18n.remember = opts.remember !== false;
+      var saved = i18n.remember ? store(i18n.key) : null;
+      i18n.apply(saved && i18n.strings[saved] ? saved : (opts.lang || i18n.lang), false);
+    },
+    t: function (key, vars) {
+      var s = (i18n.strings[i18n.lang] || {})[key];
+      if (s == null) return key;
+      return vars ? String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; }) : s;
+    },
+    /** Applies instantly (no fade). Used on first load. */
+    apply: function (lang, notify) {
+      i18n.lang = lang;
+      root.lang = lang;
+      root.dir = i18n.rtl.indexOf(lang) >= 0 ? 'rtl' : 'ltr';
+      if (doc.body) doc.body.classList.toggle('n-en', root.dir === 'ltr');
+      $$('[data-i18n]').forEach(function (el) {
+        var v = (i18n.strings[lang] || {})[el.getAttribute('data-i18n')];
+        if (v != null) el.textContent = v;
+      });
+      $$('[data-i18n-attr]').forEach(function (el) {   // data-i18n-attr="placeholder:key;aria-label:key2"
+        el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+          var p = pair.split(':'), v = (i18n.strings[lang] || {})[(p[1] || '').trim()];
+          if (p[0] && v != null) el.setAttribute(p[0].trim(), v);
+        });
+      });
+      $$('[data-noor-lang-toggle]').forEach(function (b) {
+        var other = b.getAttribute('data-' + lang + '-label');
+        if (other) b.textContent = other;
+      });
+      if (i18n.remember) store(i18n.key, lang);
+      if (notify !== false) {
+        if (typeof i18n.onChange === 'function') i18n.onChange(lang);
+        emit(root, 'n:lang', { lang: lang });
+      }
+    },
+    /** Crossfades to a language. Rapid calls are queued, never lost. */
+    set: function (lang) {
+      if (i18n.busy) { i18n.queued = lang; return; }
+      var wrap = $('.n-wrap');
+      if (!wrap || reduceMotion) { i18n.apply(lang); return; }
+      i18n.busy = true;
+      wrap.classList.add('is-fading');
+      setTimeout(function () {
+        i18n.apply(lang);
+        requestAnimationFrame(function () {
+          wrap.classList.remove('is-fading');
+          i18n.busy = false;
+          if (i18n.queued && i18n.queued !== i18n.lang) { var q = i18n.queued; i18n.queued = null; i18n.set(q); }
+          else i18n.queued = null;
+        });
+      }, 150);
+    },
+    toggle: function (a, b) {
+      a = a || 'ur'; b = b || 'en';
+      var target = (i18n.queued || i18n.lang) === a ? b : a;
+      i18n.set(target);
+    }
+  };
+
+  /* ------------------------------ MODAL ------------------------------ */
+  var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  var modal = {
+    stack: [],
+    open: function (el) {
+      el = typeof el === 'string' ? doc.getElementById(el) : el;
+      if (!el || el.classList.contains('is-open')) return;
+      el._returnFocus = doc.activeElement;
+      el.hidden = false;
+      el.classList.add('is-open');
+      el.setAttribute('aria-hidden', 'false');
+      doc.body.classList.add('n-lock');
+      modal.stack.push(el);
+      var first = $('[data-noor-autofocus]', el) || $('.n-modal__close', el) || $(FOCUSABLE, el);
+      if (first) setTimeout(function () { first.focus(); }, 30);
+      emit(el, 'n:open');
+    },
+    close: function (el) {
+      el = el ? (typeof el === 'string' ? doc.getElementById(el) : el) : modal.stack[modal.stack.length - 1];
+      if (!el || !el.classList.contains('is-open')) return;
+      el.classList.remove('is-open');
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+      modal.stack = modal.stack.filter(function (m) { return m !== el; });
+      if (!modal.stack.length) doc.body.classList.remove('n-lock');
+      if (el._returnFocus && el._returnFocus.focus) { try { el._returnFocus.focus(); } catch (e) {} }
+      emit(el, 'n:close');
+    },
+    _key: function (e) {
+      var top = modal.stack[modal.stack.length - 1];
+      if (!top) return;
+      if (e.key === 'Escape') { e.preventDefault(); modal.close(top); return; }
+      if (e.key !== 'Tab') return;
+      var items = $$(FOCUSABLE, top).filter(function (n) { return n.offsetParent !== null; });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+
+  /* --------------------------- SEGMENTED ---------------------------- */
+  var seg = {
+    value: function (group) { var b = $('[aria-pressed="true"]', group); return b ? b.getAttribute('data-value') : ''; },
+    set: function (group, value) {
+      $$('.n-seg__btn', group).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === value)); });
+    },
+    reset: function (group) { $$('.n-seg__btn', group).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); }
+  };
+
+  /* ----------------------------- FIELDS ----------------------------- */
+  var field = {
+    /** input: element or id; msg: text. Expects a sibling .n-error or creates one. */
+    error: function (input, msg) {
+      input = typeof input === 'string' ? doc.getElementById(input) : input;
+      if (!input) return;
+      var box = input.closest('.n-field') || input.parentNode;
+      var err = $('.n-error', box);
+      if (!err) { err = doc.createElement('p'); err.className = 'n-error'; box.appendChild(err); }
+      if (!err.id) err.id = (input.id || 'n-f' + Math.random().toString(36).slice(2)) + '-err';
+      err.textContent = msg; err.hidden = false; err.setAttribute('role', 'alert');
+      input.setAttribute('aria-invalid', 'true');
+      var ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+      if (ids.indexOf(err.id) < 0) ids.push(err.id);
+      input.setAttribute('aria-describedby', ids.join(' '));
+    },
+    clear: function (input) {
+      input = typeof input === 'string' ? doc.getElementById(input) : input;
+      if (!input) return;
+      var box = input.closest('.n-field') || input.parentNode, err = $('.n-error', box);
+      if (err) err.hidden = true;
+      input.removeAttribute('aria-invalid');
+    },
+    /** Scrolls to and focuses the first visible error on the page */
+    focusFirstError: function () {
+      var bad = $('[aria-invalid="true"]');
+      if (!bad) return;
+      try { bad.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); } catch (e) { bad.scrollIntoView(); }
+      setTimeout(function () { bad.focus({ preventScroll: true }); }, 250);
+    }
+  };
+
+  /* --------------------------- URDU INPUT --------------------------- */
+  var URDU_OK = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿ ]/;
+  var URDU_DIGIT = /[٠-٩۰-۹]/;
+  var urdu = {
+    /** Returns { text, removed } — keeps Arabic-script letters and spaces only. */
+    filter: function (v, opts) {
+      opts = opts || {};
+      var out = '', removed = false;
+      Array.from(String(v)).forEach(function (ch) {
+        if (!opts.allowDigits && URDU_DIGIT.test(ch)) { removed = true; return; }
+        if (URDU_OK.test(ch)) out += ch;
+        else if (ch === ' ') out += ' ';
+        else removed = true;
+      });
+      return { text: out, removed: removed };
+    },
+    /** Attach to an input. Waits for IME composition to finish (fixes mobile keyboards). */
+    attach: function (input, hintEl, opts) {
+      input = typeof input === 'string' ? doc.getElementById(input) : input;
+      hintEl = typeof hintEl === 'string' ? doc.getElementById(hintEl) : hintEl;
+      if (!input || input._noorUrdu) return;
+      input._noorUrdu = true;
+      var composing = false;
+      function run() {
+        var v = input.value, res = urdu.filter(v, opts);
+        if (res.text !== v) {
+          var pos = typeof input.selectionStart === 'number' ? input.selectionStart : v.length;
+          var before = urdu.filter(v.slice(0, pos), opts).text.length;
+          input.value = res.text;
+          try { input.setSelectionRange(before, before); } catch (e) {}
+        }
+        if (res.removed && hintEl) {
+          hintEl.hidden = false;
+          clearTimeout(hintEl._t);
+          hintEl._t = setTimeout(function () { hintEl.hidden = true; }, 2600);
+        }
+      }
+      input.addEventListener('compositionstart', function () { composing = true; });
+      input.addEventListener('compositionend', function () { composing = false; run(); });
+      input.addEventListener('input', function (e) { if (!composing && !e.isComposing) run(); });
+    }
+  };
+
+  /* ----------------------------- SCORE ------------------------------ */
+  var score = {
+    thresholds: [80, 65, 50],
+    /** Returns 0..3 (0 = best). Pass your own thresholds per product. */
+    tier: function (v, t) { t = t || score.thresholds; return v >= t[0] ? 0 : v >= t[1] ? 1 : v >= t[2] ? 2 : 3; },
+    /** Sets tier class + animates the ring/number from 0 to value. */
+    animate: function (ring, value, opts) {
+      ring = typeof ring === 'string' ? doc.getElementById(ring) : ring;
+      if (!ring) return;
+      opts = opts || {};
+      value = Math.max(0, Math.min(100, Math.round(+value || 0)));
+      var tier = opts.tier != null ? opts.tier : score.tier(value, opts.thresholds);
+      ring.className = ring.className.replace(/\bn-tier-\d\b/g, '').trim() + ' n-tier-' + tier;
+      var num = $('.n-score__num', ring), dur = reduceMotion ? 0 : (opts.duration || 750), start = null;
+      ring.setAttribute('role', 'img');
+      ring.setAttribute('aria-label', (opts.label || '') + ' ' + value + ' / 100');
+      if (!dur) { ring.style.setProperty('--p', value); if (num) num.textContent = value; return tier; }
+      function step(ts) {
+        if (!start) start = ts;
+        var t = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - t, 3);
+        ring.style.setProperty('--p', (e * value).toFixed(1));
+        if (num) num.textContent = String(Math.round(e * value));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      return tier;
+    }
+  };
+
+  /* ----------------------------- TOAST ------------------------------ */
+  function toast(msg, ms) {
+    var host = $('.n-toast-host');
+    if (!host) { host = doc.createElement('div'); host.className = 'n-toast-host'; host.setAttribute('aria-live', 'polite'); doc.body.appendChild(host); }
+    var t = doc.createElement('div'); t.className = 'n-toast'; t.textContent = msg; host.appendChild(t);
+    setTimeout(function () { t.style.transition = 'opacity .3s'; t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 320); }, ms || 2200);
+  }
+
+  /* ---------------------------- UTILITIES ---------------------------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (res, rej) {
+      var ta = doc.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      doc.body.appendChild(ta); ta.select();
+      try { doc.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } ta.remove();
+    });
+  }
+
+  /* --------------------------- AUTO-WIRING --------------------------- */
+  function wire() {
+    theme.init();
+    doc.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target : e.target.parentElement;
+      if (!t) return;
+      var b;
+      if ((b = t.closest('[data-noor-mode-toggle]'))) {
+        b.classList.add('is-spinning'); setTimeout(function () { b.classList.remove('is-spinning'); }, 340);
+        theme.toggle(); return;
+      }
+      if ((b = t.closest('[data-noor-lang-toggle]'))) {
+        i18n.toggle(b.getAttribute('data-langs') ? b.getAttribute('data-langs').split(',')[0] : 'ur',
+                    b.getAttribute('data-langs') ? b.getAttribute('data-langs').split(',')[1] : 'en'); return;
+      }
+      if ((b = t.closest('[data-noor-open]'))) { e.preventDefault(); modal.open(b.getAttribute('data-noor-open')); return; }
+      if ((b = t.closest('[data-noor-close]'))) { modal.close(b.closest('.n-modal')); return; }
+      if (t.classList.contains('n-modal') && t.classList.contains('is-open')) { modal.close(t); return; }
+      if ((b = t.closest('a[data-noor-nav], .n-wrap > a.n-btn--link:first-child')) && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !b.target) {
+        var href = b.getAttribute('href');
+        if (href && !/^(https?:|mailto:|#|javascript:)/i.test(href)) {
+          e.preventDefault();
+          var w = $('.n-wrap');
+          if (reduceMotion || !w) { global.location.href = href; return; }
+          w.classList.add('is-leaving');
+          setTimeout(function () { global.location.href = href; }, 230);
+          return;
+        }
+      }
+      if ((b = t.closest('[data-noor-seg] .n-seg__btn'))) {
+        var g = b.closest('[data-noor-seg]');
+        seg.set(g, b.getAttribute('data-value'));
+        emit(g, 'n:change', { value: b.getAttribute('data-value') });
+      }
+    });
+    doc.addEventListener('keydown', modal._key);
+    $$('[data-noor-urdu]').forEach(function (el) { urdu.attach(el, el.getAttribute('data-noor-hint')); });
+    $$('[data-noor-score]').forEach(function (el) { score.animate(el, el.getAttribute('data-noor-score')); });
+    $$('.n-modal').forEach(function (m) {
+      if (!m.classList.contains('is-open')) { m.hidden = true; m.setAttribute('aria-hidden', 'true'); }
+    });
+    $$('[data-noor-seg]').forEach(function (g) { if (!g.getAttribute('role')) g.setAttribute('role', 'group'); });
+  }
+
+  // Apply saved mode immediately (before paint) to avoid a light flash in dark mode
+  (function early() {
+    var s = store('noor-mode');
+    if (s === 'light' || s === 'dark' || s === 'auto') root.setAttribute('data-mode', s);
+  })();
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', wire); else wire();
+  // coming back with the browser's Back button: undo the leaving fade
+  global.addEventListener('pageshow', function () { var w = $('.n-wrap'); if (w) w.classList.remove('is-leaving'); });
+
+  global.Noor = { theme: theme, i18n: i18n, modal: modal, seg: seg, field: field, urdu: urdu, score: score, toast: toast, esc: esc, copy: copy, version: '1.0.0' };
+})(window);
+
+</script>
+</head>
+<body class="n-body">
+<div class="n-wrap">
+<a class="n-btn--link" href="index.html" data-i18n="back">← واپس</a>
+<div class="n-ayah">
+<p class="n-ayah__ar">وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا</p>
+<p class="n-ayah__tr" data-i18n="ayatTr">اور اللہ نے آدم کو سب نام سکھا دیے۔</p>
+<p class="n-ayah__ref">Surah Al-Baqarah • 2:31</p>
+<div class="n-ayah__rule"></div>
+</div>
+<header class="n-header">
+<div>
+<h1 class="n-brand__title" data-i18n="title">نام کا آئینہ</h1>
+</div>
+<div class="n-header__actions">
+<button type="button" class="n-text-btn" data-noor-lang-toggle data-ur-label="English" data-en-label="اردو">English</button>
+<button type="button" class="n-icon-btn" data-noor-mode-toggle aria-label="Toggle dark mode">🌙</button>
+</div>
+</header>
+<main>
+<section class="n-card">
+<h2 class="n-card__title" data-i18n="formTitle">نام لکھیں</h2>
+<form id="calcForm" novalidate>
+<div class="n-field">
+<label class="n-label" for="nameInput" data-i18n="nameLabel">آپ کا نام</label>
+<input class="n-input" id="nameInput" type="text" dir="rtl" autocomplete="off" data-noor-urdu data-noor-hint="nameHint" data-i18n-attr="placeholder:namePh" placeholder="اپنا نام اردو میں لکھیں">
+<p class="n-hint" id="nameHint" hidden data-i18n="onlyUrdu">صرف اردو میں لکھیں</p>
+<p class="n-error" id="nameErr" hidden></p>
+</div>
+<div class="n-grid n-grid--2">
+<div class="n-field">
+<label class="n-label" for="motherInput"><span data-i18n="motherLabel">والدہ کا نام</span> <span class="n-muted" data-i18n="optional">(اختیاری)</span></label>
+<input class="n-input" id="motherInput" type="text" dir="rtl" autocomplete="off" data-noor-urdu data-noor-hint="motherHint" data-i18n-attr="placeholder:motherPh" placeholder="والدہ کا نام اردو میں لکھیں">
+<p class="n-hint" id="motherHint" hidden data-i18n="onlyUrdu">صرف اردو میں لکھیں</p>
+</div>
+<div class="n-field">
+<label class="n-label" for="dobInput"><span data-i18n="dobLabel">تاریخ پیدائش</span> <span class="n-muted" data-i18n="optional">(اختیاری)</span></label>
+<input class="n-input" id="dobInput" type="date" min="1900-01-01">
+<p class="n-error" id="dobErr" hidden></p>
+</div>
+</div>
+<div class="n-field">
+<label class="n-label" for="timeInput"><span data-i18n="timeLabel">وقت پیدائش</span> <span class="n-muted" data-i18n="optional">(اختیاری)</span></label>
+<input class="n-input" id="timeInput" type="time">
+<p class="n-hint" data-i18n="timeHint">وقت نہ ہو تو سورج کی برج کا حساب دوپہر سے ہوگا۔</p>
+</div>
+<div class="n-actions">
+<button type="button" class="n-btn n-btn--block" id="calcBtn" data-i18n="calc">حساب کریں</button>
+<button type="button" class="n-btn n-btn--link" id="resetBtn" data-i18n="reset">دوبارہ شروع کریں</button>
+</div>
+</form>
+</section>
+<section id="result" hidden aria-live="polite" style="margin-top:18px">
+<section class="n-card n-rise" id="ownCard"></section>
+<section class="n-card n-rise n-delay-1" id="combinedCard" hidden style="margin-top:14px"></section>
+<section class="n-card n-rise n-delay-2" id="dobCard" hidden style="margin-top:14px"></section>
+<details class="n-details" id="calcDetails">
+<summary data-i18n="detailsTitle">حساب کی تفصیل دیکھیں</summary>
+<div class="n-details__body" id="detailsBody"></div>
+</details>
+</section>
+</main>
+</div>
+<script>
+/* =============================================================================
+   core.js  —  Abjad / Numerology / Astrology shared engine   (v1.0 — FROZEN)
+   -----------------------------------------------------------------------------
+   * Pure logic only: no HTML, no DOM, no UI text. Works in a browser (global
+     "AbjadCore") and in Node (module.exports) for testing.
+   * Logic is copied unchanged from Abjad_Compatibility_Calculator_4.html.
+   * ONE deliberate fix: planet-friendship between sign lords is now symmetric
+     (CONFIG.symmetricLords). The original was directional, so swapping Person 1 and
+     Person 2 changed scores by up to 3 points. Set it to false to get the old behaviour.
+   * Section 6 ("EXTRAS") holds the only new code: small generic helpers.
+   * RULE: do not edit this file. New shared logic goes in a NEW file.
+   * Element index order everywhere: 0=Fire(آگ) 1=Earth(مٹی) 2=Air(ہوا) 3=Water(پانی)
+   * Zodiac index 0..11 = Aries..Pisces. Burj number 1..12. Planet index 0..6 =
+     Saturn,Sun,Moon,Mars,Mercury,Jupiter,Venus (this equals total mod 7).
+   ============================================================================ */
+(function (root) {
+'use strict';
+
+/* ===== 1. CONFIG (tables, weights, flags) ===== */
+const CONFIG = {
+  abjad: {
+    'ا':[1,0], 'آ':[1,0], 'أ':[1,0], 'إ':[1,0], 'ٱ':[1,0], 'ء':[1,0],
+    'ب':[2,2], 'پ':[2,2],
+    'ج':[3,3], 'چ':[3,3],
+    'د':[4,1], 'ڈ':[4,1],
+    'ہ':[5,0], 'ھ':[5,0], 'ۃ':[5,0], 'ة':[5,0], 'ە':[5,0],
+    'و':[6,2], 'ؤ':[6,2],
+    'ز':[7,3], 'ژ':[7,3],
+    'ح':[8,1],
+    'ط':[9,0],
+    'ی':[10,2], 'ي':[10,2], 'ے':[10,2], 'ئ':[10,2], 'ى':[10,2],
+    'ک':[20,3], 'گ':[20,3], 'ك':[20,3], 'ڪ':[20,3],
+    'ل':[30,1],
+    'م':[40,0],
+    'ن':[50,2], 'ں':[50,2],
+    'س':[60,3],
+    'ع':[70,1],
+    'ف':[80,0],
+    'ص':[90,2],
+    'ق':[100,3],
+    'ر':[200,1], 'ڑ':[200,1],
+    'ش':[300,0],
+    'ت':[400,2], 'ٹ':[400,2],
+    'ث':[500,3],
+    'خ':[600,1],
+    'ذ':[700,0],
+    'ض':[800,2],
+    'ظ':[900,3],
+    'غ':[1000,1]
+  },
+  flags: {
+    countDoChashmiHe: true,
+    hamzaValue: 1,
+    ignoreShadda: true
+  },
+  defaultUtcOffset: 5,
+  symmetricLords: true,   // ONLY deviation from the original file: see header note
+  elementMatrix: [
+    [80, 70, 85, 25],
+    [70, 80, 25, 90],
+    [85, 25, 80, 70],
+    [25, 90, 70, 80]
+  ],
+  numberMatrix: null,
+  signRelation: [70, 45, 80, 45, 90, 40, 55],
+  coupleQuality: {1:80, 2:85, 3:80, 4:55, 5:70, 6:95, 7:65, 8:50, 9:70},
+  weights: {
+    lifePath: 18, nameNumber: 12, cross: 10, dayNumber: 8,
+    abjadElement: 15, sun: 10, moon: 13, burj: 6, couple: 8
+  },
+  nameOnlyWeights: { nameNumber: 25, combinedNumber: 20, abjadElement: 40, crossNameCombined: 15 },
+  /* Score scale: raw weighted sums run low (best pair ~79). The sum is multiplied by `scale` BEFORE the
+     penalty and the caps, so caps still bind. `maxShown` is the highest score ever displayed. */
+  scale: 1.165,
+  maxShown: 97,
+  caps: { lifePathClashMax: 69, badElementPenalty: 5 },
+  badElementPairs: [[0,3],[1,2]],
+  tiers: [80, 65, 50],
+  zodiac: ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],
+  planets: ['Saturn','Sun','Moon','Mars','Mercury','Jupiter','Venus']
+};
+
+CONFIG.numberMatrix = (function () {
+  const m = [];
+  for (let i = 0; i < 9; i++) { m.push(new Array(9).fill(55)); }
+  for (let i = 0; i < 9; i++) { m[i][i] = 90; }
+  m[0][0] = 75;
+  m[3][3] = 65;
+  m[7][7] = 65;
+  m[0][4] = 80; m[4][0] = 80; // 1-5 friendly exception
+  const strong = [[1,2],[2,7],[3,6],[6,9],[4,7]];
+  strong.forEach(function (p) { m[p[0]-1][p[1]-1] = 85; m[p[1]-1][p[0]-1] = 85; });
+  const friendly = [[1,4],[1,7],[3,9],[4,8]];
+  friendly.forEach(function (p) { m[p[0]-1][p[1]-1] = 70; m[p[1]-1][p[0]-1] = 70; });
+  const mild = [[1,6],[2,3],[2,6],[3,5],[5,6]];
+  mild.forEach(function (p) { m[p[0]-1][p[1]-1] = 40; m[p[1]-1][p[0]-1] = 40; });
+  const clash = [[1,8],[2,8],[2,9],[3,4],[4,9],[6,8],[8,9]];
+  clash.forEach(function (p) { m[p[0]-1][p[1]-1] = 25; m[p[1]-1][p[0]-1] = 25; });
+  return m;
+})();
+
+
+/* ===== 2. UTILITIES ===== */
+function norm360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+function dr(n) {
+  n = Math.abs(Math.round(n));
+  if (n === 0) return 0;
+  while (n > 9) {
+    let s = 0;
+    while (n > 0) { s += n % 10; n = Math.floor(n / 10); }
+    n = s;
+  }
+  return n;
+}
+function personalNumber(p) { return dr(p.nameNumber + p.lifePath + p.dayNumber) || 1; }
+
+/* ===== 3. URDU NORMALISATION + ABJAD ENGINE ===== */
+const URDU_VARIANTS = {
+  'ي':'ی', 'ى':'ی', 'ك':'ک', 'ڪ':'ک', 'ە':'ہ', 'ة':'ہ', 'ۃ':'ہ',
+  'أ':'ا', 'إ':'ا', 'ٱ':'ا', 'ؤ':'و'
+};
+function normalizeUrdu(s) {
+  if (!s) return '';
+  let out = '';
+  for (const ch of String(s)) {
+    const code = ch.codePointAt(0);
+    if (code >= 0x064B && code <= 0x065F) continue;
+    if (code === 0x0670 || code === 0x0640) continue;
+    if (code >= 0x0660 && code <= 0x0669) continue;
+    if (code >= 0x06F0 && code <= 0x06F9) continue;
+    if (code === 0x200C || code === 0x200D) continue;
+    if (ch === ' ' || ch === '\u00A0') continue;
+    let c = URDU_VARIANTS[ch] || ch;
+    if (!CONFIG.abjad[c]) continue;
+    if (c === 'ھ' && !CONFIG.flags.countDoChashmiHe) continue;
+    out += c;
+  }
+  return out;
+}
+const URDU_ALLOWED = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF ]/;
+const URDU_DIAC = /[\u064B-\u065F\u0670\u0640]/;
+const URDU_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/;
+function filterUrduInput(v) {
+  let out = '', removed = false;
+  for (const ch of String(v)) {
+    if (URDU_DIAC.test(ch)) continue;
+    if (URDU_DIGITS.test(ch)) { removed = true; continue; }
+    if (URDU_ALLOWED.test(ch)) { out += ch; }
+    else if (ch === '\u00A0') { out += ' '; }
+    else { removed = true; }
+  }
+  return { text: out, removed: removed };
+}
+
+/* ============================ ABJAD ENGINE ============================== */
+function abjadRows(normalized) {
+  const rows = [];
+  for (const ch of normalized) {
+    const info = CONFIG.abjad[ch];
+    if (!info) continue;
+    if (ch === 'ھ' && !CONFIG.flags.countDoChashmiHe) continue;
+    let v = info[0], e = info[1], count = 1;
+    if (ch === 'ء') v = CONFIG.flags.hamzaValue;
+    rows.push({ ch: ch, v: v, e: e, count: count });
+  }
+  return rows;
+}
+function sumRows(rows) { return rows.reduce(function (s, r) { return s + r.v; }, 0); }
+function abjadSum(str) { return sumRows(abjadRows(normalizeUrdu(str))); }
+
+/* ===== 4. ASTRONOMY + PERSON MODEL + 5. SCORING ===== */
+function julianDay(y, m, d, hoursUT) {
+  const a = Math.floor((14 - m) / 12);
+  const yy = y + 4800 - a;
+  const mm = m + 12 * a - 3;
+  const jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy +
+              Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  return jdn - 0.5 + hoursUT / 24;
+}
+const R = Math.PI / 180;
+function sunLongitude(jd) {
+  const n = jd - 2451545.0;
+  const Lsun = 280.460 + 0.9856474 * n;
+  const g = (357.528 + 0.9856003 * n) * R;
+  return norm360(Lsun + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
+}
+function moonLongitude(jd) {
+  const d = jd - 2451545.0;
+  const Lp = 218.3165 + 13.176396 * d;
+  const D  = (297.8502 + 12.190749 * d) * R;
+  const M  = (357.5291 + 0.98560028 * d) * R;
+  const Mp = (134.9634 + 13.064993 * d) * R;
+  const F  = (93.2721 + 13.229350 * d) * R;
+  const lon =
+      Lp
+    + 6.288774 * Math.sin(Mp)
+    + 1.274027 * Math.sin(2 * D - Mp)
+    + 0.658314 * Math.sin(2 * D)
+    + 0.213618 * Math.sin(2 * Mp)
+    - 0.185116 * Math.sin(M)
+    - 0.114332 * Math.sin(2 * F)
+    + 0.058793 * Math.sin(2 * D - 2 * Mp)
+    + 0.057066 * Math.sin(2 * D - M - Mp)
+    + 0.053322 * Math.sin(2 * D + Mp)
+    + 0.045758 * Math.sin(2 * D - M)
+    - 0.040923 * Math.sin(M - Mp)
+    - 0.034720 * Math.sin(D)
+    - 0.030383 * Math.sin(M + Mp);
+  return norm360(lon);
+}
+const SUN_ELEM_BY_QUARTER = [0, 1, 2, 3]; // Aries Fire, Taurus Earth, Gemini Air, Cancer Water
+function sunElement(sign) { return SUN_ELEM_BY_QUARTER[sign % 4]; }
+
+/* ============================ PERSON MODEL ============================== */
+function parseYmd(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return { y: y, m: mo, d: d };
+}
+function parseTime(s) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(s || ''));
+  if (!m) return 12;
+  return Math.min(23, +m[1]) + Math.min(59, +m[2]) / 60;
+}
+function todayStr() {
+  const d = new Date();
+  const p = function (n) { return String(n).padStart(2, '0'); };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function dominantList(arr) {
+  var m = Math.max.apply(null, arr);
+  if (m <= 0) return [];
+  var out = [];
+  for (var i = 0; i < 4; i++) if (arr[i] === m) out.push(i);
+  return out;
+}
+function expectedElementScore(profileA, profileB, matrix) {
+  let total = 0;
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) total += profileA[i] * profileB[j] * matrix[i][j];
+  }
+  return total;
+}
+function mixedElementProfile(rows) {
+  const counts = [0, 0, 0, 0];
+  const values = [0, 0, 0, 0];
+  rows.forEach(function (r) { counts[r.e] += r.count; values[r.e] += r.v; });
+  const countTotal = counts.reduce(function (a, b) { return a + b; }, 0);
+  const valueTotal = values.reduce(function (a, b) { return a + b; }, 0);
+  const countProfile = countTotal ? counts.map(function (v) { return v / countTotal; }) : [0.25, 0.25, 0.25, 0.25];
+  const valueProfile = valueTotal ? values.map(function (v) { return v / valueTotal; }) : [0.25, 0.25, 0.25, 0.25];
+  return countProfile.map(function (v, i) { return 0.5 * v + 0.5 * valueProfile[i]; });
+}
+function buildPerson(data, opts) {
+  const p = Object.assign({}, data);
+  const nameN = normalizeUrdu(data.name);
+  const motherN = normalizeUrdu(data.mother);
+  p.nameRows = abjadRows(nameN);
+  p.motherRows = abjadRows(motherN);
+  p.N = sumRows(p.nameRows);
+  p.M = sumRows(p.motherRows);
+  p.J = p.N + p.M;
+  p.nameNumber = dr(p.N) || 1;
+  p.combinedNumber = dr(p.J) || 1;
+  /* NEVER assume a birth date: with no valid date every date-based field stays null. */
+  const useDob = !(opts && opts.useDob === false);
+  const dob = useDob ? parseYmd(data.dobStr) : null;
+  p.hasDob = !!dob;
+  p.dob = dob;
+  if (dob) {
+    p.dayNumber = dr(dob.d) || 1;
+    const dd = dr(dob.d), mm = dr(dob.m), yy = dr(dob.y);
+    const sLife = dd + mm + yy;
+    p.lifePath = dr(sLife) || 1;
+    p.personal = personalNumber(p);
+    p.lifeSteps = { dd: dd, mm: mm, yy: yy, s: sLife };
+    const masters = [];
+    if ([11, 22, 33].indexOf(sLife) >= 0) masters.push(sLife);
+    if ([11, 22].indexOf(dob.d) >= 0) masters.push(dob.d);
+    if (dob.m === 11) masters.push(11);
+    p.masters = masters.filter(function (v, i, a) { return a.indexOf(v) === i; });
+  } else {
+    p.dayNumber = null; p.lifePath = null; p.personal = null; p.lifeSteps = null; p.masters = [];
+    p.nameScoreProfile = mixedElementProfile(p.nameRows);
+    p.motherScoreProfile = mixedElementProfile(p.motherRows);
+    p.scoreProfile = p.nameScoreProfile.map(function (v, i) { return 0.5 * v + 0.5 * p.motherScoreProfile[i]; });
+    p.scoreProfileDominant = dominantList(p.scoreProfile);
+  }
+  const nameCnt = [0, 0, 0, 0];
+  const nameVal = [0, 0, 0, 0];
+  p.nameRows.forEach(function (r) { nameCnt[r.e] += r.count; nameVal[r.e] += r.v; });
+  p.nameCounts = nameCnt;
+  p.nameVals = nameVal;
+  p.nameProfile = p.N
+    ? [nameVal[0]/p.N, nameVal[1]/p.N, nameVal[2]/p.N, nameVal[3]/p.N]
+    : [0.25, 0.25, 0.25, 0.25];
+  p.nameCountDominant = dominantList(nameCnt);
+  p.nameValueDominant = dominantList(nameVal);
+  const cnt = [0, 0, 0, 0];
+  const val = [0, 0, 0, 0];
+  p.nameRows.forEach(function (r) { cnt[r.e] += r.count; val[r.e] += r.v; });
+  p.motherRows.forEach(function (r) { cnt[r.e] += r.count; val[r.e] += r.v; });
+  p.counts = cnt;
+  p.vals = val;
+  p.profile = p.J ? [val[0]/p.J, val[1]/p.J, val[2]/p.J, val[3]/p.J] : [0.25, 0.25, 0.25, 0.25];
+  p.countDominant = dominantList(cnt);
+  p.valueDominant = dominantList(val);
+  p.primary = [1, 0, 2, 3][p.J % 4];
+  let burj = p.J % 12; if (burj === 0) burj = 12;
+  p.burj = burj;
+  p.planetIdx = p.J % 7;
+  if (dob) {
+    const offset = CONFIG.defaultUtcOffset;
+    const hoursLocal = data.timeStr ? parseTime(data.timeStr) : 12;
+    p.timeEstimated = !data.timeStr;
+    const jd = julianDay(dob.y, dob.m, dob.d, hoursLocal - offset);
+    const sl = sunLongitude(jd);
+    p.sunLon = sl;
+    p.sunSign = Math.floor(sl / 30) % 12;
+    if (data.timeStr) {
+      const ml = moonLongitude(jd);
+      p.moonLons = [ml];
+      p.moonSigns = [Math.floor(ml / 30) % 12];
+      p.moonAmbiguous = false;
+    } else {
+      const jd0 = julianDay(dob.y, dob.m, dob.d, 0 - offset);
+      const jd1 = julianDay(dob.y, dob.m, dob.d, (23 + 59 / 60) - offset);
+      const l0 = moonLongitude(jd0);
+      const l1 = moonLongitude(jd1);
+      const s0 = Math.floor(l0 / 30) % 12;
+      const s1 = Math.floor(l1 / 30) % 12;
+      p.moonLons = [l0, l1];
+      if (s0 !== s1) { p.moonSigns = [s0, s1]; p.moonAmbiguous = true; }
+      else { p.moonSigns = [s0]; p.moonAmbiguous = false; }
+    }
+  } else {
+    p.timeEstimated = null; p.sunLon = null; p.sunSign = null; p.moonLons = null; p.moonSigns = null; p.moonAmbiguous = null;
+  }
+  return p;
+}
+
+/* ============================== SCORING ================================= */
+function signDistance(a, b) {
+  const d = Math.abs(a - b);
+  return d > 6 ? 12 - d : d;
+}
+function isBadElementPair(a, b) {
+  return CONFIG.badElementPairs.some(function (pr) {
+    return (pr[0] === a && pr[1] === b) || (pr[0] === b && pr[1] === a);
+  });
+}
+const LORD_BY_SIGN = [3, 6, 4, 2, 1, 4, 6, 3, 5, 0, 0, 5];
+const LORD_FRIENDS = {
+  1: { f: [2,3,5], n: [4], e: [6,0] },
+  2: { f: [1,4], n: [3,5,6,0], e: [] },
+  3: { f: [1,2,5], n: [4], e: [6,0] },
+  4: { f: [1,6], n: [2,3,5,0], e: [] },
+  5: { f: [1,2,3], n: [0], e: [4,6] },
+  6: { f: [4,0], n: [3,5], e: [1,2] },
+  0: { f: [4,6], n: [5], e: [1,2,3] }
+};
+function lordFriendshipDirected(aLord, bLord) {
+  if (aLord === bLord) return 85;
+  const fr = LORD_FRIENDS[aLord];
+  if (!fr) return 55;
+  if (fr.f.indexOf(bLord) !== -1) return 80;
+  if (fr.e.indexOf(bLord) !== -1) return 30;
+  return 55;
+}
+/* Original rule is directional (A->B differs from B->A), which made score(A,B) != score(B,A).
+   With CONFIG.symmetricLords = true (default) both directions are averaged. Set false to reproduce the old file exactly. */
+function lordFriendship(aLord, bLord) {
+  if (!CONFIG.symmetricLords) return lordFriendshipDirected(aLord, bLord);
+  return (lordFriendshipDirected(aLord, bLord) + lordFriendshipDirected(bLord, aLord)) / 2;
+}
+function signScore(a, b) {
+  const dScore = CONFIG.signRelation[signDistance(a, b)];
+  const lScore = lordFriendship(LORD_BY_SIGN[a], LORD_BY_SIGN[b]);
+  return 0.6 * dScore + 0.4 * lScore;
+}
+function scorePairNameOnly(A, B) {
+  const n = CONFIG.numberMatrix;
+  const weights = CONFIG.nameOnlyWeights;
+  const k = CONFIG.scale || 1;
+  const elementScore = expectedElementScore(A.scoreProfile, B.scoreProfile, CONFIG.elementMatrix);
+  const crossParts = [
+    n[A.nameNumber - 1][B.combinedNumber - 1],
+    n[B.nameNumber - 1][A.combinedNumber - 1]
+  ];
+  const factors = [
+    { key: 'nameNumber', score: n[A.nameNumber - 1][B.nameNumber - 1], weight: weights.nameNumber },
+    { key: 'combinedNumber', score: n[A.combinedNumber - 1][B.combinedNumber - 1], weight: weights.combinedNumber },
+    { key: 'abjadElement', score: elementScore, weight: weights.abjadElement },
+    { key: 'crossNameCombined', score: (crossParts[0] + crossParts[1]) / 2, weight: weights.crossNameCombined }
+  ];
+  factors.forEach(function (f) { f.contrib = f.score * f.weight / 100 * k; f.shown = Math.min(CONFIG.maxShown, f.score * k); });
+  const total = Math.max(0, Math.min(CONFIG.maxShown, Math.round(factors.reduce(function (sum, f) { return sum + f.contrib; }, 0))));
+  return { factors: factors, crossParts: crossParts, elementalScore: elementScore, total: total };
+}
+function scorePair(A, B, nameOnly) {
+  if (nameOnly) return scorePairNameOnly(A, B);
+  const n = CONFIG.numberMatrix;
+  const k = CONFIG.scale || 1;
+  const em = CONFIG.elementMatrix;
+  const F = [];
+  function add(key, score) {
+    const w = CONFIG.weights[key];
+    F.push({ key: key, score: score, shown: Math.min(CONFIG.maxShown, score * k), weight: w, contrib: score * w / 100 * k });
+  }
+  add('lifePath', n[A.lifePath - 1][B.lifePath - 1]);
+  add('nameNumber', n[A.nameNumber - 1][B.nameNumber - 1]);
+  const crossParts = [
+    n[A.nameNumber - 1][B.lifePath - 1],
+    n[B.nameNumber - 1][A.lifePath - 1],
+    n[A.nameNumber - 1][B.dayNumber - 1],
+    n[B.nameNumber - 1][A.dayNumber - 1]
+  ];
+  add('cross', crossParts.reduce(function (x, y) { return x + y; }, 0) / 4);
+  add('dayNumber', n[A.dayNumber - 1][B.dayNumber - 1]);
+  let expected = 0;
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) {
+      expected += A.profile[i] * B.profile[j] * em[i][j];
+    }
+  }
+  add('abjadElement', expected);
+  add('sun', signScore(A.sunSign, B.sunSign));
+  let moonSum = 0, moonCnt = 0;
+  A.moonSigns.forEach(function (sa) {
+    B.moonSigns.forEach(function (sb) {
+      moonSum += signScore(sa, sb);
+      moonCnt++;
+    });
+  });
+  add('moon', moonSum / moonCnt);
+  add('burj', signScore(A.burj - 1, B.burj - 1));
+  const personalA = personalNumber(A);
+  const personalB = personalNumber(B);
+  const coupleNum = dr(personalA + personalB) || 1;
+  add('couple', CONFIG.coupleQuality[coupleNum] || 55);
+  let sum = F.reduce(function (s, f) { return s + f.contrib; }, 0);
+  const lpClash = n[A.lifePath - 1][B.lifePath - 1] === 25;
+  const nameClash = n[A.nameNumber - 1][B.nameNumber - 1] === 25;
+  const dayClash = n[A.dayNumber - 1][B.dayNumber - 1] === 25;
+  let badElem = false;
+  let penaltyPair = null;
+  (A.valueDominant || []).forEach(function (av) {
+    (B.valueDominant || []).forEach(function (bv) {
+      if (isBadElementPair(av, bv) && !badElem) { badElem = true; penaltyPair = [av, bv]; }
+    });
+  });
+  const penaltyApplied = badElem && expected < 50;
+  if (penaltyApplied) sum -= CONFIG.caps.badElementPenalty;
+  const doubleClash = lpClash && (nameClash || dayClash);
+  if (doubleClash && sum > CONFIG.caps.lifePathClashMax) {
+    sum = CONFIG.caps.lifePathClashMax;
+  }
+  const total = Math.max(0, Math.min(CONFIG.maxShown, Math.round(sum)));
+  return {
+    factors: F,
+    crossParts: crossParts,
+    coupleNum: coupleNum,
+    total: total,
+    personalA: personalA,
+    personalB: personalB
+  };
+}
+function tierOf(score) {
+  const t = CONFIG.tiers;
+  if (score >= t[0]) return 0;
+  if (score >= t[1]) return 1;
+  if (score >= t[2]) return 2;
+  return 3;
+}
+function bandOf(score) {
+  if (score >= 75) return 'hi';
+  if (score >= 50) return 'mid';
+  return 'lo';
+}
+
+/* ===== 6. EXTRAS (new, generic, small) ===== */
+const NAMES = {
+  ur: {
+    elements: ['آگ', 'مٹی', 'ہوا', 'پانی'],
+    zodiac: ['حمل','ثور','جوزا','سرطان','اسد','سنبلہ','میزان','عقرب','قوس','جدی','دلو','حوت'],
+    planets: ['زحل','سورج','چاند','مریخ','عطارد','مشتری','زہرہ']
+  },
+  en: {
+    elements: ['Fire', 'Earth', 'Air', 'Water'],
+    zodiac: CONFIG.zodiac.slice(),
+    planets: CONFIG.planets.slice()
+  }
+};
+/* element of any abjad total (same rule as person.primary): total mod 4 */
+function elementOfTotal(total) { return [1, 0, 2, 3][((total % 4) + 4) % 4]; }
+/* burj number 1..12 of any abjad total (same rule as person.burj) */
+function burjOfTotal(total) { const b = ((total % 12) + 12) % 12; return b === 0 ? 12 : b; }
+/* planet index 0..6 of any abjad total (same rule as person.planetIdx) */
+function planetOfTotal(total) { return ((total % 7) + 7) % 7; }
+/* Full Abjad analysis of ANY word/phrase (baby names, business names, Asma...) */
+function analyzeText(text) {
+  const rows = abjadRows(normalizeUrdu(text));
+  const total = sumRows(rows);
+  const counts = [0, 0, 0, 0], vals = [0, 0, 0, 0];
+  rows.forEach(function (r) { counts[r.e] += r.count; vals[r.e] += r.v; });
+  const nL = rows.length;
+  return {
+    rows: rows, total: total, root: dr(total), letters: nL,
+    counts: counts, vals: vals,
+    countProfile: nL ? counts.map(function (c) { return c / nL; }) : [0.25, 0.25, 0.25, 0.25],
+    valueProfile: total ? vals.map(function (v) { return v / total; }) : [0.25, 0.25, 0.25, 0.25],
+    countDominant: dominantList(counts), valueDominant: dominantList(vals),
+    element: elementOfTotal(total), burj: burjOfTotal(total), planet: planetOfTotal(total)
+  };
+}
+/* Sun / Moon sign (0..11) for a date. hoursLocal default 12:00, offset default UTC+5 */
+function sunSignOn(y, m, d, hoursLocal, offset) {
+  const off = offset == null ? CONFIG.defaultUtcOffset : offset;
+  const h = hoursLocal == null ? 12 : hoursLocal;
+  return Math.floor(sunLongitude(julianDay(y, m, d, h - off)) / 30) % 12;
+}
+function moonSignOn(y, m, d, hoursLocal, offset) {
+  const off = offset == null ? CONFIG.defaultUtcOffset : offset;
+  const h = hoursLocal == null ? 12 : hoursLocal;
+  return Math.floor(moonLongitude(julianDay(y, m, d, h - off)) / 30) % 12;
+}
+/* Ruling planet index of the weekday (Sun=Sunday ... Saturn=Saturday), 0..6 in planet order */
+function weekdayPlanet(y, m, d) {
+  const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0=Sunday
+  return (wd + 1) % 7;
+}
+/* Add n days to a y/m/d and return {y,m,d} (for "next 90 days" loops) */
+function addDays(y, m, d, n) {
+  const t = new Date(Date.UTC(y, m - 1, d + n));
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+
+/* ===== 7. PUBLIC API ===== */
+const API = {
+  version: '1.0',
+  CONFIG: CONFIG, NAMES: NAMES,
+  dr: dr, norm360: norm360, todayStr: todayStr,
+  normalizeUrdu: normalizeUrdu, filterUrduInput: filterUrduInput,
+  abjadRows: abjadRows, sumRows: sumRows, abjadSum: abjadSum, analyzeText: analyzeText,
+  elementOfTotal: elementOfTotal, burjOfTotal: burjOfTotal, planetOfTotal: planetOfTotal,
+  julianDay: julianDay, sunLongitude: sunLongitude, moonLongitude: moonLongitude,
+  sunSignOn: sunSignOn, moonSignOn: moonSignOn, weekdayPlanet: weekdayPlanet, addDays: addDays,
+  parseYmd: parseYmd, parseTime: parseTime, dominantList: dominantList,
+  buildPerson: buildPerson, personalNumber: personalNumber,
+  signDistance: signDistance, signScore: signScore, lordFriendship: lordFriendship,
+  scorePair: scorePair, scorePairNameOnly: scorePairNameOnly, tierOf: tierOf, bandOf: bandOf,
+  expectedElementScore: expectedElementScore, mixedElementProfile: mixedElementProfile, sunElement: sunElement,
+  isBadElementPair: isBadElementPair
+};
+if (typeof module !== 'undefined' && module.exports) { module.exports = API; }
+root.AbjadCore = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+</script>
+<script>
+/* Tool logic only. Design comes from noor.css + noor.js above. */
+var CONFIG2 = {
+  lifePathMeanings: {
+    ur: { 1:"آپ میں قدرتی قیادت اور خود پر بھروسہ ہے۔ آپ اپنی راہ خود بنانا اور نئی شروعات کرنا پسند کرتے ہیں۔ آپ کی عادت ہے کہ تیزی سے فیصلہ کریں اور اکیلے آگے بڑھیں، اس لیے صبر اور دوسروں کو ساتھ لے کر چلنا آپ کے لیے فائدہ مند ہے۔", 2:"آپ نرم مزاج، حساس اور رشتوں کو جوڑ کر رکھنے والے ہیں۔ آپ جھگڑے سے بچتے ہیں اور دوسروں کی بات سمجھ کر درمیان کا راستہ نکالتے ہیں۔ آپ کی عادت ہے کہ دوسروں کو خوش رکھنے کے لیے اپنی بات پیچھے رکھ دیں، اس لیے اپنی حدود کا خیال رکھنا بھی ضروری ہے۔", 3:"آپ اظہار، بات چیت اور تخلیق میں خوش رہتے ہیں۔ آپ محفل کو ہلکا کر دیتے ہیں اور اپنے خیالات کو خوبصورتی سے پیش کرتے ہیں۔ آپ کی عادت ہے کہ کام کو آخر تک پہنچانے سے پہلے نیا خیال شروع کر دیں، اس لیے توجہ اور تسلسل آپ کی کامیابی کی کنجی ہے۔", 4:"آپ محنتی، ذمہ دار اور نظم پسند ہیں۔ آپ مضبوط بنیاد پر کام کرنا چاہتے ہیں اور وعدے کو نبھانا آپ کی پہچان ہے۔ آپ کی عادت ہے کہ ہر چیز کو مکمل اور پکا کرنا چاہیں، اس لیے کبھی کبھی لچک اور آرام بھی ضروری ہو جاتا ہے۔", 5:"آپ آزادی، تبدیلی اور نئے تجربات کے شوقین ہیں۔ آپ ایک ہی جگہ رک کر بور ہو جاتے ہیں اور نئے لوگوں اور نئی جگہوں سے توانائی لیتے ہیں۔ آپ کی عادت ہے کہ جلدی فیصلہ بدل دیں، اس لیے کسی ایک کام پر ٹھہرنا آپ کے لیے سب سے بڑا سبق ہے۔", 6:"آپ ذمہ دار، خیال رکھنے والے اور گھر و خاندان سے جڑے ہوئے ہیں۔ دوسروں کی مدد کرنا اور ان کے لیے آسانی پیدا کرنا آپ کو سکون دیتا ہے۔ آپ کی عادت ہے کہ سب کی ذمہ داری خود اٹھا لیں، اس لیے اپنا بھی خیال رکھنا سیکھنا آپ کے لیے ضروری ہے۔", 7:"آپ گہرائی سے سوچنے والے، تحقیق پسند اور تنہائی میں سکون پانے والے ہیں۔ آپ جلدی یقین نہیں کرتے اور ہر بات کو پرکھ کر سمجھنا چاہتے ہیں۔ آپ کی عادت ہے کہ زیادہ سوچیں اور کم بولیں، اس لیے اپنے خیالات کو دوسروں سے بانٹنا آپ کے رشتوں کو مضبوط کرتا ہے۔", 8:"آپ عملی، پرعزم اور نتائج پر توجہ دینے والے ہیں۔ آپ بڑے مقاصد طے کرتے ہیں اور انہیں پورا کرنے کے لیے انتظام اور محنت سے کام لیتے ہیں۔ آپ کی عادت ہے کہ کامیابی کو سب سے اوپر رکھیں، اس لیے رشتوں اور آرام کے لیے بھی وقت نکالنا آپ کے لیے ضروری ہے۔", 9:"آپ ہمدرد، وسیع دل اور دوسروں کی خدمت کے جذبے والے ہیں۔ آپ بڑے مقصد کے لیے سوچتے ہیں اور کسی کی تکلیف کو اپنی تکلیف سمجھتے ہیں۔ آپ کی عادت ہے کہ سب کو بچانے کی کوشش کریں، اس لیے یہ یاد رکھنا ضروری ہے کہ آپ ہر کسی کو نہیں بچا سکتے۔" },
+    en: { 1:"You have a natural pull toward leadership and doing things your own way. You like starting new things and making your own decisions. Your tendency is to move fast and act alone, so patience and bringing others along balance you.", 2:"You are gentle, sensitive, and the one who keeps relationships together. You avoid conflict and look for a middle path that everyone can accept. Your tendency is to put others first and hold your own needs back, so clear boundaries matter for you.", 3:"You come alive through expression, conversation, and creativity. You lighten a room and present ideas in a way people remember. Your tendency is to start a new idea before finishing the last one, so focus and follow-through are your keys to success.", 4:"You are hardworking, responsible, and drawn to order. You like building on a strong foundation and keeping your promises. Your tendency is to want everything perfect and complete, so flexibility and rest matter too.", 5:"You love freedom, change, and new experiences. You get bored staying in one place and gain energy from new people and new places. Your tendency is to change direction quickly, so staying with one thing is your biggest lesson.", 6:"You are responsible, caring, and deeply connected to home and family. Helping others and making life easier for them brings you peace. Your tendency is to carry everyone’s responsibility yourself, so learning to look after yourself matters too.", 7:"You are a deep thinker who likes research and finds peace in quiet. You do not believe things quickly and want to test every idea before trusting it. Your tendency is to think a lot and speak little, so sharing your thoughts strengthens your relationships.", 8:"You are practical, determined, and focused on results. You set big goals and work with planning and effort to reach them. Your tendency is to put success first, so making time for relationships and rest matters too.", 9:"You are compassionate, big-hearted, and driven by service to others. You think in terms of a larger purpose and feel other people’s pain as your own. Your tendency is to try to save everyone, so remembering you cannot save everyone protects you." }
+  }
+};
+var STR2 = {
+  ur: { back:"← واپس", ayatTr:"اور اللہ نے آدم کو سب نام سکھا دیے۔", title:"نام کا آئینہ", formTitle:"نام لکھیں", nameLabel:"آپ کا نام", namePh:"اپنا نام اردو میں لکھیں", motherLabel:"والدہ کا نام", motherPh:"والدہ کا نام اردو میں لکھیں", optional:"(اختیاری)", dobLabel:"تاریخ پیدائش", timeLabel:"وقت پیدائش", timeHint:"وقت نہ ہو تو سورج کی برج کا حساب دوپہر سے ہوگا۔", calc:"حساب کریں", reset:"دوبارہ شروع کریں", onlyUrdu:"صرف اردو میں لکھیں", nameRequired:"براہ کرم اپنا نام اردو میں لکھیں۔", dobInvalid:"براہ کرم درست تاریخ پیدائش منتخب کریں۔", coreMissing:"حساب کا انجن نہیں ملا۔", ownTitle:"آپ کا نام", combinedTitle:"نام + والدہ کا نام", dobTitle:"تاریخ پیدائش", total:"کل", single:"ایک ہندسہ", dominant:"غالب عنصر", barsTitle:"عناصر کا تناسب", sunSign:"سورج کی برج", lifePath:"لائف پاتھ", angel:"فرشتہ نمبر", detailsTitle:"حساب کی تفصیل دیکھیں", wordTotal:"لفظ کا کل", letter:"حرف", value:"قدر", element:"عنصر", noLetters:"اس نام میں اس عنصر کا کوئی حرف نہیں", el0:"آگ", el1:"مٹی", el2:"ہوا", el3:"پانی", zodiac:["حمل","ثور","جوزا","سرطان","اسد","سنبلہ","میزان","عقرب","قوس","جدی","دلو","حوت"] },
+  en: { back:"← Back", ayatTr:"And Allah taught Adam all the names.", title:"Mirror of the Name", formTitle:"Write your name", nameLabel:"Your name", namePh:"Write your name in Urdu", motherLabel:"Mother’s name", motherPh:"Write mother’s name in Urdu", optional:"(optional)", dobLabel:"Date of birth", timeLabel:"Time of birth", timeHint:"If no time, the Sun sign is calculated for noon.", calc:"Calculate", reset:"Start again", onlyUrdu:"Please type in Urdu only", nameRequired:"Please write your name in Urdu.", dobInvalid:"Please choose a valid date of birth.", coreMissing:"Calculation engine not found.", ownTitle:"Your name", combinedTitle:"Name + Mother’s name", dobTitle:"Date of birth", total:"Total", single:"Single digit", dominant:"Dominant element", barsTitle:"Element balance", sunSign:"Sun sign", lifePath:"Life Path", angel:"Angel Number", detailsTitle:"Show full calculation", wordTotal:"Word total", letter:"Letter", value:"Value", element:"Element", noLetters:"No letters of this element in this name", el0:"Fire", el1:"Earth", el2:"Air", el3:"Water", zodiac:["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"] }
+};
+function langNow(){ return (Noor && Noor.i18n) ? Noor.i18n.lang : (document.documentElement.lang || "ur"); }
+function t(k){ var l = langNow(); return (STR2[l] && STR2[l][k] != null) ? STR2[l][k] : (STR2.ur[k] != null ? STR2.ur[k] : k); }
+function elName(i){ return t("el"+i); }
+function zodiacName(i){ return t("zodiac")[i]; }
+function pct(v,total){ return total ? Math.round(v/total*100) : 0; }
+function core(){ return window.AbjadCore; }
+var lastData = null;
+function lettersForElement(analysis, idx){ var seen=[], out=[]; (analysis.rows||[]).forEach(function(r){ if(r.e===idx && seen.indexOf(r.ch)===-1){ seen.push(r.ch); out.push(r.ch); } }); return out; }
+function barBlock(analysis){
+  var total = analysis.total, html = '<p class="n-kicker">'+t("barsTitle")+'</p>';
+  var tiers = ["n-meter-fire","n-meter-earth","n-meter-air","n-meter-water"];
+  for (var i=0;i<4;i++){
+    var p = pct(analysis.vals[i], total);
+    var letters = lettersForElement(analysis, i);
+    var sep = langNow()==="ur" ? " ، " : ", ";
+    var lettersHtml = letters.length ? '<span dir="rtl">'+Noor.esc(letters.join(sep))+'</span>' : '<span>'+Noor.esc(t("noLetters"))+'</span>';
+    var tierCls = tiers[i];
+    var tierStyle = ' style="--p:'+p+'"';
+    html += '<div style="margin:12px 0"><div class="n-bar-row"><span>'+Noor.esc(elName(i))+'</span><span class="n-num">'+analysis.vals[i]+' • '+p+'%</span></div><div class="n-meter '+tierCls+'"'+tierStyle+'><span></span></div><div class="elemLetters">'+lettersHtml+'</div></div>';
+  }
+  return html;
+}
+function personBlock(title, analysis){
+  var dom = analysis.valueDominant && analysis.valueDominant.length ? analysis.valueDominant[0] : analysis.element;
+  return '<h2 class="n-card__title">'+Noor.esc(title)+'</h2><div class="n-stat-grid"><div class="n-stat"><span class="n-stat__num n-num">'+analysis.total+'</span><span class="n-stat__label">'+Noor.esc(t("total"))+'</span></div><div class="n-stat"><span class="n-stat__num n-num">'+analysis.root+'</span><span class="n-stat__label">'+Noor.esc(t("single"))+'</span></div><div class="n-stat"><span class="n-stat__num">'+Noor.esc(elName(dom))+'</span><span class="n-stat__label">'+Noor.esc(t("dominant"))+'</span></div></div><div><span class="n-pill">'+Noor.esc(elName(dom))+'</span></div>'+barBlock(analysis);
+}
+function renderLast(){
+  if (!lastData) return;
+  var ownEl = document.getElementById("ownCard");
+  ownEl.innerHTML = personBlock(t("ownTitle"), lastData.own);
+  var combEl = document.getElementById("combinedCard");
+  if (lastData.combined){ combEl.hidden = false; combEl.innerHTML = personBlock(t("combinedTitle"), lastData.combined); } else { combEl.hidden = true; combEl.innerHTML = ""; }
+  var dobEl = document.getElementById("dobCard");
+  if (lastData.dob){ dobEl.hidden = false; dobEl.innerHTML = '<h2 class="n-card__title">'+Noor.esc(t("dobTitle"))+'</h2><div class="n-stat-grid"><div class="n-stat"><span class="n-stat__num">'+Noor.esc(zodiacName(lastData.dob.sun))+'</span><span class="n-stat__label">'+Noor.esc(t("sunSign"))+'</span></div><div class="n-stat"><span class="n-stat__num n-num">'+lastData.dob.lifePath+'</span><span class="n-stat__label">'+Noor.esc(t("lifePath"))+'</span></div><div class="n-stat"><span class="n-stat__num n-num">'+lastData.dob.angel+'</span><span class="n-stat__label">'+Noor.esc(t("angel"))+'</span></div></div><p class="n-note">'+Noor.esc(CONFIG2.lifePathMeanings[langNow()][lastData.dob.lifePath])+'</p>'; } else { dobEl.hidden = true; dobEl.innerHTML = ""; }
+  if (document.getElementById("calcDetails").open) buildDetails();
+}
+function wordTable(label, text){
+  var a = core().analyzeText(text||"");
+  var html = '<div><h4>'+Noor.esc(label)+': <span class="n-heading">'+Noor.esc((text||"").trim())+'</span></h4>';
+  html += '<div class="n-table-wrap"><table class="n-table n-table--center"><thead><tr><th>'+Noor.esc(t("letter"))+'</th><th>'+Noor.esc(t("value"))+'</th><th>'+Noor.esc(t("element"))+'</th></tr></thead><tbody>';
+  a.rows.forEach(function(r){ html += '<tr><td class="is-letter">'+Noor.esc(r.ch)+'</td><td class="is-num">'+r.v+'</td><td>'+Noor.esc(elName(r.e))+'</td></tr>'; });
+  html += '</tbody><tfoot><tr><td>'+Noor.esc(t("wordTotal"))+'</td><td class="is-num">'+a.total+'</td><td>'+a.rows.length+'</td></tr></tfoot></table></div></div>';
+  return html;
+}
+function buildDetails(){
+  if (!lastData) return;
+  var html = '<div class="n-grid n-grid--2-sm n-section">' + wordTable(t("ownTitle"), lastData.nameText);
+  if (lastData.motherText) html += wordTable(t("motherLabel"), lastData.motherText);
+  html += '</div>';
+  if (lastData.combined) html += '<p class="n-note">'+Noor.esc(t("combinedTitle"))+': '+Noor.esc(t("total"))+' '+lastData.combined.total+' • '+Noor.esc(t("single"))+' '+lastData.combined.root+'</p>';
+  document.getElementById("detailsBody").innerHTML = html;
+}
+document.getElementById("calcDetails").addEventListener("toggle", function(){ if (this.open) buildDetails(); });
+document.getElementById("resetBtn").addEventListener("click", function(){
+  document.getElementById("calcForm").reset(); lastData = null;
+  document.getElementById("result").hidden = true;
+  ["nameErr","dobErr"].forEach(function(id){ var e=document.getElementById(id); e.hidden=true; e.textContent=""; });
+  ["nameInput","motherInput"].forEach(function(id){ var el=document.getElementById(id); if(el) Noor.field.clear(el); });
+  document.getElementById("calcDetails").open = false;
+  document.getElementById("nameInput").focus();
+});
+function calculate(e){
+  if (e) e.preventDefault();
+  var C = core();
+  var nameErr = document.getElementById("nameErr"), dobErr = document.getElementById("dobErr");
+  nameErr.hidden = true; dobErr.hidden = true;
+  if (!C){ nameErr.textContent = t("coreMissing"); nameErr.hidden = false; return; }
+  var nameText = (document.getElementById("nameInput").value || "").trim();
+  var motherText = (document.getElementById("motherInput").value || "").trim();
+  var nameNorm = C.normalizeUrdu(nameText);
+  var dobStr = document.getElementById("dobInput").value || "";
+  var timeStr = document.getElementById("timeInput").value || "";
+  if (!nameNorm){ Noor.field.error(document.getElementById("nameInput"), t("nameRequired")); Noor.field.focusFirstError(); return; }
+  Noor.field.clear(document.getElementById("nameInput"));
+  var dob = null;
+  if (dobStr){
+    var p = C.parseYmd(dobStr);
+    if (!p || dobStr > core().todayStr() || dobStr < "1900-01-01"){ dobErr.textContent = t("dobInvalid"); dobErr.hidden = false; dobErr.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    var person = C.buildPerson({ name:nameText, mother:motherText||"", dobStr:dobStr, timeStr:timeStr||"", gender:"" });
+    var hours = timeStr ? C.parseTime(timeStr) : 12;
+    var sun = C.sunSignOn(p.y, p.m, p.d, hours, 5);
+    dob = { sun:sun, lifePath:person.lifePath, angel:11 - person.lifePath };
+  }
+  var own = C.analyzeText(nameText);
+  var combined = null;
+  if (motherText){ var motherA = C.analyzeText(motherText); combined = C.analyzeText(nameText + " " + motherText); combined.total = own.total + motherA.total; combined.root = C.dr(combined.total); }
+  lastData = { own:own, combined:combined, dob:dob, nameText:nameText, motherText:motherText };
+  document.getElementById("result").hidden = false;
+  document.getElementById("calcDetails").open = false;
+  renderLast();
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* Not relying on native form submission: some previews (sandboxed frames) block it. */
+document.getElementById("calcBtn").addEventListener("click", calculate);
+document.getElementById("calcForm").addEventListener("submit", calculate);
+document.getElementById("calcForm").addEventListener("keydown", function(e){
+  if (e.key === "Enter" && e.target.tagName === "INPUT") calculate(e);
+});
+document.addEventListener("DOMContentLoaded", function(){
+  Noor.i18n.init({ lang:"ur", strings: STR2, onChange: function(){ renderLast(); } });
+  var dobInput = document.getElementById("dobInput");
+  if (dobInput && core()){ var today = core().todayStr(); if (today) dobInput.max = today; }
+});
+</script>
+<script>try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')['catch'](function(){});});}catch(e){}</script></body>
+</html>

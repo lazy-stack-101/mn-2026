@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" data-theme="noor" data-mode="auto">
+<head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#0F6B4E"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Manzil Numa">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F0">
+<title>ہم آہنگی کا آئینہ</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,800&display=swap");
+/*!
+ * ============================================================================
+ *  NOOR DESIGN SYSTEM · v1.0
+ *  Sacred-geometry, premium, bilingual (Urdu RTL / English LTR) UI kit.
+ *  Extracted from "Hum Aahangi ka Aaina" and cleaned up into a reusable form.
+ * ============================================================================
+ *
+ *  QUICK START
+ *  -----------
+ *  <html lang="ur" dir="rtl" data-theme="noor" data-mode="auto">
+ *  <head>
+ *    <link rel="stylesheet" href="noor.css">
+ *    <script src="noor.js" defer></script>
+ *  </head>
+ *  <body class="n-body">
+ *    <div class="n-wrap"> ... components ... </div>
+ *  </body>
+ *
+ *  ATTRIBUTES ON <html>
+ *    data-theme="noor"            required, activates the system
+ *    data-mode="light|dark|auto"  auto (or absent) follows the OS setting
+ *    dir="rtl|ltr" + lang         all spacing uses logical properties
+ *  CLASS ON <body>
+ *    .n-body                      base typography + background decor
+ *    .n-en                        switches to the English type scale (noor.js sets it)
+ *
+ *  RE-SKINNING FOR A NEW PRODUCT
+ *    Override only the tokens in section 1, e.g.
+ *      html[data-theme="noor"]{ --n-accent:#1d4ed8; --n-gold:#b08d3c; }
+ *    Every component reads tokens. There are no hard-coded colours below section 1.
+ *
+ *  NAMING
+ *    .n-block, .n-block__part, .n-block--variant, .is-state
+ *    Every class uses the "n-" prefix, so it is safe to drop into any app.
+ *
+ *  CONTENTS
+ *    0. Fonts            6. Buttons            12. Tables
+ *    1. Tokens           7. Forms              13. Disclosure (details)
+ *    2. Dark tokens      8. Cards & panels     14. Modal / sheet
+ *    3. Base / reset     9. Score ring & hero  15. Badges, alerts, misc
+ *    4. Layout          10. Pills & lists      16. Motion
+ *    5. Header & ayah   11. Callouts & notes   17. Utilities
+ * ========================================================================== */
+
+/* ============================== 0. FONTS ================================= */
+
+
+/* ============================== 1. TOKENS ================================ */
+html[data-theme="noor"]{
+  /* --- Surfaces --- */
+  --n-bg:          #FAF7F0;   /* page */
+  --n-surface:     #FFFFFF;   /* cards, panels */
+  --n-surface-2:   #FFFCF6;   /* inputs, modal, ghost buttons */
+  --n-soft:        #F7F0DC;   /* chips, table heads, segmented */
+  --n-soft-2:      #F3E9D2;   /* callouts, inner dividers */
+
+  /* --- Text --- */
+  --n-ink:         #1E2E2C;
+  --n-muted:       #6B7A78;
+  --n-heading:     #0B5D4D;   /* h1/h2/h3 colour */
+
+  /* --- Lines --- */
+  --n-line:        #E8DFC8;
+  --n-line-soft:   #F3E9D2;
+
+  /* --- Brand --- */
+  --n-accent:      #0B5D4D;   /* deep emerald */
+  --n-accent-ink:  #FFFFFF;   /* text on accent */
+  --n-gold:        #C19A3F;   /* ornamental borders, rules */
+  --n-gold-text:   #C19A3F;   /* gold used as text (kickers) */
+  --n-err:         #B94A3A;
+  --n-ok:          #0FAE8A;
+
+  /* --- Score tiers (excellent → difficult) --- */
+  --n-t0:#0FAE8A; --n-t1:#C19A3F; --n-t2:#8FA3A0; --n-t3:#B94A3A; --n-flame:#C2410C; --n-water:#1D6FA5; --n-night:#14201E;
+  --n-ring-track:  #E8DFC8;
+
+  /* --- Interaction tints --- */
+  --n-hover:       rgba(11,93,77,.08);
+  --n-focus:       rgba(11,93,77,.15);
+  --n-selected:    rgba(11,93,77,.12);
+  --n-overlay:     rgba(10,18,28,.55);
+
+  /* --- Decorative --- */
+  --n-glow-gold:   rgba(193,154,63,.10);
+  --n-glow-accent: rgba(11,93,77,.07);
+  --n-rays:        rgba(193,154,63,.12);
+
+  /* --- Shadows --- */
+  --n-shadow-sm:   0 1px 2px rgba(30,46,44,.06), 0 12px 30px rgba(30,46,44,.08);
+  --n-shadow-md:   0 16px 36px rgba(30,46,44,.10);
+  --n-shadow-btn:  0 10px 24px rgba(11,93,77,.22);
+  --n-shadow-lg:   0 16px 40px rgba(0,0,0,.25);
+  --n-shadow-ring: 0 0 0 6px var(--n-soft-2), 0 0 0 7px var(--n-gold), 0 14px 30px rgba(0,0,0,.12);
+
+  /* --- Radius --- */
+  --n-r-sm:8px; --n-r-md:12px; --n-r-lg:16px; --n-r-xl:20px; --n-r-2xl:24px; --n-r-pill:999px;
+
+  /* --- Spacing (4-based) --- */
+  --n-s1:4px; --n-s2:8px; --n-s3:12px; --n-s4:16px; --n-s5:20px; --n-s6:24px; --n-s7:28px; --n-s8:40px;
+
+  /* --- Type --- */
+  --n-font-ur:  "Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
+  --n-font-ar:  "Noto Naskh Arabic","Amiri",Tahoma,serif;
+  --n-font-en:  Fraunces,Georgia,"Times New Roman",serif;
+  --n-font-ui:  system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --n-fs-base:17px;  --n-lh-base:2;      /* Urdu Nastaliq needs tall lines */
+  --n-fs-base-en:16px; --n-lh-base-en:1.6;
+
+  /* --- Controls --- */
+  --n-control-h: 52px;
+  --n-tap: 48px;           /* minimum tap target */
+  --n-maxw: 1080px;
+
+  /* --- Motion --- */
+  --n-ease: ease;
+  --n-dur-fast:.15s; --n-dur:.32s; --n-dur-rise:.42s;
+
+  color-scheme: light;
+}
+
+/* ============================ 2. DARK TOKENS ============================= */
+html[data-theme="noor"][data-mode="dark"]{
+  --n-bg:#0F1B19; --n-surface:#1A2B28; --n-surface-2:#0F1B19; --n-soft:#22332F; --n-soft-2:#22332F;
+  --n-ink:#F2EFE6; --n-muted:#A8B5B0; --n-heading:#2DD4BF;
+  --n-line:#2E3F3B; --n-line-soft:#2E3F3B;
+  --n-accent:#2DD4BF; --n-accent-ink:#062A26; --n-gold:#C19A3F; --n-gold-text:#E8C76A;
+  --n-err:#F87171; --n-ok:#2DD4BF;
+  --n-t0:#2DD4BF; --n-t1:#E8C76A; --n-t2:#94A3B8; --n-t3:#F87171; --n-flame:#FDBA74; --n-water:#5AA9E6; --n-night:#050A09; --n-ring-track:#2E3F3B;
+  --n-hover:rgba(45,212,191,.12); --n-focus:rgba(45,212,191,.18); --n-selected:rgba(45,212,191,.14);
+  --n-glow-gold:rgba(193,154,63,.14); --n-glow-accent:rgba(45,212,191,.10); --n-rays:rgba(232,199,106,.11);
+  --n-shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 12px 30px rgba(0,0,0,.35);
+  --n-shadow-md:0 16px 36px rgba(0,0,0,.40);
+  --n-shadow-btn:0 10px 24px rgba(45,212,191,.18);
+  --n-shadow-ring:0 0 0 6px var(--n-soft), 0 0 0 7px var(--n-gold), 0 14px 30px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="noor"]:not([data-mode="light"]):not([data-mode="dark"]),
+  html[data-theme="noor"][data-mode="auto"]{
+    --n-bg:#0F1B19; --n-surface:#1A2B28; --n-surface-2:#0F1B19; --n-soft:#22332F; --n-soft-2:#22332F;
+    --n-ink:#F2EFE6; --n-muted:#A8B5B0; --n-heading:#2DD4BF;
+    --n-line:#2E3F3B; --n-line-soft:#2E3F3B;
+    --n-accent:#2DD4BF; --n-accent-ink:#062A26; --n-gold:#C19A3F; --n-gold-text:#E8C76A;
+    --n-err:#F87171; --n-ok:#2DD4BF;
+    --n-t0:#2DD4BF; --n-t1:#E8C76A; --n-t2:#94A3B8; --n-t3:#F87171; --n-flame:#FDBA74; --n-water:#5AA9E6; --n-night:#050A09; --n-ring-track:#2E3F3B;
+    --n-hover:rgba(45,212,191,.12); --n-focus:rgba(45,212,191,.18); --n-selected:rgba(45,212,191,.14);
+    --n-glow-gold:rgba(193,154,63,.14); --n-glow-accent:rgba(45,212,191,.10); --n-rays:rgba(232,199,106,.11);
+    --n-shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 12px 30px rgba(0,0,0,.35);
+    --n-shadow-md:0 16px 36px rgba(0,0,0,.40);
+    --n-shadow-btn:0 10px 24px rgba(45,212,191,.18);
+    --n-shadow-ring:0 0 0 6px var(--n-soft), 0 0 0 7px var(--n-gold), 0 14px 30px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+
+/* ============================ 3. BASE / RESET ============================ */
+html[data-theme="noor"] *,
+html[data-theme="noor"] *::before,
+html[data-theme="noor"] *::after{box-sizing:border-box}
+html[data-theme="noor"]{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.n-body{
+  margin:0;
+  font-family:var(--n-font-ur); font-size:var(--n-fs-base); line-height:var(--n-lh-base);
+  color:var(--n-ink); background-color:var(--n-bg);
+  background-image:
+    radial-gradient(circle at 8% 0%,  var(--n-glow-gold)   0 180px, transparent 181px),
+    radial-gradient(circle at 95% 12%, var(--n-glow-accent) 0 140px, transparent 141px);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color var(--n-dur) var(--n-ease), color var(--n-dur) var(--n-ease);
+}
+.n-body.n-en, .n-en{font-family:var(--n-font-en); font-size:var(--n-fs-base-en); line-height:var(--n-lh-base-en)}
+.n-font-ui{font-family:var(--n-font-ui)}
+.n-font-ar{font-family:var(--n-font-ar)}
+
+.n-body h1,.n-body h2,.n-body h3,.n-body h4,.n-body h5{margin:0;font-weight:700}
+.n-body a{color:var(--n-accent)}
+.n-body :focus-visible{outline:2px solid var(--n-accent);outline-offset:2px}
+.n-body ::selection{background:var(--n-focus)}
+
+/* ============================== 4. LAYOUT ================================ */
+.n-wrap{
+  max-width:var(--n-maxw); margin:0 auto;
+  padding:var(--n-s2) 14px var(--n-s8);
+  padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));
+  padding-bottom:max(var(--n-s8),env(safe-area-inset-bottom));
+  transition:opacity .28s var(--n-ease), transform .28s var(--n-ease);
+  overflow-x:clip;   /* ayah rays bleed past the edge on phones; never allow a sideways wobble */
+}
+.n-wrap.is-fading{opacity:0;transform:translateY(6px)}
+.n-wrap.is-leaving{opacity:0;transform:translateY(-6px) scale(.985)}
+/* every page opens with a soft rise (fill-mode backwards so the fades above still work afterwards) */
+.n-wrap{animation:n-page-in .42s var(--n-ease) backwards}
+@keyframes n-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* phones: use more of the screen width so text is not cramped */
+@media (max-width:640px){ .n-wrap{ padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right)) } }
+
+/* Two-up grid that collapses to one column */
+.n-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:860px){ .n-grid--2{grid-template-columns:1fr 1fr;gap:18px} }
+@media (min-width:760px){ .n-grid--2-sm{grid-template-columns:1fr 1fr} }
+@media (min-width:960px){ .n-grid--3{grid-template-columns:repeat(3,1fr)} }
+.n-grid > *{min-width:0}
+
+.n-stack{display:flex;flex-direction:column;gap:var(--n-s3)}
+.n-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--n-s3)}
+.n-section{margin-top:18px}
+
+/* ========================= 5. HEADER & AYAH ============================= */
+.n-header{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--n-s3);
+  padding:6px 4px 6px; margin-bottom:12px; border-bottom:1px solid var(--n-gold);
+}
+.n-brand__title{font-size:2rem;line-height:1.9;color:var(--n-heading);font-weight:800;margin:0}
+.n-brand__sub{margin:0;color:var(--n-muted);font-size:1rem;line-height:1.9}
+.n-en .n-brand__title{font-size:2.15rem;line-height:1.15}
+.n-header__actions{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+
+/* Ayah / epigraph block with gold rays */
+.n-ayah{position:relative;isolation:isolate;text-align:center;padding:2px 10px 2px;max-width:680px;margin:0 auto}
+.n-ayah > *{position:relative;z-index:1}
+.n-ayah::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;inset:-12px -22px -6px;
+  background:repeating-conic-gradient(from -90deg at 50% 110%, var(--n-rays) 0deg 5deg, transparent 5deg 12deg);
+  -webkit-mask-image:radial-gradient(ellipse 72% 92% at 50% 55%, #000 38%, transparent 78%);
+          mask-image:radial-gradient(ellipse 72% 92% at 50% 55%, #000 38%, transparent 78%);
+}
+.n-ayah--plain::before{display:none}
+.n-ayah__ar{font-family:var(--n-font-ar);font-size:1.14rem;line-height:1.85;color:var(--n-heading);direction:rtl;margin:0}
+.n-ayah__tr{font-size:.84rem;line-height:1.75;color:var(--n-muted);margin:1px 0 0}
+.n-ayah__ref{font-family:var(--n-font-ui);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--n-gold);font-weight:700;margin:2px 0 0}
+.n-ayah__rule{width:36px;height:1px;background:var(--n-gold);margin:6px auto 0;opacity:.65}
+/* back link row: slimmer than a full 48px tap row */
+.n-wrap > .n-btn--link:first-child{min-height:38px;display:inline-flex;align-items:center}
+
+/* Ornamental divider (gold hairline with centre diamond) */
+.n-divider{display:flex;align-items:center;gap:10px;color:var(--n-gold);margin:var(--n-s5) 0}
+.n-divider::before,.n-divider::after{content:"";flex:1;height:1px;background:var(--n-gold);opacity:.6}
+.n-divider > span{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--n-gold)}
+
+@media (max-width:640px){
+  .n-ayah{padding:8px 8px 0}
+  .n-ayah__ar{font-size:1.05rem;line-height:1.8}
+  .n-brand__title{font-size:1.5rem}
+  .n-header__actions{gap:0}
+}
+
+/* ============================== 6. BUTTONS =============================== */
+.n-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--n-s2);
+  min-height:58px;padding:var(--n-s2) var(--n-s6);
+  border:1px solid var(--n-gold);border-radius:var(--n-r-pill);
+  background:var(--n-accent);color:var(--n-accent-ink);
+  font:inherit;font-size:1.12rem;font-weight:700;cursor:pointer;text-decoration:none;
+  box-shadow:var(--n-shadow-btn);
+  transition:transform var(--n-dur-fast) var(--n-ease), filter .2s var(--n-ease), background-color var(--n-dur) var(--n-ease), color var(--n-dur) var(--n-ease);
+}
+.n-btn:hover{filter:brightness(1.06)}
+.n-btn:active{transform:translateY(1px)}
+.n-btn:disabled,.n-btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;filter:none;transform:none}
+.n-btn--block{width:100%}
+.n-btn--sm{min-height:var(--n-tap);font-size:.95rem;padding:var(--n-s2) var(--n-s4)}
+
+.n-btn--ghost{
+  background:var(--n-surface-2);color:var(--n-heading);border-color:var(--n-gold);
+  box-shadow:none;font-size:.95rem;min-height:var(--n-tap);padding:var(--n-s2) var(--n-s4);
+}
+.n-btn--link{
+  background:none;border:none;box-shadow:none;color:var(--n-muted);
+  text-decoration:underline;font-size:.95rem;font-weight:400;min-height:var(--n-tap);padding:0 var(--n-s2);
+}
+.n-btn--danger{background:var(--n-err);border-color:var(--n-err);box-shadow:none}
+
+/* Round icon button (dark-mode toggle etc.) */
+.n-icon-btn{
+  width:40px;height:40px;padding:0;margin:0;display:grid;place-items:center;
+  background:transparent;border:none;border-radius:50%;
+  font-size:1.25rem;line-height:1;color:var(--n-ink);cursor:pointer;
+  transition:transform var(--n-dur) var(--n-ease), background-color var(--n-dur) var(--n-ease);
+}
+.n-icon-btn:hover{background:var(--n-hover)}
+.n-icon-btn.is-spinning{transform:rotate(180deg)}
+
+/* Text toggle (language switch) */
+.n-text-btn{
+  background:transparent;border:none;border-radius:var(--n-r-pill);
+  min-height:40px;padding:8px 10px;font:inherit;font-size:.92rem;font-weight:700;
+  color:var(--n-heading);cursor:pointer;
+}
+.n-text-btn:hover{background:var(--n-hover)}
+
+.n-actions{margin:18px 0 6px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.n-actions--sticky{position:sticky;bottom:0;background:var(--n-bg);padding:8px 0;z-index:5}
+
+/* =============================== 7. FORMS ================================ */
+.n-field{margin-bottom:14px}
+.n-label{display:block;margin-bottom:6px;font-size:.95rem;font-weight:700;line-height:1.7;color:var(--n-ink)}
+.n-input,.n-select,.n-textarea{
+  width:100%;min-height:var(--n-control-h);padding:10px 12px;
+  font:inherit;font-size:16px;line-height:1.6;   /* 16px stops iOS zoom */
+  color:var(--n-ink);background:var(--n-surface-2);
+  border:1px solid var(--n-line);border-radius:var(--n-r-md);
+  outline:none;-webkit-appearance:none;appearance:none;
+  transition:border-color var(--n-dur) var(--n-ease), box-shadow var(--n-dur) var(--n-ease), background-color var(--n-dur) var(--n-ease);
+}
+.n-textarea{min-height:120px;resize:vertical}
+.n-select{
+  padding-inline-end:36px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--n-muted) 50%),linear-gradient(135deg,var(--n-muted) 50%,transparent 50%);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  background-position:calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+}
+[dir="rtl"] .n-select{background-position:18px 50%, 13px 50%}
+.n-input:focus,.n-select:focus,.n-textarea:focus{border-color:var(--n-accent);box-shadow:0 0 0 3px var(--n-focus)}
+.n-input[aria-invalid="true"],.n-select[aria-invalid="true"],.n-textarea[aria-invalid="true"]{border-color:var(--n-err)}
+.n-input::placeholder,.n-textarea::placeholder{color:var(--n-muted);opacity:.8}
+html[data-mode="dark"] .n-input::-webkit-calendar-picker-indicator{filter:invert(1)}
+
+.n-hint{margin:4px 0 0;font-size:.8rem;line-height:1.7;color:var(--n-muted)}
+.n-error{margin:6px 0 0;font-size:.86rem;line-height:1.7;color:var(--n-err)}
+.n-hint[hidden],.n-error[hidden]{display:none}
+
+/* Segmented control — buttons use aria-pressed */
+.n-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--n-s2)}
+.n-seg__btn{
+  min-height:var(--n-tap);padding:8px 12px;border-radius:var(--n-r-md);
+  border:1px solid var(--n-line);background:var(--n-soft);color:var(--n-ink);
+  font:inherit;font-size:16px;cursor:pointer;
+  transition:background-color var(--n-dur) var(--n-ease), color var(--n-dur) var(--n-ease), border-color var(--n-dur) var(--n-ease);
+}
+.n-seg__btn[aria-pressed="true"]{background:var(--n-accent);color:var(--n-accent-ink);border-color:var(--n-accent);font-weight:700}
+
+/* Checkbox / radio, styled natively */
+.n-check{display:flex;align-items:center;gap:10px;min-height:var(--n-tap);cursor:pointer}
+.n-check input{width:20px;height:20px;accent-color:var(--n-accent);margin:0}
+
+/* =========================== 8. CARDS & PANELS =========================== */
+.n-card{
+  position:relative;overflow:hidden;
+  background:var(--n-surface);border:1px solid var(--n-line);border-top:3px solid var(--n-gold);
+  border-radius:var(--n-r-xl);padding:var(--n-s6);box-shadow:var(--n-shadow-sm);
+  transition:background-color var(--n-dur) var(--n-ease), border-color var(--n-dur) var(--n-ease);
+}
+.n-card--flat{border-top-width:1px;border-top-color:var(--n-line)}
+.n-card__title{
+  font-size:1.25rem;line-height:1.8;color:var(--n-heading);font-weight:700;
+  margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--n-line-soft);
+}
+
+/* Panel: lighter card used in result columns */
+.n-panel{
+  background:var(--n-surface);border:1px solid var(--n-line);border-radius:var(--n-r-xl);
+  padding:18px var(--n-s5);box-shadow:var(--n-shadow-sm);
+}
+.n-panel__title{
+  font-size:1.08rem;line-height:1.8;color:var(--n-heading);font-weight:700;
+  margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--n-line-soft);
+}
+@media (max-width:640px){ .n-card{padding:14px} .n-panel{padding:12px 14px} .n-section{margin-top:12px} .n-card__title{margin-bottom:10px;padding-bottom:8px} }
+
+/* ======================== 9. SCORE RING & HERO ========================== */
+.n-hero{
+  display:flex;flex-direction:column;align-items:center;gap:var(--n-s4);
+  background:linear-gradient(180deg,var(--n-surface) 0%,var(--n-surface-2) 100%);
+  border:1px solid var(--n-gold);border-radius:var(--n-r-2xl);padding:var(--n-s7);box-shadow:var(--n-shadow-md);
+}
+@media (min-width:700px){ .n-hero{flex-direction:row;justify-content:space-around} }
+@media (max-width:640px){ .n-hero{padding:18px} }
+
+/* Usage: <div class="n-score n-tier-0" style="--p:84"> — p = 0..100 */
+.n-score{
+  --p:0; --tier:var(--n-t0); --size:190px; --hole:79%;
+  width:var(--size);height:var(--size);flex:0 0 auto;border-radius:50%;
+  background:conic-gradient(var(--tier) calc(var(--p) * 1%), var(--n-ring-track) 0);
+  display:grid;place-items:center;box-shadow:var(--n-shadow-ring);
+  transition:transform .25s var(--n-ease);
+}
+.n-score:hover{transform:scale(1.02)}
+.n-score--sm{--size:120px}
+@media (max-width:640px){ .n-score{--size:150px} .n-score--sm{--size:110px} }
+.n-score__inner{
+  width:var(--hole);height:var(--hole);border-radius:50%;background:var(--n-surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.n-score__num{font-family:var(--n-font-ui);font-size:calc(var(--size) * .153);font-weight:800;line-height:1;color:var(--tier);font-variant-numeric:tabular-nums}
+.n-score__of{font-family:var(--n-font-ui);font-size:.8rem;color:var(--n-muted);margin-top:8px;line-height:1}
+
+.n-tier-0{--tier:var(--n-t0)} .n-tier-1{--tier:var(--n-t1)} .n-tier-2{--tier:var(--n-t2)} .n-tier-3{--tier:var(--n-t3)}
+.n-tier-text{color:var(--tier)}
+
+.n-verdict{text-align:center}
+.n-verdict__label{font-size:1.25rem;font-weight:800;line-height:1.9;color:var(--tier,var(--n-heading))}
+.n-verdict__text{margin:6px 0 0;font-size:1rem;line-height:1.9}
+.n-en .n-verdict__label{line-height:1.4}
+
+/* Linear meter, same tier logic */
+.n-meter{--p:0;--tier:var(--n-t0);height:10px;border-radius:var(--n-r-pill);background:var(--n-ring-track);overflow:hidden}
+.n-meter > span{display:block;height:100%;width:calc(var(--p) * 1%);background:var(--tier);border-radius:inherit;transition:width .6s var(--n-ease)}
+.n-meter.n-tier-0{--tier:var(--n-t0)} .n-meter.n-tier-1{--tier:var(--n-t1)} .n-meter.n-tier-2{--tier:var(--n-t2)} .n-meter.n-tier-3{--tier:var(--n-t3)}
+
+/* ======================== 10. PILLS, KICKERS, LISTS ====================== */
+.n-list{margin:0;padding-inline-start:18px}
+.n-list > li{margin-bottom:12px;line-height:1.9;font-size:.94rem;position:relative}
+.n-en .n-list > li{line-height:1.6}
+.n-list--plain{list-style:none;padding:0}
+
+.n-kicker{display:block;font-size:.8rem;line-height:1.7;font-weight:800;letter-spacing:.02em;color:var(--n-gold-text)}
+
+.n-pill{
+  display:inline-block;margin-top:4px;padding:0 8px;
+  font-size:.8rem;line-height:1.9;font-variant-numeric:tabular-nums;color:var(--n-accent);
+  background:var(--n-soft);border:1px solid var(--n-line);border-radius:var(--n-r-sm);
+}
+button.n-pill,.n-pill--button{
+  font:inherit;font-size:.8rem;line-height:1.9;cursor:pointer;text-align:start;
+  padding:2px 10px;border-width:1.5px;
+}
+button.n-pill:hover,.n-pill--button:hover{border-color:var(--n-accent);box-shadow:0 0 0 3px var(--n-focus)}
+.n-pill__strong{font-weight:800;font-size:1.15em;color:var(--n-ink);padding:0 2px}
+.n-pill__hint{font-size:.75rem;color:var(--n-muted);margin-inline-start:6px}
+
+/* Key-value list (calculation breakdowns) */
+.n-kv{margin:6px 0 14px;padding-inline-start:18px;font-size:.88rem;line-height:1.9}
+.n-en .n-kv{line-height:1.6}
+
+/* ========================= 11. CALLOUTS & NOTES ========================== */
+.n-callout{
+  margin:12px 0 0;padding:16px 18px;border-radius:var(--n-r-lg);
+  background:var(--n-soft-2);border:1px solid var(--n-line);
+  font-size:1.02rem;line-height:1.9;
+}
+.n-en .n-callout{line-height:1.6}
+.n-note{margin:10px 0 0;font-size:.84rem;line-height:1.8;color:var(--n-muted)}
+.n-tiny{font-size:.78rem;line-height:1.8;color:var(--n-muted)}
+
+/* ============================== 12. TABLES =============================== */
+.n-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.n-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:8px 0 12px}
+.n-table th,.n-table td{border:1px solid var(--n-line);padding:6px 8px;text-align:start;line-height:1.7}
+.n-table th{background:var(--n-soft);color:var(--n-ink);font-weight:700}
+.n-table .is-num{text-align:center;font-variant-numeric:tabular-nums}
+.n-table tfoot td{background:var(--n-soft);font-weight:700}
+.n-table tr.is-current{background:var(--n-selected)}
+.n-table tr.is-current td{border-color:var(--n-accent)}
+.n-table--wide{min-width:460px}
+.n-table--center th,.n-table--center td{text-align:center}
+.n-table .is-letter{font-size:1.05rem;font-weight:700}
+
+/* ========================= 13. DISCLOSURE ================================ */
+.n-details{margin-top:14px;background:var(--n-surface);border:1px solid var(--n-line);border-radius:var(--n-r-xl);box-shadow:var(--n-shadow-sm)}
+.n-details > summary{
+  display:flex;align-items:center;gap:8px;min-height:var(--n-tap);padding:14px 16px;
+  font-weight:700;font-size:1.05rem;line-height:1.8;color:var(--n-heading);
+  cursor:pointer;list-style:none;border-radius:var(--n-r-xl);transition:background-color .2s var(--n-ease);
+}
+.n-details > summary::-webkit-details-marker{display:none}
+.n-details > summary::before{content:"▸";font-size:.9rem;transition:transform .2s var(--n-ease)}
+[dir="rtl"] .n-details > summary::before{content:"◂"}
+.n-details[open] > summary::before{transform:rotate(90deg)}
+[dir="rtl"] .n-details[open] > summary::before{transform:rotate(-90deg)}
+.n-details > summary:hover{background:var(--n-soft)}
+.n-details__body{padding:0 16px 16px;border-top:1px solid var(--n-line);animation:n-fade .28s var(--n-ease) both}
+.n-details__body h4{margin:18px 0 6px;font-size:1rem;line-height:1.8}
+.n-details__body h5{margin:12px 0 4px;font-size:.9rem;line-height:1.7;color:var(--n-muted)}
+.n-en .n-details > summary{line-height:1.4}
+
+/* =========================== 14. MODAL / SHEET =========================== */
+/* Bottom sheet on mobile, centred dialog from 700px */
+.n-modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;padding:16px;background:var(--n-overlay)}
+.n-modal.is-open{display:flex;animation:n-fade .2s var(--n-ease) both}
+.n-modal__box{
+  width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:18px;
+  background:var(--n-surface-2);color:var(--n-ink);
+  border:1px solid var(--n-gold);border-radius:22px 22px 16px 16px;box-shadow:var(--n-shadow-lg);
+}
+.n-modal.is-open .n-modal__box{animation:n-modal-up .26s var(--n-ease) both}
+.n-modal--wide .n-modal__box{max-width:860px}
+@media (min-width:700px){ .n-modal{align-items:center} .n-modal__box{border-radius:22px;padding:20px} }
+.n-modal__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.n-modal__title{margin:0;font-size:1.15rem;line-height:1.7;color:var(--n-heading)}
+.n-modal__intro{margin:4px 0 0;font-size:.9rem;line-height:1.8;color:var(--n-muted)}
+.n-modal__close{
+  flex:0 0 auto;min-width:44px;min-height:44px;border-radius:var(--n-r-md);
+  border:1px solid var(--n-line);background:var(--n-soft);color:var(--n-ink);font:inherit;cursor:pointer;
+}
+.n-lock{overflow:hidden}
+
+/* ======================= 15. BADGES, ALERTS, MISC ======================== */
+.n-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:0 10px;min-height:24px;
+  font-family:var(--n-font-ui);font-size:.75rem;font-weight:700;line-height:1;
+  border-radius:var(--n-r-pill);background:var(--n-soft);color:var(--n-heading);border:1px solid var(--n-line);
+}
+.n-badge--gold{background:transparent;color:var(--n-gold-text);border-color:var(--n-gold)}
+.n-badge--tier{background:transparent;color:var(--tier);border-color:var(--tier)}
+
+.n-alert{padding:12px 16px;border-radius:var(--n-r-md);border:1px solid var(--n-line);border-inline-start:4px solid var(--n-accent);background:var(--n-surface);font-size:.94rem}
+.n-alert--error{border-inline-start-color:var(--n-err);color:var(--n-ink)}
+.n-alert--gold{border-inline-start-color:var(--n-gold)}
+
+/* Toast (noor.js: Noor.toast("…")) */
+.n-toast-host{position:fixed;inset-inline:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.n-toast{pointer-events:auto;padding:10px 18px;border-radius:var(--n-r-pill);background:var(--n-ink);color:var(--n-bg);font-size:.92rem;box-shadow:var(--n-shadow-lg);animation:n-rise .3s var(--n-ease) both}
+
+/* Skeleton loader */
+.n-skeleton{border-radius:var(--n-r-md);background:linear-gradient(90deg,var(--n-soft) 25%,var(--n-soft-2) 50%,var(--n-soft) 75%);background-size:200% 100%;animation:n-shimmer 1.4s linear infinite;min-height:1em}
+
+/* =============================== 16. MOTION ============================== */
+@keyframes n-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes n-fade{from{opacity:0}to{opacity:1}}
+@keyframes n-modal-up{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes n-shimmer{to{background-position:-200% 0}}
+.n-rise{animation:n-rise var(--n-dur-rise) var(--n-ease) both}
+.n-fade-in{animation:n-fade .4s var(--n-ease) both}
+.n-delay-1{animation-delay:.08s} .n-delay-2{animation-delay:.14s} .n-delay-3{animation-delay:.2s}
+
+/* Smooth light/dark crossfade on themed surfaces */
+.n-card,.n-panel,.n-details,.n-hero,.n-callout,.n-pill,.n-modal__box,.n-badge{
+  transition:background-color var(--n-dur) var(--n-ease), color var(--n-dur) var(--n-ease), border-color var(--n-dur) var(--n-ease), box-shadow var(--n-dur) var(--n-ease);
+}
+
+@media (prefers-reduced-motion: reduce){
+  html[data-theme="noor"] *,html[data-theme="noor"] *::before,html[data-theme="noor"] *::after{
+    animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;
+  }
+}
+
+/* ============================== 17. UTILITIES ============================ */
+.n-muted{color:var(--n-muted)}
+.n-heading{color:var(--n-heading)}
+.n-gold{color:var(--n-gold-text)}
+.n-center{text-align:center}
+.n-num{font-variant-numeric:tabular-nums}
+.n-ltr{direction:ltr;unicode-bidi:isolate}
+.n-mt-0{margin-top:0} .n-mt-2{margin-top:var(--n-s2)} .n-mt-4{margin-top:var(--n-s4)} .n-mt-6{margin-top:var(--n-s6)}
+.n-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ============================ 18. STAT TILES & ELEMENT METERS ============== */
+.n-stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
+.n-stat{background:var(--n-surface);border:1px solid var(--n-line);border-radius:var(--n-r-lg);padding:12px;text-align:center}
+.n-stat__num{font-size:1.6rem;font-weight:800;display:block;line-height:1.4}
+.n-stat__label{font-size:.8rem;color:var(--n-muted);display:block}
+.n-bar-row{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+/* Element colours for .n-meter: add one of these next to .n-meter */
+.n-meter-fire{--tier:#C2410C} .n-meter-earth{--tier:#8A6D3B} .n-meter-air{--tier:#0B5D4D} .n-meter-water{--tier:#1D6FA5}
+html[data-mode="dark"] .n-meter-fire{--tier:#F07A3A} html[data-mode="dark"] .n-meter-earth{--tier:#C4A05A} html[data-mode="dark"] .n-meter-air{--tier:#2DD4BF} html[data-mode="dark"] .n-meter-water{--tier:#5AA9E6}
+@media (max-width:640px){ .n-stat-grid{grid-template-columns:1fr 1fr} .n-stat-grid .n-stat:last-child{grid-column:1 / -1} }
+
+
+/* 19. Fit rows (slim score rows with a tier stripe, number, title, description and bar) */
+.n-fitlist{display:grid;gap:10px}
+.n-fitrow{--tier:var(--n-t2);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 14px;background:var(--n-surface);border:1px solid var(--n-line);border-inline-start:6px solid var(--tier);border-radius:var(--n-r-lg)}
+.n-fitrow.n-tier-0{--tier:var(--n-t0)} .n-fitrow.n-tier-1{--tier:var(--n-t1)} .n-fitrow.n-tier-2{--tier:var(--n-t2)} .n-fitrow.n-tier-3{--tier:var(--n-t3)}
+.n-fitrow--na{--tier:var(--n-line) !important}
+.n-fitrow__num{font-size:1.7rem;font-weight:800;line-height:1.4;min-width:2.2ch;text-align:center;color:var(--tier)}
+.n-fitrow__title{margin:0;font-size:1rem;line-height:1.6;color:var(--n-heading)}
+.n-fitrow__desc{margin:0 0 8px;font-size:.84rem;line-height:1.75;color:var(--n-muted)}
+.n-fitrow__desc b{color:var(--n-ink)}
+.n-fitrow__main{min-width:0}
+</style>
+<style>
+/* Tool-only styles (Harmony). Colours only via var(--n-*). */
+.lt{font-size:1.05rem;font-weight:700}
+.coupleMeaningInline{display:block;margin:5px 2px 0;color:var(--n-muted);font-size:.82rem;line-height:1.75;white-space:normal;max-width:62ch}
+.coupleMeaningInline strong{color:var(--n-ink);font-weight:800}
+.coupleMeaningCell{text-align:start!important;min-width:280px;max-width:440px;line-height:1.75!important}
+.coupleMeaningCell strong{display:block;color:var(--n-ink);margin-bottom:3px}
+.coupleTable{min-width:760px;font-size:.9rem}
+.coupleTable td.is-num{font-weight:700}
+.coupleCurrent{font-size:.85rem;font-weight:700;color:var(--n-accent)}
+.n-pill--button .n-pill__strong{font-weight:800}
+.factorTable .coupleMeaningRow{font-size:.84rem;line-height:1.8;color:var(--n-muted);text-align:start;background:var(--n-soft-2)}
+.factorTable .coupleMeaningRow strong{color:var(--n-ink)}
+.srcLine{display:block;font-size:.78rem;font-weight:400;color:var(--n-muted);line-height:1.6}
+/* Factor table: fits any phone width, text wraps instead of scrolling */
+.factorTable{table-layout:fixed}
+.factorTable th,.factorTable td{overflow-wrap:anywhere;word-break:normal;vertical-align:middle}
+.factorTable .fcFactor{width:33%} .factorTable .fcCompare{width:34%} .factorTable .fcScore{width:18%} .factorTable .fcWeight{width:15%}
+@media (max-width:640px){
+  .n-pill__hint{display:none}
+  .n-table th,.n-table td{padding:6px 5px}
+}
+</style>
+<script>
+/*!
+ * NOOR DESIGN SYSTEM · noor.js v1.0
+ * Small, dependency-free behaviours that go with noor.css.
+ *
+ *   Noor.theme   light / dark / auto (follows the OS), remembered per browser
+ *   Noor.i18n    Urdu ⇄ English with a crossfade, flips dir + fonts, [data-i18n]
+ *   Noor.modal   accessible dialog / bottom sheet (focus trap, Esc, returns focus)
+ *   Noor.seg     segmented controls (aria-pressed) that fire "n:change"
+ *   Noor.field   show / clear field errors with proper aria wiring
+ *   Noor.urdu    Urdu-only input filter that works with phone IMEs
+ *   Noor.score   animated score ring + tier helper
+ *   Noor.toast   brief message at the bottom of the screen
+ *
+ * Declarative hooks (auto-wired on load, no JS needed):
+ *   <button data-noor-mode-toggle>            dark/light toggle (shows 🌙 / ☀️)
+ *   <button data-noor-lang-toggle>            language toggle (needs Noor.i18n.init)
+ *   <button data-noor-open="modalId">         opens .n-modal#modalId
+ *   <button data-noor-close>                  closes the modal it sits in
+ *   <div class="n-seg" data-noor-seg>         segmented group
+ *   <input data-noor-urdu data-noor-hint="id">  Urdu-only field (hint shown on rejection)
+ *   <div class="n-score" data-noor-score="84">  animates on load
+ */
+(function (global) {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function emit(el, name, detail) { el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail })); }
+  var reduceMotion = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------ THEME ------------------------------ */
+  var theme = {
+    key: 'noor-mode',
+    mq: global.matchMedia ? global.matchMedia('(prefers-color-scheme: dark)') : null,
+    /** Resolved mode actually on screen: 'light' | 'dark' */
+    current: function () {
+      var m = root.getAttribute('data-mode') || 'auto';
+      if (m === 'auto') return (theme.mq && theme.mq.matches) ? 'dark' : 'light';
+      return m;
+    },
+    /** mode: 'light' | 'dark' | 'auto' */
+    set: function (mode, persist) {
+      root.setAttribute('data-mode', mode);
+      if (persist !== false) store(theme.key, mode);
+      theme.sync();
+      emit(root, 'n:theme', { mode: mode, resolved: theme.current() });
+    },
+    toggle: function () { theme.set(theme.current() === 'dark' ? 'light' : 'dark'); },
+    sync: function () {
+      var dark = theme.current() === 'dark';
+      $$('[data-noor-mode-toggle]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(dark));
+        if (!b.hasAttribute('data-noor-keep-label')) b.textContent = dark ? '☀️' : '🌙';
+      });
+      var meta = $('meta[name="theme-color"]');
+      if (!meta) { meta = doc.createElement('meta'); meta.name = 'theme-color'; doc.head.appendChild(meta); }
+      meta.content = getComputedStyle(root).getPropertyValue('--n-bg').trim() || (dark ? '#0F1B19' : '#FAF7F0');
+    },
+    init: function () {
+      var saved = store(theme.key);
+      if (saved === 'light' || saved === 'dark' || saved === 'auto') root.setAttribute('data-mode', saved);
+      else if (!root.hasAttribute('data-mode')) root.setAttribute('data-mode', 'auto');
+      if (theme.mq) {
+        var onChange = function () { if ((root.getAttribute('data-mode') || 'auto') === 'auto') theme.sync(); };
+        theme.mq.addEventListener ? theme.mq.addEventListener('change', onChange) : theme.mq.addListener(onChange);
+      }
+      theme.sync();
+    }
+  };
+
+  /* ------------------------------ I18N ------------------------------- */
+  var i18n = {
+    strings: {}, lang: root.getAttribute('lang') || 'ur', rtl: ['ur', 'ar', 'fa', 'ps', 'sd'],
+    busy: false, queued: null, onChange: null, key: 'noor-lang',
+    /** opts: { strings:{ur:{},en:{}}, lang:'ur', remember:true, onChange:fn(lang) } */
+    init: function (opts) {
+      opts = opts || {};
+      i18n.strings = opts.strings || i18n.strings;
+      i18n.onChange = opts.onChange || null;
+      i18n.remember = opts.remember !== false;
+      var saved = i18n.remember ? store(i18n.key) : null;
+      i18n.apply(saved && i18n.strings[saved] ? saved : (opts.lang || i18n.lang), false);
+    },
+    t: function (key, vars) {
+      var s = (i18n.strings[i18n.lang] || {})[key];
+      if (s == null) return key;
+      return vars ? String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; }) : s;
+    },
+    /** Applies instantly (no fade). Used on first load. */
+    apply: function (lang, notify) {
+      i18n.lang = lang;
+      root.lang = lang;
+      root.dir = i18n.rtl.indexOf(lang) >= 0 ? 'rtl' : 'ltr';
+      if (doc.body) doc.body.classList.toggle('n-en', root.dir === 'ltr');
+      $$('[data-i18n]').forEach(function (el) {
+        var v = (i18n.strings[lang] || {})[el.getAttribute('data-i18n')];
+        if (v != null) el.textContent = v;
+      });
+      $$('[data-i18n-attr]').forEach(function (el) {   // data-i18n-attr="placeholder:key;aria-label:key2"
+        el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+          var p = pair.split(':'), v = (i18n.strings[lang] || {})[(p[1] || '').trim()];
+          if (p[0] && v != null) el.setAttribute(p[0].trim(), v);
+        });
+      });
+      $$('[data-noor-lang-toggle]').forEach(function (b) {
+        var other = b.getAttribute('data-' + lang + '-label');
+        if (other) b.textContent = other;
+      });
+      if (i18n.remember) store(i18n.key, lang);
+      if (notify !== false) {
+        if (typeof i18n.onChange === 'function') i18n.onChange(lang);
+        emit(root, 'n:lang', { lang: lang });
+      }
+    },
+    /** Crossfades to a language. Rapid calls are queued, never lost. */
+    set: function (lang) {
+      if (i18n.busy) { i18n.queued = lang; return; }
+      var wrap = $('.n-wrap');
+      if (!wrap || reduceMotion) { i18n.apply(lang); return; }
+      i18n.busy = true;
+      wrap.classList.add('is-fading');
+      setTimeout(function () {
+        i18n.apply(lang);
+        requestAnimationFrame(function () {
+          wrap.classList.remove('is-fading');
+          i18n.busy = false;
+          if (i18n.queued && i18n.queued !== i18n.lang) { var q = i18n.queued; i18n.queued = null; i18n.set(q); }
+          else i18n.queued = null;
+        });
+      }, 150);
+    },
+    toggle: function (a, b) {
+      a = a || 'ur'; b = b || 'en';
+      var target = (i18n.queued || i18n.lang) === a ? b : a;
+      i18n.set(target);
+    }
+  };
+
+  /* ------------------------------ MODAL ------------------------------ */
+  var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  var modal = {
+    stack: [],
+    open: function (el) {
+      el = typeof el === 'string' ? doc.getElementById(el) : el;
+      if (!el || el.classList.contains('is-open')) return;
+      el._returnFocus = doc.activeElement;
+      el.hidden = false;
+      el.classList.add('is-open');
+      el.setAttribute('aria-hidden', 'false');
+      doc.body.classList.add('n-lock');
+      modal.stack.push(el);
+      var first = $('[data-noor-autofocus]', el) || $('.n-modal__close', el) || $(FOCUSABLE, el);
+      if (first) setTimeout(function () { first.focus(); }, 30);
+      emit(el, 'n:open');
+    },
+    close: function (el) {
+      el = el ? (typeof el === 'string' ? doc.getElementById(el) : el) : modal.stack[modal.stack.length - 1];
+      if (!el || !el.classList.contains('is-open')) return;
+      el.classList.remove('is-open');
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+      modal.stack = modal.stack.filter(function (m) { return m !== el; });
+      if (!modal.stack.length) doc.body.classList.remove('n-lock');
+      if (el._returnFocus && el._returnFocus.focus) { try { el._returnFocus.focus(); } catch (e) {} }
+      emit(el, 'n:close');
+    },
+    _key: function (e) {
+      var top = modal.stack[modal.stack.length - 1];
+      if (!top) return;
+      if (e.key === 'Escape') { e.preventDefault(); modal.close(top); return; }
+      if (e.key !== 'Tab') return;
+      var items = $$(FOCUSABLE, top).filter(function (n) { return n.offsetParent !== null; });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+
+  /* --------------------------- SEGMENTED ---------------------------- */
+  var seg = {
+    value: function (group) { var b = $('[aria-pressed="true"]', group); return b ? b.getAttribute('data-value') : ''; },
+    set: function (group, value) {
+      $$('.n-seg__btn', group).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === value)); });
+    },
+    reset: function (group) { $$('.n-seg__btn', group).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); }
+  };
+
+  /* ----------------------------- FIELDS ----------------------------- */
+  var field = {
+    /** input: element or id; msg: text. Expects a sibling .n-error or creates one. */
+    error: function (input, msg) {
+      input = typeof input === 'string' ? doc.getElementById(input) : input;
+      if (!input) return;
+      var box = input.closest('.n-field') || input.parentNode;
+      var err = $('.n-error', box);
+      if (!err) { err = doc.createElement('p'); err.className = 'n-error'; box.appendChild(err); }
+      if (!err.id) err.id = (input.id || 'n-f' + Math.random().toString(36).slice(2)) + '-err';
+      err.textContent = msg; err.hidden = false; err.setAttribute('role', 'alert');
+      input.setAttribute('aria-invalid', 'true');
+      var ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+      if (ids.indexOf(err.id) < 0) ids.push(err.id);
+      input.setAttribute('aria-describedby', ids.join(' '));
+    },
+    clear: function (input) {
+      input = typeof input === 'string' ? doc.getElementById(input) : input;
+      if (!input) return;
+      var box = input.closest('.n-field') || input.parentNode, err = $('.n-error', box);
+      if (err) err.hidden = true;
+      input.removeAttribute('aria-invalid');
+    },
+    /** Scrolls to and focuses the first visible error on the page */
+    focusFirstError: function () {
+      var bad = $('[aria-invalid="true"]');
+      if (!bad) return;
+      try { bad.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); } catch (e) { bad.scrollIntoView(); }
+      setTimeout(function () { bad.focus({ preventScroll: true }); }, 250);
+    }
+  };
+
+  /* --------------------------- URDU INPUT --------------------------- */
+  var URDU_OK = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿ ]/;
+  var URDU_DIGIT = /[٠-٩۰-۹]/;
+  var urdu = {
+    /** Returns { text, removed } — keeps Arabic-script letters and spaces only. */
+    filter: function (v, opts) {
+      opts = opts || {};
+      var out = '', removed = false;
+      Array.from(String(v)).forEach(function (ch) {
+        if (!opts.allowDigits && URDU_DIGIT.test(ch)) { removed = true; return; }
+        if (URDU_OK.test(ch)) out += ch;
+        else if (ch === ' ') out += ' ';
+        else removed = true;
+      });
+      return { text: out, removed: removed };
+    },
+    /** Attach to an input. Waits for IME composition to finish (fixes mobile keyboards). */
+    attach: function (input, hintEl, opts) {
+      input = typeof input === 'string' ? doc.getElementById(input) : input;
+      hintEl = typeof hintEl === 'string' ? doc.getElementById(hintEl) : hintEl;
+      if (!input || input._noorUrdu) return;
+      input._noorUrdu = true;
+      var composing = false;
+      function run() {
+        var v = input.value, res = urdu.filter(v, opts);
+        if (res.text !== v) {
+          var pos = typeof input.selectionStart === 'number' ? input.selectionStart : v.length;
+          var before = urdu.filter(v.slice(0, pos), opts).text.length;
+          input.value = res.text;
+          try { input.setSelectionRange(before, before); } catch (e) {}
+        }
+        if (res.removed && hintEl) {
+          hintEl.hidden = false;
+          clearTimeout(hintEl._t);
+          hintEl._t = setTimeout(function () { hintEl.hidden = true; }, 2600);
+        }
+      }
+      input.addEventListener('compositionstart', function () { composing = true; });
+      input.addEventListener('compositionend', function () { composing = false; run(); });
+      input.addEventListener('input', function (e) { if (!composing && !e.isComposing) run(); });
+    }
+  };
+
+  /* ----------------------------- SCORE ------------------------------ */
+  var score = {
+    thresholds: [80, 65, 50],
+    /** Returns 0..3 (0 = best). Pass your own thresholds per product. */
+    tier: function (v, t) { t = t || score.thresholds; return v >= t[0] ? 0 : v >= t[1] ? 1 : v >= t[2] ? 2 : 3; },
+    /** Sets tier class + animates the ring/number from 0 to value. */
+    animate: function (ring, value, opts) {
+      ring = typeof ring === 'string' ? doc.getElementById(ring) : ring;
+      if (!ring) return;
+      opts = opts || {};
+      value = Math.max(0, Math.min(100, Math.round(+value || 0)));
+      var tier = opts.tier != null ? opts.tier : score.tier(value, opts.thresholds);
+      ring.className = ring.className.replace(/\bn-tier-\d\b/g, '').trim() + ' n-tier-' + tier;
+      var num = $('.n-score__num', ring), dur = reduceMotion ? 0 : (opts.duration || 750), start = null;
+      ring.setAttribute('role', 'img');
+      ring.setAttribute('aria-label', (opts.label || '') + ' ' + value + ' / 100');
+      if (!dur) { ring.style.setProperty('--p', value); if (num) num.textContent = value; return tier; }
+      function step(ts) {
+        if (!start) start = ts;
+        var t = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - t, 3);
+        ring.style.setProperty('--p', (e * value).toFixed(1));
+        if (num) num.textContent = String(Math.round(e * value));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      return tier;
+    }
+  };
+
+  /* ----------------------------- TOAST ------------------------------ */
+  function toast(msg, ms) {
+    var host = $('.n-toast-host');
+    if (!host) { host = doc.createElement('div'); host.className = 'n-toast-host'; host.setAttribute('aria-live', 'polite'); doc.body.appendChild(host); }
+    var t = doc.createElement('div'); t.className = 'n-toast'; t.textContent = msg; host.appendChild(t);
+    setTimeout(function () { t.style.transition = 'opacity .3s'; t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 320); }, ms || 2200);
+  }
+
+  /* ---------------------------- UTILITIES ---------------------------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (res, rej) {
+      var ta = doc.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      doc.body.appendChild(ta); ta.select();
+      try { doc.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } ta.remove();
+    });
+  }
+
+  /* --------------------------- AUTO-WIRING --------------------------- */
+  function wire() {
+    theme.init();
+    doc.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target : e.target.parentElement;
+      if (!t) return;
+      var b;
+      if ((b = t.closest('[data-noor-mode-toggle]'))) {
+        b.classList.add('is-spinning'); setTimeout(function () { b.classList.remove('is-spinning'); }, 340);
+        theme.toggle(); return;
+      }
+      if ((b = t.closest('[data-noor-lang-toggle]'))) {
+        i18n.toggle(b.getAttribute('data-langs') ? b.getAttribute('data-langs').split(',')[0] : 'ur',
+                    b.getAttribute('data-langs') ? b.getAttribute('data-langs').split(',')[1] : 'en'); return;
+      }
+      if ((b = t.closest('[data-noor-open]'))) { e.preventDefault(); modal.open(b.getAttribute('data-noor-open')); return; }
+      if ((b = t.closest('[data-noor-close]'))) { modal.close(b.closest('.n-modal')); return; }
+      if (t.classList.contains('n-modal') && t.classList.contains('is-open')) { modal.close(t); return; }
+      if ((b = t.closest('a[data-noor-nav], .n-wrap > a.n-btn--link:first-child')) && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !b.target) {
+        var href = b.getAttribute('href');
+        if (href && !/^(https?:|mailto:|#|javascript:)/i.test(href)) {
+          e.preventDefault();
+          var w = $('.n-wrap');
+          if (reduceMotion || !w) { global.location.href = href; return; }
+          w.classList.add('is-leaving');
+          setTimeout(function () { global.location.href = href; }, 230);
+          return;
+        }
+      }
+      if ((b = t.closest('[data-noor-seg] .n-seg__btn'))) {
+        var g = b.closest('[data-noor-seg]');
+        seg.set(g, b.getAttribute('data-value'));
+        emit(g, 'n:change', { value: b.getAttribute('data-value') });
+      }
+    });
+    doc.addEventListener('keydown', modal._key);
+    $$('[data-noor-urdu]').forEach(function (el) { urdu.attach(el, el.getAttribute('data-noor-hint')); });
+    $$('[data-noor-score]').forEach(function (el) { score.animate(el, el.getAttribute('data-noor-score')); });
+    $$('.n-modal').forEach(function (m) {
+      if (!m.classList.contains('is-open')) { m.hidden = true; m.setAttribute('aria-hidden', 'true'); }
+    });
+    $$('[data-noor-seg]').forEach(function (g) { if (!g.getAttribute('role')) g.setAttribute('role', 'group'); });
+  }
+
+  // Apply saved mode immediately (before paint) to avoid a light flash in dark mode
+  (function early() {
+    var s = store('noor-mode');
+    if (s === 'light' || s === 'dark' || s === 'auto') root.setAttribute('data-mode', s);
+  })();
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', wire); else wire();
+  // coming back with the browser's Back button: undo the leaving fade
+  global.addEventListener('pageshow', function () { var w = $('.n-wrap'); if (w) w.classList.remove('is-leaving'); });
+
+  global.Noor = { theme: theme, i18n: i18n, modal: modal, seg: seg, field: field, urdu: urdu, score: score, toast: toast, esc: esc, copy: copy, version: '1.0.0' };
+})(window);
+
+</script>
+<script>
+/* =============================================================================
+   core.js  —  Abjad / Numerology / Astrology shared engine   (v1.0 — FROZEN)
+   -----------------------------------------------------------------------------
+   * Pure logic only: no HTML, no DOM, no UI text. Works in a browser (global
+     "AbjadCore") and in Node (module.exports) for testing.
+   * Logic is copied unchanged from Abjad_Compatibility_Calculator_4.html.
+   * ONE deliberate fix: planet-friendship between sign lords is now symmetric
+     (CONFIG.symmetricLords). The original was directional, so swapping Person 1 and
+     Person 2 changed scores by up to 3 points. Set it to false to get the old behaviour.
+   * Section 6 ("EXTRAS") holds the only new code: small generic helpers.
+   * RULE: do not edit this file. New shared logic goes in a NEW file.
+   * Element index order everywhere: 0=Fire(آگ) 1=Earth(مٹی) 2=Air(ہوا) 3=Water(پانی)
+   * Zodiac index 0..11 = Aries..Pisces. Burj number 1..12. Planet index 0..6 =
+     Saturn,Sun,Moon,Mars,Mercury,Jupiter,Venus (this equals total mod 7).
+   ============================================================================ */
+(function (root) {
+'use strict';
+
+/* ===== 1. CONFIG (tables, weights, flags) ===== */
+const CONFIG = {
+  abjad: {
+    'ا':[1,0], 'آ':[1,0], 'أ':[1,0], 'إ':[1,0], 'ٱ':[1,0], 'ء':[1,0],
+    'ب':[2,2], 'پ':[2,2],
+    'ج':[3,3], 'چ':[3,3],
+    'د':[4,1], 'ڈ':[4,1],
+    'ہ':[5,0], 'ھ':[5,0], 'ۃ':[5,0], 'ة':[5,0], 'ە':[5,0],
+    'و':[6,2], 'ؤ':[6,2],
+    'ز':[7,3], 'ژ':[7,3],
+    'ح':[8,1],
+    'ط':[9,0],
+    'ی':[10,2], 'ي':[10,2], 'ے':[10,2], 'ئ':[10,2], 'ى':[10,2],
+    'ک':[20,3], 'گ':[20,3], 'ك':[20,3], 'ڪ':[20,3],
+    'ل':[30,1],
+    'م':[40,0],
+    'ن':[50,2], 'ں':[50,2],
+    'س':[60,3],
+    'ع':[70,1],
+    'ف':[80,0],
+    'ص':[90,2],
+    'ق':[100,3],
+    'ر':[200,1], 'ڑ':[200,1],
+    'ش':[300,0],
+    'ت':[400,2], 'ٹ':[400,2],
+    'ث':[500,3],
+    'خ':[600,1],
+    'ذ':[700,0],
+    'ض':[800,2],
+    'ظ':[900,3],
+    'غ':[1000,1]
+  },
+  flags: {
+    countDoChashmiHe: true,
+    hamzaValue: 1,
+    ignoreShadda: true
+  },
+  defaultUtcOffset: 5,
+  symmetricLords: true,   // ONLY deviation from the original file: see header note
+  elementMatrix: [
+    [80, 70, 85, 25],
+    [70, 80, 25, 90],
+    [85, 25, 80, 70],
+    [25, 90, 70, 80]
+  ],
+  numberMatrix: null,
+  signRelation: [70, 45, 80, 45, 90, 40, 55],
+  coupleQuality: {1:80, 2:85, 3:80, 4:55, 5:70, 6:95, 7:65, 8:50, 9:70},
+  weights: {
+    lifePath: 18, nameNumber: 12, cross: 10, dayNumber: 8,
+    abjadElement: 15, sun: 10, moon: 13, burj: 6, couple: 8
+  },
+  nameOnlyWeights: { nameNumber: 25, combinedNumber: 20, abjadElement: 40, crossNameCombined: 15 },
+  /* Score scale: raw weighted sums run low (best pair ~79). The sum is multiplied by `scale` BEFORE the
+     penalty and the caps, so caps still bind. `maxShown` is the highest score ever displayed. */
+  scale: 1.165,
+  maxShown: 97,
+  caps: { lifePathClashMax: 69, badElementPenalty: 5 },
+  badElementPairs: [[0,3],[1,2]],
+  tiers: [80, 65, 50],
+  zodiac: ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],
+  planets: ['Saturn','Sun','Moon','Mars','Mercury','Jupiter','Venus']
+};
+
+CONFIG.numberMatrix = (function () {
+  const m = [];
+  for (let i = 0; i < 9; i++) { m.push(new Array(9).fill(55)); }
+  for (let i = 0; i < 9; i++) { m[i][i] = 90; }
+  m[0][0] = 75;
+  m[3][3] = 65;
+  m[7][7] = 65;
+  m[0][4] = 80; m[4][0] = 80; // 1-5 friendly exception
+  const strong = [[1,2],[2,7],[3,6],[6,9],[4,7]];
+  strong.forEach(function (p) { m[p[0]-1][p[1]-1] = 85; m[p[1]-1][p[0]-1] = 85; });
+  const friendly = [[1,4],[1,7],[3,9],[4,8]];
+  friendly.forEach(function (p) { m[p[0]-1][p[1]-1] = 70; m[p[1]-1][p[0]-1] = 70; });
+  const mild = [[1,6],[2,3],[2,6],[3,5],[5,6]];
+  mild.forEach(function (p) { m[p[0]-1][p[1]-1] = 40; m[p[1]-1][p[0]-1] = 40; });
+  const clash = [[1,8],[2,8],[2,9],[3,4],[4,9],[6,8],[8,9]];
+  clash.forEach(function (p) { m[p[0]-1][p[1]-1] = 25; m[p[1]-1][p[0]-1] = 25; });
+  return m;
+})();
+
+
+/* ===== 2. UTILITIES ===== */
+function norm360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+function dr(n) {
+  n = Math.abs(Math.round(n));
+  if (n === 0) return 0;
+  while (n > 9) {
+    let s = 0;
+    while (n > 0) { s += n % 10; n = Math.floor(n / 10); }
+    n = s;
+  }
+  return n;
+}
+function personalNumber(p) { return dr(p.nameNumber + p.lifePath + p.dayNumber) || 1; }
+
+/* ===== 3. URDU NORMALISATION + ABJAD ENGINE ===== */
+const URDU_VARIANTS = {
+  'ي':'ی', 'ى':'ی', 'ك':'ک', 'ڪ':'ک', 'ە':'ہ', 'ة':'ہ', 'ۃ':'ہ',
+  'أ':'ا', 'إ':'ا', 'ٱ':'ا', 'ؤ':'و'
+};
+function normalizeUrdu(s) {
+  if (!s) return '';
+  let out = '';
+  for (const ch of String(s)) {
+    const code = ch.codePointAt(0);
+    if (code >= 0x064B && code <= 0x065F) continue;
+    if (code === 0x0670 || code === 0x0640) continue;
+    if (code >= 0x0660 && code <= 0x0669) continue;
+    if (code >= 0x06F0 && code <= 0x06F9) continue;
+    if (code === 0x200C || code === 0x200D) continue;
+    if (ch === ' ' || ch === '\u00A0') continue;
+    let c = URDU_VARIANTS[ch] || ch;
+    if (!CONFIG.abjad[c]) continue;
+    if (c === 'ھ' && !CONFIG.flags.countDoChashmiHe) continue;
+    out += c;
+  }
+  return out;
+}
+const URDU_ALLOWED = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF ]/;
+const URDU_DIAC = /[\u064B-\u065F\u0670\u0640]/;
+const URDU_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/;
+function filterUrduInput(v) {
+  let out = '', removed = false;
+  for (const ch of String(v)) {
+    if (URDU_DIAC.test(ch)) continue;
+    if (URDU_DIGITS.test(ch)) { removed = true; continue; }
+    if (URDU_ALLOWED.test(ch)) { out += ch; }
+    else if (ch === '\u00A0') { out += ' '; }
+    else { removed = true; }
+  }
+  return { text: out, removed: removed };
+}
+
+/* ============================ ABJAD ENGINE ============================== */
+function abjadRows(normalized) {
+  const rows = [];
+  for (const ch of normalized) {
+    const info = CONFIG.abjad[ch];
+    if (!info) continue;
+    if (ch === 'ھ' && !CONFIG.flags.countDoChashmiHe) continue;
+    let v = info[0], e = info[1], count = 1;
+    if (ch === 'ء') v = CONFIG.flags.hamzaValue;
+    rows.push({ ch: ch, v: v, e: e, count: count });
+  }
+  return rows;
+}
+function sumRows(rows) { return rows.reduce(function (s, r) { return s + r.v; }, 0); }
+function abjadSum(str) { return sumRows(abjadRows(normalizeUrdu(str))); }
+
+/* ===== 4. ASTRONOMY + PERSON MODEL + 5. SCORING ===== */
+function julianDay(y, m, d, hoursUT) {
+  const a = Math.floor((14 - m) / 12);
+  const yy = y + 4800 - a;
+  const mm = m + 12 * a - 3;
+  const jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy +
+              Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  return jdn - 0.5 + hoursUT / 24;
+}
+const R = Math.PI / 180;
+function sunLongitude(jd) {
+  const n = jd - 2451545.0;
+  const Lsun = 280.460 + 0.9856474 * n;
+  const g = (357.528 + 0.9856003 * n) * R;
+  return norm360(Lsun + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
+}
+function moonLongitude(jd) {
+  const d = jd - 2451545.0;
+  const Lp = 218.3165 + 13.176396 * d;
+  const D  = (297.8502 + 12.190749 * d) * R;
+  const M  = (357.5291 + 0.98560028 * d) * R;
+  const Mp = (134.9634 + 13.064993 * d) * R;
+  const F  = (93.2721 + 13.229350 * d) * R;
+  const lon =
+      Lp
+    + 6.288774 * Math.sin(Mp)
+    + 1.274027 * Math.sin(2 * D - Mp)
+    + 0.658314 * Math.sin(2 * D)
+    + 0.213618 * Math.sin(2 * Mp)
+    - 0.185116 * Math.sin(M)
+    - 0.114332 * Math.sin(2 * F)
+    + 0.058793 * Math.sin(2 * D - 2 * Mp)
+    + 0.057066 * Math.sin(2 * D - M - Mp)
+    + 0.053322 * Math.sin(2 * D + Mp)
+    + 0.045758 * Math.sin(2 * D - M)
+    - 0.040923 * Math.sin(M - Mp)
+    - 0.034720 * Math.sin(D)
+    - 0.030383 * Math.sin(M + Mp);
+  return norm360(lon);
+}
+const SUN_ELEM_BY_QUARTER = [0, 1, 2, 3]; // Aries Fire, Taurus Earth, Gemini Air, Cancer Water
+function sunElement(sign) { return SUN_ELEM_BY_QUARTER[sign % 4]; }
+
+/* ============================ PERSON MODEL ============================== */
+function parseYmd(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return { y: y, m: mo, d: d };
+}
+function parseTime(s) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(s || ''));
+  if (!m) return 12;
+  return Math.min(23, +m[1]) + Math.min(59, +m[2]) / 60;
+}
+function todayStr() {
+  const d = new Date();
+  const p = function (n) { return String(n).padStart(2, '0'); };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function dominantList(arr) {
+  var m = Math.max.apply(null, arr);
+  if (m <= 0) return [];
+  var out = [];
+  for (var i = 0; i < 4; i++) if (arr[i] === m) out.push(i);
+  return out;
+}
+function expectedElementScore(profileA, profileB, matrix) {
+  let total = 0;
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) total += profileA[i] * profileB[j] * matrix[i][j];
+  }
+  return total;
+}
+function mixedElementProfile(rows) {
+  const counts = [0, 0, 0, 0];
+  const values = [0, 0, 0, 0];
+  rows.forEach(function (r) { counts[r.e] += r.count; values[r.e] += r.v; });
+  const countTotal = counts.reduce(function (a, b) { return a + b; }, 0);
+  const valueTotal = values.reduce(function (a, b) { return a + b; }, 0);
+  const countProfile = countTotal ? counts.map(function (v) { return v / countTotal; }) : [0.25, 0.25, 0.25, 0.25];
+  const valueProfile = valueTotal ? values.map(function (v) { return v / valueTotal; }) : [0.25, 0.25, 0.25, 0.25];
+  return countProfile.map(function (v, i) { return 0.5 * v + 0.5 * valueProfile[i]; });
+}
+function buildPerson(data, opts) {
+  const p = Object.assign({}, data);
+  const nameN = normalizeUrdu(data.name);
+  const motherN = normalizeUrdu(data.mother);
+  p.nameRows = abjadRows(nameN);
+  p.motherRows = abjadRows(motherN);
+  p.N = sumRows(p.nameRows);
+  p.M = sumRows(p.motherRows);
+  p.J = p.N + p.M;
+  p.nameNumber = dr(p.N) || 1;
+  p.combinedNumber = dr(p.J) || 1;
+  /* NEVER assume a birth date: with no valid date every date-based field stays null. */
+  const useDob = !(opts && opts.useDob === false);
+  const dob = useDob ? parseYmd(data.dobStr) : null;
+  p.hasDob = !!dob;
+  p.dob = dob;
+  if (dob) {
+    p.dayNumber = dr(dob.d) || 1;
+    const dd = dr(dob.d), mm = dr(dob.m), yy = dr(dob.y);
+    const sLife = dd + mm + yy;
+    p.lifePath = dr(sLife) || 1;
+    p.personal = personalNumber(p);
+    p.lifeSteps = { dd: dd, mm: mm, yy: yy, s: sLife };
+    const masters = [];
+    if ([11, 22, 33].indexOf(sLife) >= 0) masters.push(sLife);
+    if ([11, 22].indexOf(dob.d) >= 0) masters.push(dob.d);
+    if (dob.m === 11) masters.push(11);
+    p.masters = masters.filter(function (v, i, a) { return a.indexOf(v) === i; });
+  } else {
+    p.dayNumber = null; p.lifePath = null; p.personal = null; p.lifeSteps = null; p.masters = [];
+    p.nameScoreProfile = mixedElementProfile(p.nameRows);
+    p.motherScoreProfile = mixedElementProfile(p.motherRows);
+    p.scoreProfile = p.nameScoreProfile.map(function (v, i) { return 0.5 * v + 0.5 * p.motherScoreProfile[i]; });
+    p.scoreProfileDominant = dominantList(p.scoreProfile);
+  }
+  const nameCnt = [0, 0, 0, 0];
+  const nameVal = [0, 0, 0, 0];
+  p.nameRows.forEach(function (r) { nameCnt[r.e] += r.count; nameVal[r.e] += r.v; });
+  p.nameCounts = nameCnt;
+  p.nameVals = nameVal;
+  p.nameProfile = p.N
+    ? [nameVal[0]/p.N, nameVal[1]/p.N, nameVal[2]/p.N, nameVal[3]/p.N]
+    : [0.25, 0.25, 0.25, 0.25];
+  p.nameCountDominant = dominantList(nameCnt);
+  p.nameValueDominant = dominantList(nameVal);
+  const cnt = [0, 0, 0, 0];
+  const val = [0, 0, 0, 0];
+  p.nameRows.forEach(function (r) { cnt[r.e] += r.count; val[r.e] += r.v; });
+  p.motherRows.forEach(function (r) { cnt[r.e] += r.count; val[r.e] += r.v; });
+  p.counts = cnt;
+  p.vals = val;
+  p.profile = p.J ? [val[0]/p.J, val[1]/p.J, val[2]/p.J, val[3]/p.J] : [0.25, 0.25, 0.25, 0.25];
+  p.countDominant = dominantList(cnt);
+  p.valueDominant = dominantList(val);
+  p.primary = [1, 0, 2, 3][p.J % 4];
+  let burj = p.J % 12; if (burj === 0) burj = 12;
+  p.burj = burj;
+  p.planetIdx = p.J % 7;
+  if (dob) {
+    const offset = CONFIG.defaultUtcOffset;
+    const hoursLocal = data.timeStr ? parseTime(data.timeStr) : 12;
+    p.timeEstimated = !data.timeStr;
+    const jd = julianDay(dob.y, dob.m, dob.d, hoursLocal - offset);
+    const sl = sunLongitude(jd);
+    p.sunLon = sl;
+    p.sunSign = Math.floor(sl / 30) % 12;
+    if (data.timeStr) {
+      const ml = moonLongitude(jd);
+      p.moonLons = [ml];
+      p.moonSigns = [Math.floor(ml / 30) % 12];
+      p.moonAmbiguous = false;
+    } else {
+      const jd0 = julianDay(dob.y, dob.m, dob.d, 0 - offset);
+      const jd1 = julianDay(dob.y, dob.m, dob.d, (23 + 59 / 60) - offset);
+      const l0 = moonLongitude(jd0);
+      const l1 = moonLongitude(jd1);
+      const s0 = Math.floor(l0 / 30) % 12;
+      const s1 = Math.floor(l1 / 30) % 12;
+      p.moonLons = [l0, l1];
+      if (s0 !== s1) { p.moonSigns = [s0, s1]; p.moonAmbiguous = true; }
+      else { p.moonSigns = [s0]; p.moonAmbiguous = false; }
+    }
+  } else {
+    p.timeEstimated = null; p.sunLon = null; p.sunSign = null; p.moonLons = null; p.moonSigns = null; p.moonAmbiguous = null;
+  }
+  return p;
+}
+
+/* ============================== SCORING ================================= */
+function signDistance(a, b) {
+  const d = Math.abs(a - b);
+  return d > 6 ? 12 - d : d;
+}
+function isBadElementPair(a, b) {
+  return CONFIG.badElementPairs.some(function (pr) {
+    return (pr[0] === a && pr[1] === b) || (pr[0] === b && pr[1] === a);
+  });
+}
+const LORD_BY_SIGN = [3, 6, 4, 2, 1, 4, 6, 3, 5, 0, 0, 5];
+const LORD_FRIENDS = {
+  1: { f: [2,3,5], n: [4], e: [6,0] },
+  2: { f: [1,4], n: [3,5,6,0], e: [] },
+  3: { f: [1,2,5], n: [4], e: [6,0] },
+  4: { f: [1,6], n: [2,3,5,0], e: [] },
+  5: { f: [1,2,3], n: [0], e: [4,6] },
+  6: { f: [4,0], n: [3,5], e: [1,2] },
+  0: { f: [4,6], n: [5], e: [1,2,3] }
+};
+function lordFriendshipDirected(aLord, bLord) {
+  if (aLord === bLord) return 85;
+  const fr = LORD_FRIENDS[aLord];
+  if (!fr) return 55;
+  if (fr.f.indexOf(bLord) !== -1) return 80;
+  if (fr.e.indexOf(bLord) !== -1) return 30;
+  return 55;
+}
+/* Original rule is directional (A->B differs from B->A), which made score(A,B) != score(B,A).
+   With CONFIG.symmetricLords = true (default) both directions are averaged. Set false to reproduce the old file exactly. */
+function lordFriendship(aLord, bLord) {
+  if (!CONFIG.symmetricLords) return lordFriendshipDirected(aLord, bLord);
+  return (lordFriendshipDirected(aLord, bLord) + lordFriendshipDirected(bLord, aLord)) / 2;
+}
+function signScore(a, b) {
+  const dScore = CONFIG.signRelation[signDistance(a, b)];
+  const lScore = lordFriendship(LORD_BY_SIGN[a], LORD_BY_SIGN[b]);
+  return 0.6 * dScore + 0.4 * lScore;
+}
+function scorePairNameOnly(A, B) {
+  const n = CONFIG.numberMatrix;
+  const weights = CONFIG.nameOnlyWeights;
+  const k = CONFIG.scale || 1;
+  const elementScore = expectedElementScore(A.scoreProfile, B.scoreProfile, CONFIG.elementMatrix);
+  const crossParts = [
+    n[A.nameNumber - 1][B.combinedNumber - 1],
+    n[B.nameNumber - 1][A.combinedNumber - 1]
+  ];
+  const factors = [
+    { key: 'nameNumber', score: n[A.nameNumber - 1][B.nameNumber - 1], weight: weights.nameNumber },
+    { key: 'combinedNumber', score: n[A.combinedNumber - 1][B.combinedNumber - 1], weight: weights.combinedNumber },
+    { key: 'abjadElement', score: elementScore, weight: weights.abjadElement },
+    { key: 'crossNameCombined', score: (crossParts[0] + crossParts[1]) / 2, weight: weights.crossNameCombined }
+  ];
+  factors.forEach(function (f) { f.contrib = f.score * f.weight / 100 * k; f.shown = Math.min(CONFIG.maxShown, f.score * k); });
+  const total = Math.max(0, Math.min(CONFIG.maxShown, Math.round(factors.reduce(function (sum, f) { return sum + f.contrib; }, 0))));
+  return { factors: factors, crossParts: crossParts, elementalScore: elementScore, total: total };
+}
+function scorePair(A, B, nameOnly) {
+  if (nameOnly) return scorePairNameOnly(A, B);
+  const n = CONFIG.numberMatrix;
+  const k = CONFIG.scale || 1;
+  const em = CONFIG.elementMatrix;
+  const F = [];
+  function add(key, score) {
+    const w = CONFIG.weights[key];
+    F.push({ key: key, score: score, shown: Math.min(CONFIG.maxShown, score * k), weight: w, contrib: score * w / 100 * k });
+  }
+  add('lifePath', n[A.lifePath - 1][B.lifePath - 1]);
+  add('nameNumber', n[A.nameNumber - 1][B.nameNumber - 1]);
+  const crossParts = [
+    n[A.nameNumber - 1][B.lifePath - 1],
+    n[B.nameNumber - 1][A.lifePath - 1],
+    n[A.nameNumber - 1][B.dayNumber - 1],
+    n[B.nameNumber - 1][A.dayNumber - 1]
+  ];
+  add('cross', crossParts.reduce(function (x, y) { return x + y; }, 0) / 4);
+  add('dayNumber', n[A.dayNumber - 1][B.dayNumber - 1]);
+  let expected = 0;
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) {
+      expected += A.profile[i] * B.profile[j] * em[i][j];
+    }
+  }
+  add('abjadElement', expected);
+  add('sun', signScore(A.sunSign, B.sunSign));
+  let moonSum = 0, moonCnt = 0;
+  A.moonSigns.forEach(function (sa) {
+    B.moonSigns.forEach(function (sb) {
+      moonSum += signScore(sa, sb);
+      moonCnt++;
+    });
+  });
+  add('moon', moonSum / moonCnt);
+  add('burj', signScore(A.burj - 1, B.burj - 1));
+  const personalA = personalNumber(A);
+  const personalB = personalNumber(B);
+  const coupleNum = dr(personalA + personalB) || 1;
+  add('couple', CONFIG.coupleQuality[coupleNum] || 55);
+  let sum = F.reduce(function (s, f) { return s + f.contrib; }, 0);
+  const lpClash = n[A.lifePath - 1][B.lifePath - 1] === 25;
+  const nameClash = n[A.nameNumber - 1][B.nameNumber - 1] === 25;
+  const dayClash = n[A.dayNumber - 1][B.dayNumber - 1] === 25;
+  let badElem = false;
+  let penaltyPair = null;
+  (A.valueDominant || []).forEach(function (av) {
+    (B.valueDominant || []).forEach(function (bv) {
+      if (isBadElementPair(av, bv) && !badElem) { badElem = true; penaltyPair = [av, bv]; }
+    });
+  });
+  const penaltyApplied = badElem && expected < 50;
+  if (penaltyApplied) sum -= CONFIG.caps.badElementPenalty;
+  const doubleClash = lpClash && (nameClash || dayClash);
+  if (doubleClash && sum > CONFIG.caps.lifePathClashMax) {
+    sum = CONFIG.caps.lifePathClashMax;
+  }
+  const total = Math.max(0, Math.min(CONFIG.maxShown, Math.round(sum)));
+  return {
+    factors: F,
+    crossParts: crossParts,
+    coupleNum: coupleNum,
+    total: total,
+    personalA: personalA,
+    personalB: personalB
+  };
+}
+function tierOf(score) {
+  const t = CONFIG.tiers;
+  if (score >= t[0]) return 0;
+  if (score >= t[1]) return 1;
+  if (score >= t[2]) return 2;
+  return 3;
+}
+function bandOf(score) {
+  if (score >= 75) return 'hi';
+  if (score >= 50) return 'mid';
+  return 'lo';
+}
+
+/* ===== 6. EXTRAS (new, generic, small) ===== */
+const NAMES = {
+  ur: {
+    elements: ['آگ', 'مٹی', 'ہوا', 'پانی'],
+    zodiac: ['حمل','ثور','جوزا','سرطان','اسد','سنبلہ','میزان','عقرب','قوس','جدی','دلو','حوت'],
+    planets: ['زحل','سورج','چاند','مریخ','عطارد','مشتری','زہرہ']
+  },
+  en: {
+    elements: ['Fire', 'Earth', 'Air', 'Water'],
+    zodiac: CONFIG.zodiac.slice(),
+    planets: CONFIG.planets.slice()
+  }
+};
+/* element of any abjad total (same rule as person.primary): total mod 4 */
+function elementOfTotal(total) { return [1, 0, 2, 3][((total % 4) + 4) % 4]; }
+/* burj number 1..12 of any abjad total (same rule as person.burj) */
+function burjOfTotal(total) { const b = ((total % 12) + 12) % 12; return b === 0 ? 12 : b; }
+/* planet index 0..6 of any abjad total (same rule as person.planetIdx) */
+function planetOfTotal(total) { return ((total % 7) + 7) % 7; }
+/* Full Abjad analysis of ANY word/phrase (baby names, business names, Asma...) */
+function analyzeText(text) {
+  const rows = abjadRows(normalizeUrdu(text));
+  const total = sumRows(rows);
+  const counts = [0, 0, 0, 0], vals = [0, 0, 0, 0];
+  rows.forEach(function (r) { counts[r.e] += r.count; vals[r.e] += r.v; });
+  const nL = rows.length;
+  return {
+    rows: rows, total: total, root: dr(total), letters: nL,
+    counts: counts, vals: vals,
+    countProfile: nL ? counts.map(function (c) { return c / nL; }) : [0.25, 0.25, 0.25, 0.25],
+    valueProfile: total ? vals.map(function (v) { return v / total; }) : [0.25, 0.25, 0.25, 0.25],
+    countDominant: dominantList(counts), valueDominant: dominantList(vals),
+    element: elementOfTotal(total), burj: burjOfTotal(total), planet: planetOfTotal(total)
+  };
+}
+/* Sun / Moon sign (0..11) for a date. hoursLocal default 12:00, offset default UTC+5 */
+function sunSignOn(y, m, d, hoursLocal, offset) {
+  const off = offset == null ? CONFIG.defaultUtcOffset : offset;
+  const h = hoursLocal == null ? 12 : hoursLocal;
+  return Math.floor(sunLongitude(julianDay(y, m, d, h - off)) / 30) % 12;
+}
+function moonSignOn(y, m, d, hoursLocal, offset) {
+  const off = offset == null ? CONFIG.defaultUtcOffset : offset;
+  const h = hoursLocal == null ? 12 : hoursLocal;
+  return Math.floor(moonLongitude(julianDay(y, m, d, h - off)) / 30) % 12;
+}
+/* Ruling planet index of the weekday (Sun=Sunday ... Saturn=Saturday), 0..6 in planet order */
+function weekdayPlanet(y, m, d) {
+  const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0=Sunday
+  return (wd + 1) % 7;
+}
+/* Add n days to a y/m/d and return {y,m,d} (for "next 90 days" loops) */
+function addDays(y, m, d, n) {
+  const t = new Date(Date.UTC(y, m - 1, d + n));
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+
+/* ===== 7. PUBLIC API ===== */
+const API = {
+  version: '1.0',
+  CONFIG: CONFIG, NAMES: NAMES,
+  dr: dr, norm360: norm360, todayStr: todayStr,
+  normalizeUrdu: normalizeUrdu, filterUrduInput: filterUrduInput,
+  abjadRows: abjadRows, sumRows: sumRows, abjadSum: abjadSum, analyzeText: analyzeText,
+  elementOfTotal: elementOfTotal, burjOfTotal: burjOfTotal, planetOfTotal: planetOfTotal,
+  julianDay: julianDay, sunLongitude: sunLongitude, moonLongitude: moonLongitude,
+  sunSignOn: sunSignOn, moonSignOn: moonSignOn, weekdayPlanet: weekdayPlanet, addDays: addDays,
+  parseYmd: parseYmd, parseTime: parseTime, dominantList: dominantList,
+  buildPerson: buildPerson, personalNumber: personalNumber,
+  signDistance: signDistance, signScore: signScore, lordFriendship: lordFriendship,
+  scorePair: scorePair, scorePairNameOnly: scorePairNameOnly, tierOf: tierOf, bandOf: bandOf,
+  expectedElementScore: expectedElementScore, mixedElementProfile: mixedElementProfile, sunElement: sunElement,
+  isBadElementPair: isBadElementPair
+};
+if (typeof module !== 'undefined' && module.exports) { module.exports = API; }
+root.AbjadCore = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+</script>
+</head>
+<body class="n-body">
+<div class="n-wrap">
+  <a class="n-btn--link" href="index.html" data-i18n="back">← واپس</a>
+  <div class="n-ayah">
+    <p class="n-ayah__ar">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</p>
+    <p class="n-ayah__tr" dir="rtl">اے ہمارے رب! ہمیں ہماری بیویوں اور اولاد سے آنکھوں کی ٹھنڈک عطا فرما۔</p>
+    <p class="n-ayah__ref">Surah Al-Furqan • 25:74</p>
+    <div class="n-ayah__rule"></div>
+  </div>
+  <header class="n-header">
+    <div>
+      <h1 class="n-brand__title" data-i18n="title">ہم آہنگی کا آئینہ</h1>
+    </div>
+    <div class="n-header__actions">
+      <button type="button" class="n-text-btn" data-noor-lang-toggle data-ur-label="English" data-en-label="اردو">English</button>
+      <button type="button" class="n-icon-btn" data-noor-mode-toggle aria-label="Toggle dark mode" title="Dark / Light">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="n-grid n-grid--2">
+      <section class="n-card" id="card1" data-person="1">
+        <h2 class="n-card__title" data-i18n="person1"></h2>
+        <div class="n-field">
+          <label class="n-label" for="p1name" data-i18n="name">نام</label>
+          <input class="n-input" id="p1name" type="text" dir="rtl" autocomplete="off" spellcheck="false" autocapitalize="off" data-noor-urdu data-noor-hint="p1nameHint">
+          <p class="n-error" id="p1nameErr" hidden></p>
+          <p class="n-hint" id="p1nameHint" hidden data-i18n="urduOnly">صرف اردو میں لکھیں</p>
+        </div>
+        <div class="n-field">
+          <label class="n-label" for="p1mother" data-i18n="mother">والدہ کا نام</label>
+          <input class="n-input" id="p1mother" type="text" dir="rtl" autocomplete="off" spellcheck="false" autocapitalize="off" data-noor-urdu data-noor-hint="p1motherHint">
+          <p class="n-error" id="p1motherErr" hidden></p>
+          <p class="n-hint" id="p1motherHint" hidden data-i18n="urduOnly">صرف اردو میں لکھیں</p>
+        </div>
+        <div class="n-field">
+          <label class="n-label" for="p1dob" data-i18n="dob">تاریخ پیدائش</label>
+          <input class="n-input" id="p1dob" type="date">
+          <p class="n-error" id="p1dobErr" hidden></p>
+        </div>
+        <div class="n-field">
+          <label class="n-label" data-i18n="gender">جنس</label>
+          <div class="n-seg" role="group">
+            <button type="button" class="n-seg__btn" data-g="male" aria-pressed="false" data-i18n="male">مرد</button>
+            <button type="button" class="n-seg__btn" data-g="female" aria-pressed="false" data-i18n="female">عورت</button>
+          </div>
+          <p class="n-error" id="p1genderErr" hidden></p>
+        </div>
+        <div class="n-field">
+          <label class="n-label" for="p1time" data-i18n="time">وقتِ پیدائش</label>
+          <input class="n-input" id="p1time" type="time">
+          <p class="n-hint" data-i18n="timeHint">اگر معلوم ہو</p>
+        </div>
+      </section>
+
+      <section class="n-card" id="card2" data-person="2">
+        <h2 class="n-card__title" data-i18n="person2"></h2>
+        <div class="n-field">
+          <label class="n-label" for="p2name" data-i18n="name">نام</label>
+          <input class="n-input" id="p2name" type="text" dir="rtl" autocomplete="off" spellcheck="false" autocapitalize="off" data-noor-urdu data-noor-hint="p2nameHint">
+          <p class="n-error" id="p2nameErr" hidden></p>
+          <p class="n-hint" id="p2nameHint" hidden data-i18n="urduOnly">صرف اردو میں لکھیں</p>
+        </div>
+        <div class="n-field">
+          <label class="n-label" for="p2mother" data-i18n="mother">والدہ کا نام</label>
+          <input class="n-input" id="p2mother" type="text" dir="rtl" autocomplete="off" spellcheck="false" autocapitalize="off" data-noor-urdu data-noor-hint="p2motherHint">
+          <p class="n-error" id="p2motherErr" hidden></p>
+          <p class="n-hint" id="p2motherHint" hidden data-i18n="urduOnly">صرف اردو میں لکھیں</p>
+        </div>
+        <div class="n-field">
+          <label class="n-label" for="p2dob" data-i18n="dob">تاریخ پیدائش</label>
+          <input class="n-input" id="p2dob" type="date">
+          <p class="n-error" id="p2dobErr" hidden></p>
+        </div>
+        <div class="n-field">
+          <label class="n-label" data-i18n="gender">جنس</label>
+          <div class="n-seg" role="group">
+            <button type="button" class="n-seg__btn" data-g="male" aria-pressed="false" data-i18n="male">مرد</button>
+            <button type="button" class="n-seg__btn" data-g="female" aria-pressed="false" data-i18n="female">عورت</button>
+          </div>
+          <p class="n-error" id="p2genderErr" hidden></p>
+        </div>
+        <div class="n-field">
+          <label class="n-label" for="p2time" data-i18n="time">وقتِ پیدائش</label>
+          <input class="n-input" id="p2time" type="time">
+          <p class="n-hint" data-i18n="timeHint">اگر معلوم ہو</p>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="n-actions">
+      <button type="button" id="calcBtn" class="n-btn n-btn--block" data-i18n="calc">حساب لگائیں</button>
+      <button type="button" id="resetBtn" class="n-btn n-btn--link" data-i18n="reset">ری سیٹ</button>
+    </div>
+
+    <section id="result" hidden aria-live="polite" style="margin-top:18px">
+      <div id="resultBody"></div>
+    </section>
+  </main>
+</div>
+
+<div id="coupleModal" class="n-modal n-modal--wide" hidden>
+  <div class="n-modal__box" role="dialog" aria-modal="true" aria-labelledby="coupleModalTitle">
+    <div class="n-modal__head">
+      <div>
+        <h3 class="n-modal__title" id="coupleModalTitle"></h3>
+        <p class="n-modal__intro" id="coupleModalIntro"></p>
+      </div>
+      <button type="button" id="coupleModalClose" class="n-modal__close" data-noor-close aria-label="Close">✕</button>
+    </div>
+    <div id="coupleModalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   ASSUMPTIONS & NOTES:
+   
+   1. Element mapping is fixed: [Fire, Earth, Air, Water] = [0, 1, 2, 3].
+      The traditional Abjad cycle is Fire, Air, Water, Earth (0, 2, 3, 1).
+   2. Double clash cap is 69, and triggers only if Life Path clashes AND
+      (Name clashes OR Day clashes).
+   3. Primary element is no longer shown in the UI.
+   4. Adjustment notice UI is removed.
+   5. Urdu input filter now explicitly excludes digits.
+   6. Form starts empty. Couple Number = Personal A + Personal B, where Personal = Name Number + Life Path + Day Number.
+   ========================================================================== */
+
+/* ================================ CONFIG ================================= */
+/* Shared engine: tables, abjad, astronomy and scoring all live in core/abjad-core.js */
+const AC = window.AbjadCore;
+const CONFIG = AC.CONFIG;
+
+/* =============================== STRINGS ================================= */
+const STRINGS = {
+  ur: {
+    back: '← واپس',
+    title: 'ہم آہنگی کا آئینہ',
+    subtitle: 'دو افراد کے درمیان ہم آہنگی کا سادہ حساب',
+    person1: 'پہلا فرد',
+    person2: 'دوسرا فرد',
+    name: 'نام',
+    mother: 'والدہ کا نام',
+    dob: 'تاریخ پیدائش',
+    gender: 'جنس',
+    male: 'مرد',
+    female: 'عورت',
+    time: 'وقتِ پیدائش',
+    timeHint: 'اگر معلوم ہو',
+    calc: 'حساب لگائیں',
+    reset: 'ری سیٹ',
+    urduOnly: 'صرف اردو میں لکھیں',
+    errName: 'براہِ کرم نام لکھیں۔',
+    errNameLetters: 'نام میں اردو حروف لکھیں۔',
+    errMother: 'براہِ کرم والدہ کا نام لکھیں۔',
+    errMotherLetters: 'والدہ کے نام میں اردو حروف لکھیں۔',
+    errDob: 'براہِ کرم تاریخ پیدائش منتخب کریں۔',
+    errDobBad: 'تاریخ درست نہیں ہے۔',
+    errDobOld: 'تاریخ 1900 سے پہلے نہیں ہو سکتی۔',
+    errDobFuture: 'مستقبل کی تاریخ درست نہیں۔',
+    errGender: 'براہِ کرم جنس منتخب کریں۔',
+    tier0: 'بہترین ہم آہنگی',
+    tier1: 'اچھی ہم آہنگی',
+    tier2: 'ملی جلی — باہمی کوشش درکار',
+    tier3: 'مشکل — احتیاط اور سمجھوتہ درکار',
+    verdict0: 'دونوں کی جوڑی بہت ہم آہنگ ہے۔',
+    verdict1: 'مجموعی طور پر اچھی جوڑی ہے، کچھ چیزیں اور بہتر ہو سکتی ہیں۔',
+    verdict2: 'کچھ پہلو ملتے ہیں، کچھ نہیں — درمیانی جوڑی ہے۔',
+    verdict3: 'فرق نمایاں ہے، زیادہ محنت اور صبر درکار ہے۔',
+    advice0: 'یہ جوڑی مضبوط بنیاد پر ہے — اسے برقرار رکھنے کے لیے روزمرہ کی چھوٹی اچھی عادتوں کو جاری رکھیں، ایک دوسرے کی بات پوری توجہ سے سنیں، اور کسی بھی اختلاف پر اسی دن بات کر کے بات کو ختم کریں۔ اچھی چیزوں کی کھلے دل سے تعریف کریں تاکہ یہ ہم آہنگی برقرار رہے۔',
+    advice1: 'مجموعی طور پر جوڑی اچھی ہے، مگر اسے بہتر بنانے کے لیے ہفتے میں ایک بار سکون سے بیٹھ کر بات کریں کہ کیا اچھا چل رہا ہے اور کیا بہتر ہو سکتا ہے۔ چھوٹی باتوں پر ردِعمل دینے سے پہلے ایک لمحہ رکیں، اور اختلاف میں جیتنے کے بجائے حل نکالنے پر توجہ دیں۔',
+    advice2: 'اس جوڑی میں کچھ پہلو ملتے ہیں اور کچھ نہیں — اس لیے بات چیت کو عادت بنائیں: اپنی ضرورت صاف لفظوں میں بتائیں، دوسرے کی بات کاٹے بغیر سنیں، اور ہر ہفتے ایک چھوٹا مشترکہ فیصلہ مل کر کریں۔ جہاں فرق ہے وہاں توقعات پہلے سے طے کر لیں تاکہ غلط فہمی کم ہو۔',
+    advice3: 'اس جوڑی میں فرق نمایاں ہے، اس لیے صبر اور سمجھوتہ روز کا معمول بنائیں: غصے میں فیصلہ نہ کریں، مشکل بات کو لکھ کر یا سکون سے کہیں، اور ہر اختلاف کے بعد ایک قابلِ عمل حل طے کریں۔ اگر بات بار بار اٹک رہی ہو تو کسی قابلِ اعتماد بڑے یا مشیر سے بات کرنا بھی مددگار ہو سکتا ہے۔',
+    strengths: 'مضبوط پہلو',
+    cautions: 'احتیاط طلب پہلو',
+    details: 'حساب کی تفصیل دیکھیں',
+    estimateTime: 'وقتِ پیدائش نہ ہونے کی وجہ سے دوپہر 12:00 فرض کیا گیا؛ چاند کی علامت کا حساب اندازاً ہے۔',
+    nameOnlyDisclaimer: 'یہ نتیجہ صرف نام اور والدہ کے نام کے ابجدی حساب پر مبنی ہے۔ تاریخِ پیدائش کا ڈیٹا موجود نہ ہونے کی وجہ سے یہ مکمل تاریخِ پیدائش والے حساب کے مقابلے میں کم درست ہے۔',
+    estimateMoon: 'اس دن چاند کی علامت بدلتی ہے، اس لیے چاند کا سکور دونوں علامتوں کا اوسط لیا گیا ہے۔',
+    selfTitle: '{name} کا اپنا جائزہ',
+    self: {
+      nameLineage: {
+        hi: 'نام کا عدد اور نام + والدہ کے نام کا مشترکہ عدد آپس میں ہم آہنگ ہیں۔',
+        mid: 'نام اور مشترکہ خاندانی عدد میں درمیانی مطابقت ہے۔',
+        lo: 'نام اور مشترکہ خاندانی عدد میں فرق نمایاں ہے۔'
+      },
+      lineageElement: {
+        hi: 'نام اور والدہ کے نام کے عناصر ایک دوسرے سے اچھی مطابقت رکھتے ہیں۔',
+        mid: 'نام اور والدہ کے نام کے عناصر میں جزوی مطابقت ہے۔',
+        lo: 'نام اور والدہ کے نام کے عناصر میں کم مطابقت ہے۔'
+      },
+      namePath: {
+        hi: 'نام کا عدد اور زندگی کا راستہ ایک ہی لے میں ہیں، اس لیے سوچ اور عمل میں تضاد کم ہے۔',
+        mid: 'نام کا عدد اور زندگی کا راستہ کچھ مختلف ہیں، مگر یہ فرق سنبھالا جا سکتا ہے۔',
+        lo: 'نام کا عدد اور زندگی کا راستہ آپس میں نہیں ملتے، کبھی سوچ اور عمل میں کشمکش محسوس ہوتی ہے۔'
+      },
+      nameDay: {
+        hi: 'نام کا عدد دن کے عدد سے ہم آہنگ ہے، روزمرہ کے فیصلے قدرتی انداز میں لیتے ہیں۔',
+        mid: 'نام کا عدد اور دن کا عدد ٹھیک ٹھاک ملتے ہیں، تھوڑی توجہ سے اور بہتر ہو سکتا ہے۔',
+        lo: 'نام کا عدد اور دن کا عدد کم ملتے ہیں، روزمرہ میں جلد بازی سے بچنا بہتر ہے۔'
+      },
+      elemSun: {
+        hi: 'ابجد کا عنصر اور سورج کی علامت کی طبیعت ایک دوسرے کو سہارا دیتی ہیں۔',
+        mid: 'ابجد کا عنصر اور سورج کی علامت کی طبیعت کچھ ملتی جُلتی ہے، توازن رہتا ہے۔',
+        lo: 'ابجد کا عنصر اور سورج کی علامت کی طبیعت میں فرق ہے، جذبات پر قابو رکھنا مفید ہے۔'
+      },
+      sunMoon: {
+        hi: 'سورج اور چاند کی علامتیں قریب ہیں، ظاہر اور باطن میں ہم آہنگی ہے۔',
+        mid: 'سورج اور چاند کی علامتوں میں کچھ فاصلہ ہے، سوچ اور جذبات میں توازن رکھنا ہوگا۔',
+        lo: 'سورج اور چاند کی علامتیں دور ہیں، ظاہر اور باطن کے تقاضے مختلف ہو سکتے ہیں۔'
+      }
+    },
+    angelLabel: 'اینجل نمبر',
+    factorName: {
+      lifePath: 'زندگی کا راستہ',
+      nameNumber: 'نام کا عدد',
+      combinedNumber: 'مشترکہ نامی عدد',
+      crossNameCombined: 'نام اور مشترکہ عدد کا باہمی تعلق',
+      cross: 'باہمی عددی تعلق',
+      dayNumber: 'دن کا عدد',
+      abjadElement: 'ابجد عنصر',
+      sun: 'سورج کی علامت',
+      moon: 'چاند کی علامت',
+      burj: 'ابجد برج',
+      couple: 'جوڑی کا عدد'
+    },
+    factorSource: {
+      lifePath: '(تاریخِ پیدائش)',
+      nameNumber: '(نام)',
+      combinedNumber: '(نام + والدہ)',
+      crossNameCombined: '(نام اور نام + والدہ)',
+      cross: '(نام اور تاریخ)',
+      dayNumber: '(تاریخِ پیدائش)',
+      abjadElement: '(نام + والدہ)',
+      sun: '(تاریخِ پیدائش)',
+      moon: '(تاریخ و وقت)',
+      burj: '(نام + والدہ)',
+      couple: '(ذاتی اعداد)'
+    },
+    factorText: {
+      lifePath: {
+        hi: 'زندگی کا انداز اور سمت دونوں کی ایک جیسی ہے، ساتھ چلنا آسان رہے گا۔',
+        mid: 'زندگی کے راستے میں کچھ فرق ہے، تھوڑی سمجھ بوجھ سے بات بن جاتی ہے۔',
+        lo: 'زندگی کا انداز بہت مختلف ہے، ہر قدم پر صبر اور صلح کی ضرورت رہے گی۔'
+      },
+      nameNumber: {
+        hi: 'ناموں کی توانائی ایک دوسرے کو سہارا دیتی ہے۔',
+        mid: 'ناموں کی توانائی ٹھیک ہے، مگر مکمل مطابقت نہیں۔',
+        lo: 'ناموں کی توانائی میں ٹکراؤ ہے، الفاظ سنبھل کر بولنے چاہئیں۔'
+      },
+      combinedNumber: {
+        hi: 'نام اور والدہ کے نام سے بننے والے مشترکہ اعداد میں اچھی ہم آہنگی ہے۔',
+        mid: 'مشترکہ نامی اعداد میں درمیانی مطابقت ہے۔',
+        lo: 'مشترکہ نامی اعداد میں عددی ٹکراؤ ہے۔'
+      },
+      crossNameCombined: {
+        hi: 'ہر شخص کا نام دوسرے شخص کے مشترکہ نامی عدد سے اچھی مطابقت رکھتا ہے۔',
+        mid: 'نام اور دوسرے شخص کے مشترکہ عدد کا باہمی تعلق درمیانی ہے۔',
+        lo: 'نام اور دوسرے شخص کے مشترکہ عدد کے درمیان کم مطابقت ہے۔'
+      },
+      cross: {
+        hi: 'ایک کا نام دوسرے کے اعداد سے خوب ملتا ہے۔',
+        mid: 'باہمی عددی تعلق درمیانہ ہے، کبھی میل کبھی فرق۔',
+        lo: 'ایک کا نام دوسرے کے اعداد سے کم ملتا ہے، توقعات کم رکھیں۔'
+      },
+      dayNumber: {
+        hi: 'روزمرہ مزاج ایک جیسا ہے، روز کی بات چیت خوشگوار رہتی ہے۔',
+        mid: 'روزمرہ مزاج میں کچھ فرق ہے، مگر سنبھالا جا سکتا ہے۔',
+        lo: 'روزمرہ مزاج میں ٹکراؤ ہے، چھوٹی باتوں کو بڑا نہ بنائیں۔'
+      },
+      abjadElement: {
+        hi: 'عناصر کی طبیعتیں ایک دوسرے کی مدد کرتی ہیں۔',
+        mid: 'عناصر کی طبیعتیں ملتی جُلتی ہیں، توازن برقرار رہ سکتا ہے۔',
+        lo: 'عناصر کی طبیعتیں متضاد ہیں، جذبات پر قابو رکھنا ضروری ہے۔'
+      },
+      sun: {
+        hi: 'بنیادی مزاج اور خود اعتمادی میں خوب میل ہے۔',
+        mid: 'بنیادی مزاج میں کچھ فرق ہے، ایک دوسرے کو سمجھنے سے بات بنے گی۔',
+        lo: 'بنیادی مزاج بہت مختلف ہے، ہر ایک کو اپنی جگہ دینا ہوگی۔'
+      },
+      moon: {
+        hi: 'دل کے جذبات اور تسلی کا انداز ایک جیسا ہے۔',
+        mid: 'جذباتی انداز میں فرق ہے، مگر سمجھ کر بات ہو تو ٹھیک ہے۔',
+        lo: 'جذباتی ضروریات مختلف ہیں، ایک دوسرے کی تسلی کی عادت ڈالیں۔'
+      },
+      burj: {
+        hi: 'برجوں کی چال میں خوب ہم آہنگی ہے۔',
+        mid: 'برجوں کا تعلق درمیانہ ہے، کبھی میل کبھی دوری۔',
+        lo: 'برجوں کا تعلق مشکل ہے، صبر سے کام لیں۔'
+      },
+      couple: {
+        hi: 'جوڑی کا مجموعی عدد بہت مبارک ہے۔',
+        mid: 'جوڑی کا عدد ٹھیک ہے، مگر محنت درکار ہے۔',
+        lo: 'جوڑی کا عدد کمزور ہے، باہمی کوشش سے ہی بات بنے گی۔'
+      }
+    },
+    brkName: 'نام کے حروف',
+    brkMother: 'والدہ کے نام کے حروف',
+    nameNumber: 'نام کا عدد',
+    combinedNumber: 'مشترکہ نامی عدد',
+    lifePath: 'زندگی کا راستہ',
+    dayNumber: 'دن کا عدد',
+    abjadElement: 'ابجد عنصر',
+    abjadBurj: 'ابجد برج',
+    rulingPlanet: 'حاکم سیارہ',
+    sunSign: 'سورج کی علامت',
+    moonSign: 'چاند کی علامت',
+    ambiguous: 'غیر یقینی',
+    masterNote: 'ماسٹر نمبر (صرف نوٹ)',
+    letter: 'حرف',
+    value: 'عدد',
+    element: 'عنصر',
+    noLetters: 'کوئی درست اردو حرف نہیں ملا۔',
+    nameTotal: 'نام کا کل',
+    motherTotal: 'والدہ کے نام کا کل',
+    combinedTotal: 'مشترکہ (نام + والدہ کا نام)',
+    srcName: '(نام سے)',
+    srcDob: '(تاریخِ پیدائش)',
+    srcTime: '(تاریخ و وقت)',
+    srcCombined: '(نام + والدہ)',
+    rulingPlanetSrc: '(نام + والدہ، صرف معلومات)',
+    elementsTitle: 'عناصر کی ساخت',
+    elementsIndividual: 'صرف نام کے عناصر',
+    elementsCombined: 'نام + والدہ کے نام کے عناصر',
+    dominant: 'غالب عنصر',
+    dominantCount: 'غالب عنصر (بلحاظ تعداد)',
+    dominantValue: 'غالب عنصر (بلحاظ قدر)',
+    dominantScoreProfile: 'غالب عنصر (اسکور پروفائل)',
+    elementsScoringProfile: 'اسکور میں استعمال ہونے والا مشترکہ عنصری پروفائل',
+    scoreProfileNote: 'اسکور پروفائل میں نام اور والدہ کے نام کو برابر وزن دیا گیا ہے؛ ہر ایک کے اندر حروف کی تعداد اور ابجدی قدر کو 50٪، 50٪ ملایا گیا ہے۔',
+    nameLineageElement: 'نام + والدہ کا عنصری پروفائل',
+    nameOnlyNumberCompareNote: 'نامی ماڈل میں نام کا عدد، نام + والدہ کا مشترکہ عدد، اور دونوں کے مشترکہ عنصری پروفائل کا موازنہ کیا گیا ہے۔',
+    tieLabel: '(برابر)',
+    dominantNote: 'غالب عنصر = جس عنصر کے حروف سب سے زیادہ ہوں۔ پروفائل = جس عنصر کی کل ابجدی قدر سب سے زیادہ ہو۔ یہ دونوں مختلف ہو سکتے ہیں۔ مثال: بہت سے چھوٹے آگ والے حروف آگ کو غالب بنا سکتے ہیں، لیکن ایک بھاری پانی والا حرف جیسے غ (1000) پروفائل کو زیادہ تر پانی بنا سکتا ہے۔ یہ کوئی خرابی نہیں۔ غالب حروف گنتا ہے، پروفائل قدر گنتا ہے۔',
+    factorTable: 'موازنے کا جدول',
+    factor: 'عامل',
+    compared: 'کیا موازنہ ہوا',
+    rawScore: 'اسکور',
+    weight: 'وزن',
+    finalScore: 'حتمی سکور',
+    totalRow: 'کل',
+    scoreFormula: 'حتمی سکور = ہر عامل کے اسکور کا اس کے وزن کے مطابق اوسط (تمام وزنوں کا مجموعہ 100 ہے)۔',
+    crossOrderNote: 'باہمی اعداد کی ترتیب: نام۱↔پاتھ۲ · نام۲↔پاتھ۱ · نام۱↔دن۲ · نام۲↔دن۱',
+    nameOnlyCrossOrderNote: 'باہمی ترتیب: نام۱↔(نام + والدہ)۲ · نام۲↔(نام + والدہ)۱',
+    coupleExplain: 'ذاتی: {p1} + {p2} → {root}',
+    coupleQualityTitle: 'جوڑی کے عدد کی کوالٹی',
+    coupleQualityIntro: 'یہ جدول بتاتا ہے کہ ہر ممکنہ جوڑی کا عدد اس حساب میں کتنا اسکور رکھتا ہے۔ آپ کی جوڑی کا عدد نمایاں کیا گیا ہے۔',
+    coupleQualityNumber: 'جوڑی کا عدد',
+    coupleQualityScore: 'کوالٹی اسکور',
+    coupleQualityYour: 'آپ کی جوڑی',
+    coupleQualityNote: 'زیادہ اسکور = زیادہ ہم آہنگی۔ یہی اسکور حتمی سکور میں جوڑی کے عدد والے عامل کے طور پر استعمال ہوتا ہے۔',
+    coupleQualityHint: 'تفصیل دیکھنے کے لیے دبائیں',
+    coupleQualityClose: 'بند کریں',
+    coupleMeaningHeader: 'روایتی مفہوم',
+    coupleMeaningCurrent: 'آپ کی جوڑی',
+    coupleMeanings: [
+      { label: '1 شمس', text: 'ایک مضبوط اور باعزت جوڑا۔ یہ رہنمائی اور ترقی لاتا ہے، لیکن دونوں سے عاجزی مانگتا ہے۔' },
+      { label: '2 قمر', text: 'ایک نرم اور خیال رکھنے والا جوڑا۔ یہ جذباتی قربت اور پرامن گھر لاتا ہے، لیکن صاف بات چیت مانگتا ہے۔' },
+      { label: '3 مشتری', text: 'ایک بابرکت اور خوش جوڑا۔ یہ سخاوت، ایمان اور خاندانی خوشی لاتا ہے۔' },
+      { label: '4 شمس کا مخالف', text: 'ایک بے چین جوڑا۔ یہ اچانک تبدیلیاں اور بے یقینی لاتا ہے، اس لیے صبر، دعا اور ثابت منصوبہ مانگتا ہے۔' },
+      { label: '5 عطارد', text: 'ایک دوستانہ اور سمجھدار جوڑا۔ یہ اچھی بات چیت اور سمجھوتہ لاتا ہے، لیکن استحکام کے لیے عہد مانگتا ہے۔' },
+      { label: '6 زہرہ', text: 'ایک محبت بھرا اور ہم آہنگ جوڑا۔ روایتی طور پر شادی کے لیے سب سے بہترین، کیونکہ یہ محبت، خیال اور گھر کا سکون لاتا ہے۔' },
+      { label: '7 قمر کا مخالف', text: 'ایک خاموش اور روحانی جوڑا۔ یہ اندرونی سکون اور ایمان لاتا ہے، لیکن جذباتی قربت کے لیے محنت مانگتا ہے۔' },
+      { label: '8 زحل', text: 'ایک بھاری اور آزمائش والا جوڑا۔ یہ تاخیر اور ذمہ داریاں لاتا ہے، اس لیے صبر، محنت اور ایک دوسرے کا ساتھ مانگتا ہے۔' },
+      { label: '9 مریخ', text: 'ایک بہادر اور پرجوش جوڑا۔ یہ تحفظ اور توانائی لاتا ہے، لیکن غصے اور انا پر قابو مانگتا ہے۔' }
+    ],
+    numberAnalysisTitle: 'بنیادی اعداد اور عناصر',
+    numberLabel: 'عدد',
+    elementNameBased: 'عنصر کی ہم آہنگی (نام سے)',
+    elementNumberBased: 'عنصر کی ہم آہنگی (اعداد سے)',
+    matchLabel: 'مطابقت',
+    numberCompareNote: 'اعداد کی مطابقت اسی اعداد کے جدول سے ہے، عناصر کی مطابقت عناصر کے جدول سے ہے (زیادہ = زیادہ ہم آہنگ)۔ نام والا عنصر صرف نام کے حروف سے ہے، عدد والا عنصر ذاتی عدد سے ہے۔',
+    effectiveInfluence: 'نوٹ: عوامل آپس میں جڑے ہوئے ہیں — نتیجے کا تقریباً 45٪ نام سے، تقریباً 25٪ زندگی کے راستے سے، اور باقی تاریخِ پیدائش اور فلکیات سے آتا ہے۔',
+    nameOnlyEffectiveInfluence: 'یہ چاروں عوامل صرف نام اور والدہ کے نام کے ابجدی حساب سے اخذ کیے گئے ہیں۔ ابجد برج اور حاکم سیارہ صرف اضافی معلومات ہیں، حتمی اسکور میں شامل نہیں۔',
+    lettersTitle: 'حروف کی تفصیل',
+    elements: ['آگ', 'مٹی', 'ہوا', 'پانی'],
+    zodiac: ['حمل','ثور','جوزا','سرطان','اسد','سنبلہ','میزان','عقرب','قوس','جدی','دلو','حوت'],
+    planets: ['زحل','سورج','چاند','مریخ','عطارد','مشتری','زہرہ']
+  },
+  en: {
+    back: '← Back',
+    title: 'Mirror of Harmony',
+    subtitle: 'A simple harmony reading for two people',
+    person1: 'First person',
+    person2: 'Second person',
+    name: 'Name',
+    mother: "Mother's name",
+    dob: 'Date of birth',
+    gender: 'Gender',
+    male: 'Male',
+    female: 'Female',
+    time: 'Time of birth',
+    timeHint: 'if known',
+    calc: 'Calculate',
+    reset: 'Reset',
+    urduOnly: 'Please type in Urdu only',
+    errName: 'Please enter a name.',
+    errNameLetters: 'Please use Urdu letters in the name.',
+    errMother: "Please enter the mother's name.",
+    errMotherLetters: "Please use Urdu letters in the mother's name.",
+    errDob: 'Please choose a date of birth.',
+    errDobBad: 'That date is not valid.',
+    errDobOld: 'The date cannot be before 1900.',
+    errDobFuture: 'A future date is not valid.',
+    errGender: 'Please choose a gender.',
+    tier0: 'Excellent harmony',
+    tier1: 'Good harmony',
+    tier2: 'Mixed — mutual effort needed',
+    tier3: 'Difficult — care and compromise needed',
+    verdict0: 'This pair is strongly in tune.',
+    verdict1: 'Overall a good pair; a few things can improve.',
+    verdict2: 'Some aspects match and some do not — a middle pair.',
+    verdict3: 'The differences are large; patience and effort are needed.',
+    advice0: 'This pair has a strong base — keep it steady with small daily habits: listen fully before replying, clear up any disagreement the same day, and name what you appreciate out loud. Protect the good patterns you already have instead of taking them for granted.',
+    advice1: 'Overall this is a good pair — make it stronger with one calm check-in each week about what is working and what could be better. Pause before reacting to small things, and in a disagreement aim for a workable solution rather than winning the point.',
+    advice2: 'Some parts match and some do not — so make conversation a habit: state your need in plain words, let the other person finish before you reply, and make one small decision together each week. Where you differ, agree on expectations in advance so misunderstandings stay low.',
+    advice3: 'The differences here are real, so make patience and compromise a daily practice: do not decide things in anger, say a hard thing calmly or in writing, and end every disagreement with one clear, doable next step. If the same issue keeps getting stuck, talking it through with a trusted elder or counsellor can help.',
+    strengths: 'Strong points',
+    cautions: 'Points to watch',
+    details: 'Show full calculation',
+    estimateTime: 'No birth time was given, so 12:00 noon was assumed; the Moon sign is therefore estimated.',
+    nameOnlyDisclaimer: 'This result uses name and mother’s-name Abjad calculations only. Without birth-date data, it is less accurate than the full birth-date-based calculation.',
+    estimateMoon: 'The Moon changes sign during that day, so the Moon score is the average of both possible signs.',
+    selfTitle: 'Reading for {name}',
+    self: {
+      nameLineage: {
+        hi: 'The Name Number and the combined name-plus-mother number agree well.',
+        mid: 'The name and combined lineage numbers show a moderate match.',
+        lo: 'The name and combined lineage numbers differ noticeably.'
+      },
+      lineageElement: {
+        hi: 'The elemental profiles of the name and mother’s name support one another.',
+        mid: 'The elemental profiles of the name and mother’s name partly match.',
+        lo: 'The elemental profiles of the name and mother’s name match weakly.'
+      },
+      namePath: {
+        hi: 'The name number and the Life Path move at the same pace, so thinking and acting rarely pull apart.',
+        mid: 'The name number and the Life Path differ a little, but the gap is easy to manage.',
+        lo: 'The name number and the Life Path do not line up, so thinking and acting sometimes feel out of step.'
+      },
+      nameDay: {
+        hi: 'The name number sits well with the Day Number, so everyday choices come naturally.',
+        mid: 'The name number and the Day Number mostly agree; a little attention makes them better.',
+        lo: 'The name number and the Day Number match poorly, so it pays to avoid rushing everyday decisions.'
+      },
+      elemSun: {
+        hi: 'The Abjad element and the Sun sign nature back each other up.',
+        mid: 'The Abjad element and the Sun sign nature partly agree, and balance holds.',
+        lo: 'The Abjad element and the Sun sign nature pull apart, so keeping emotions steady helps.'
+      },
+      sunMoon: {
+        hi: 'The Sun and Moon signs are close, giving outer and inner life the same rhythm.',
+        mid: 'The Sun and Moon signs are a little apart, so thought and feeling need balancing.',
+        lo: 'The Sun and Moon signs are far apart, so outer and inner needs can differ.'
+      }
+    },
+    angelLabel: 'Angel Number',
+    factorName: {
+      lifePath: 'Life Path',
+      nameNumber: 'Name Number',
+      combinedNumber: 'Combined Name Number',
+      crossNameCombined: 'Name-to-lineage cross match',
+      cross: 'Cross numbers',
+      dayNumber: 'Day Number',
+      abjadElement: 'Abjad element',
+      sun: 'Sun sign',
+      moon: 'Moon sign',
+      burj: 'Abjad Burj',
+      couple: 'Couple Number'
+    },
+    factorSource: {
+      lifePath: '(birth date)',
+      nameNumber: '(name)',
+      combinedNumber: '(name + mother)',
+      crossNameCombined: '(name and name + mother)',
+      cross: '(name + date)',
+      dayNumber: '(birth date)',
+      abjadElement: '(name + mother)',
+      sun: '(birth date)',
+      moon: '(birth date & time)',
+      burj: '(name + mother)',
+      couple: '(personal numbers)'
+    },
+    factorText: {
+      lifePath: {
+        hi: 'Your life directions and pace are alike, so walking together is easy.',
+        mid: 'Your life paths differ a little; a bit of understanding settles it.',
+        lo: 'Your life styles are very different; patience and peace-making will be needed at every step.'
+      },
+      nameNumber: {
+        hi: 'The energy of your names supports one another.',
+        mid: 'The energy of your names is fine, though not a perfect match.',
+        lo: 'The energy of your names clashes, so words should be chosen carefully.'
+      },
+      combinedNumber: {
+        hi: 'The combined numbers from each name and mother’s name are harmonious.',
+        mid: 'The combined lineage numbers show a moderate match.',
+        lo: 'The combined lineage numbers clash.'
+      },
+      crossNameCombined: {
+        hi: 'Each person’s name matches the other person’s combined name number well.',
+        mid: 'The reciprocal name-to-lineage connection is moderate.',
+        lo: 'The reciprocal name-to-lineage connection is weak.'
+      },
+      cross: {
+        hi: 'One name blends very well with the other person’s numbers.',
+        mid: 'The cross-number link is average — sometimes close, sometimes not.',
+        lo: 'The cross-number link is weak, so keep expectations modest.'
+      },
+      dayNumber: {
+        hi: 'Your day-to-day temperaments match and small talk stays pleasant.',
+        mid: 'Day-to-day temperaments differ a little but can be managed.',
+        lo: 'Day-to-day temperaments clash; do not turn small things into big ones.'
+      },
+      abjadElement: {
+        hi: 'Your elemental natures help each other.',
+        mid: 'Your elemental natures partly match and balance can be kept.',
+        lo: 'Your elemental natures are opposite, so emotions need watching.'
+      },
+      sun: {
+        hi: 'Basic temperament and confidence line up well.',
+        mid: 'Basic temperaments differ; understanding each other will help.',
+        lo: 'Basic temperaments are very different; each needs their own space.'
+      },
+      moon: {
+        hi: 'Feelings and the way you comfort each other are alike.',
+        mid: 'Emotional styles differ but work fine with understanding.',
+        lo: 'Emotional needs differ; learn to comfort each other.'
+      },
+      burj: {
+        hi: 'The Burj movement is nicely harmonious.',
+        mid: 'The Burj link is average — sometimes close, sometimes distant.',
+        lo: 'The Burj link is difficult; proceed with patience.'
+      },
+      couple: {
+        hi: 'The combined couple number is very fortunate.',
+        mid: 'The couple number is fine but asks for effort.',
+        lo: 'The couple number is weak; only mutual effort will make it work.'
+      }
+    },
+    brkName: 'Letters of the name',
+    brkMother: "Letters of the mother's name",
+    nameNumber: 'Name Number',
+    combinedNumber: 'Combined Name Number',
+    lifePath: 'Life Path',
+    dayNumber: 'Day Number',
+    abjadElement: 'Abjad element',
+    abjadBurj: 'Abjad Burj',
+    rulingPlanet: 'Ruling planet',
+    sunSign: 'Sun sign',
+    moonSign: 'Moon sign',
+    ambiguous: 'uncertain',
+    masterNote: 'master number (note only)',
+    letter: 'Letter',
+    value: 'Value',
+    element: 'Element',
+    noLetters: 'No valid Urdu letters found.',
+    nameTotal: 'Name total',
+    motherTotal: "Mother's name total",
+    combinedTotal: 'Combined (name + mother)',
+    srcName: '(from name)',
+    srcDob: '(from birth date)',
+    srcTime: '(from birth date & time)',
+    srcCombined: '(name + mother)',
+    rulingPlanetSrc: '(name + mother, info only)',
+    elementsTitle: 'Elemental composition',
+    elementsIndividual: 'Elements of the name only',
+    elementsCombined: "Elements of name + mother's name",
+    dominant: 'Dominant element',
+    dominantCount: 'Dominant (by count)',
+    dominantValue: 'Dominant (by Abjad value)',
+    dominantScoreProfile: 'Dominant (scoring profile)',
+    elementsScoringProfile: 'Combined elemental profile used in the score',
+    scoreProfileNote: 'The scoring profile gives the name and mother’s name equal weight; within each, letter-count distribution and Abjad-value distribution are blended 50/50.',
+    nameLineageElement: 'Name + mother elemental profile',
+    nameOnlyNumberCompareNote: 'The name-only model compares the Name Number, the combined name-plus-mother number, and their combined elemental profiles.',
+    tieLabel: '(tie)',
+    dominantNote: 'Dominant = which element has the most letters. Profile = which element has the most total Abjad value. They can differ. Example: many small Fire letters can make Fire Dominant, but one heavy Water letter like غ (1000) can make the profile mostly Water. This is not a bug. Dominant counts letters, profile counts value.',
+    factorTable: 'What was compared',
+    factor: 'Factor',
+    compared: 'Comparison',
+    rawScore: 'Score',
+    weight: 'Weight',
+    finalScore: 'Final score',
+    totalRow: 'Total',
+    scoreFormula: 'Final score = each factor’s score averaged according to its weight (the weights add up to 100).',
+    crossOrderNote: 'Cross-number order: name1↔path2 · name2↔path1 · name1↔day2 · name2↔day1',
+    nameOnlyCrossOrderNote: 'Reciprocal order: name1↔(name + mother)2 · name2↔(name + mother)1',
+    coupleExplain: 'Personal: {p1} + {p2} → {root}',
+    coupleQualityTitle: 'Couple Number Quality',
+    coupleQualityIntro: 'This table shows the score each possible Couple Number carries in this calculation. Your couple number is highlighted.',
+    coupleQualityNumber: 'Couple Number',
+    coupleQualityScore: 'Quality score',
+    coupleQualityYour: 'Your couple',
+    coupleQualityNote: 'Higher score = more harmonious. This same score is used as the Couple Number factor in the final score.',
+    coupleQualityHint: 'Tap to see details',
+    coupleQualityClose: 'Close',
+    coupleMeaningHeader: 'Traditional meaning',
+    coupleMeaningCurrent: 'Your couple',
+    coupleMeanings: [
+      { label: '1 Sun', text: 'A strong and honourable union. It brings leadership and growth, but needs humility from both.' },
+      { label: '2 Moon', text: 'A soft and caring union. It brings emotional closeness and a calm home, but needs clear communication.' },
+      { label: '3 Jupiter', text: 'A blessed and joyful union. It brings generosity, faith, and family happiness.' },
+      { label: '4 Opposite of Sun', text: 'A restless union. It brings sudden changes and uncertainty, so it needs patience, prayer, and steady planning.' },
+      { label: '5 Mercury', text: 'A friendly and clever union. It brings good talk and adjustment, but needs commitment to stay stable.' },
+      { label: '6 Venus', text: 'A loving and harmonious union. Traditionally best for marriage, as it brings affection, care, and peace at home.' },
+      { label: '7 Opposite of Moon', text: 'A quiet and spiritual union. It brings inner peace and faith, but needs effort to stay emotionally close.' },
+      { label: '8 Saturn', text: 'A heavy and testing union. It brings delays and duties, so it needs sabr, hard work, and mutual support.' },
+      { label: '9 Mars', text: 'A brave and passionate union. It brings protection and energy, but needs control over anger and ego.' }
+    ],
+    numberAnalysisTitle: 'Core numbers & elements',
+    numberLabel: 'Number',
+    elementNameBased: 'Elemental compatibility (name based)',
+    elementNumberBased: 'Elemental compatibility (number based)',
+    matchLabel: 'Match',
+    numberCompareNote: 'Number match comes from the number table, element match from the element matrix (higher = more harmonious). Name-based element is from name letters only, number-based element is from the Personal number.',
+    effectiveInfluence: 'Note: the factors overlap — roughly 45% of the result comes from names, about 25% from Life Path, and the rest from birth date and astrology.',
+    nameOnlyEffectiveInfluence: 'All four factors are derived only from the Abjad values of the names and mothers’ names. Abjad Burj and ruling planet are supplementary information and do not affect the final score.',
+    lettersTitle: 'Letter breakdown',
+    elements: ['Fire', 'Earth', 'Air', 'Water'],
+    zodiac: ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],
+    planets: ['Saturn','Sun','Moon','Mars','Mercury','Jupiter','Venus']
+  }
+};
+
+/* ============================== UTILITIES ================================ */
+function L() { return STRINGS[(window.Noor && Noor.i18n.lang) || 'ur']; }
+const $ = function (id) { return document.getElementById(id); };
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function fmt(tpl, obj) {
+  return String(tpl).replace(/\{(\w+)\}/g, function (m, k) {
+    return (obj && obj[k] != null) ? obj[k] : m;
+  });
+}
+const norm360 = AC.norm360, dr = AC.dr, personalNumber = AC.personalNumber;
+const normalizeUrdu = AC.normalizeUrdu, filterUrduInput = AC.filterUrduInput;
+const abjadRows = AC.abjadRows, sumRows = AC.sumRows, abjadSum = AC.abjadSum;
+const julianDay = AC.julianDay, sunLongitude = AC.sunLongitude, moonLongitude = AC.moonLongitude;
+const sunElement = AC.sunElement, parseYmd = AC.parseYmd, parseTime = AC.parseTime, todayStr = AC.todayStr;
+const dominantList = AC.dominantList;
+function dominantLabel(list, s) {
+  if (!list || !list.length) return '—';
+  var txt = list.map(function (i) { return s.elements[i]; }).join(' + ');
+  if (list.length > 1) txt += ' ' + s.tieLabel;
+  return txt;
+}
+const expectedElementScore = AC.expectedElementScore, mixedElementProfile = AC.mixedElementProfile;
+const signDistance = AC.signDistance, signScore = AC.signScore, lordFriendship = AC.lordFriendship;
+const tierOf = AC.tierOf, bandOf = AC.bandOf, isBadElementPair = AC.isBadElementPair;
+/* every score shown on screen follows the same scale as the final score */
+function sh(x) { return Math.min(CONFIG.maxShown, x * CONFIG.scale); }
+function buildPerson(data, useDob) { return AC.buildPerson(data, { useDob: useDob }); }
+function scorePair(A, B, nameOnly) { return AC.scorePair(A, B, nameOnly); }
+function selfInsights(p) {
+  const s = L();
+  const n = CONFIG.numberMatrix;
+  if (!p.hasDob) {
+    const lineageMatch = n[p.nameNumber - 1][p.combinedNumber - 1];
+    const elementMatch = expectedElementScore(p.nameScoreProfile, p.motherScoreProfile, CONFIG.elementMatrix);
+    return [
+      { key: 'nameLineage', text: s.self.nameLineage[bandOf(sh(lineageMatch))], vals: s.nameNumber + ' ' + p.nameNumber + ' · ' + s.combinedNumber + ' ' + p.combinedNumber },
+      { key: 'lineageElement', text: s.self.lineageElement[bandOf(sh(elementMatch))], vals: dominantLabel(dominantList(p.nameScoreProfile), s) + ' · ' + dominantLabel(dominantList(p.motherScoreProfile), s) }
+    ];
+  }
+  const em = CONFIG.elementMatrix;
+  let moonSum = 0;
+  p.moonSigns.forEach(function (ms) {
+    moonSum += signScore(p.sunSign, ms);
+  });
+  const moonSelf = moonSum / p.moonSigns.length;
+  const sunEl = sunElement(p.sunSign);
+  function item(key, score, vals) {
+    return { key: key, text: s.self[key][bandOf(sh(score))], vals: vals };
+  }
+  const items = [
+    item('namePath', n[p.nameNumber - 1][p.lifePath - 1],
+      s.nameNumber + ' ' + p.nameNumber + ' · ' + s.lifePath + ' ' + p.lifePath),
+    item('nameDay', n[p.nameNumber - 1][p.dayNumber - 1],
+      s.nameNumber + ' ' + p.nameNumber + ' · ' + s.dayNumber + ' ' + p.dayNumber),
+    item('elemSun', (function () { var vds = (p.valueDominant && p.valueDominant.length) ? p.valueDominant : [p.primary]; var sum = 0; vds.forEach(function (v) { sum += em[v][sunEl]; }); return sum / vds.length; })(),
+      s.abjadElement + ' (' + s.dominantValue + '): ' + ((p.valueDominant && p.valueDominant.length) ? p.valueDominant.map(function (v) { return s.elements[v]; }).join(' + ') : s.elements[p.primary]) + ' · ' +
+      s.sunSign + ': ' + s.zodiac[p.sunSign] + ' (' + s.elements[sunEl] + ')'),
+    item('sunMoon', moonSelf,
+      s.sunSign + ': ' + s.zodiac[p.sunSign] + ' · ' +
+      s.moonSign + ': ' + p.moonSigns.map(function (x) { return s.zodiac[x]; }).join(' / '))
+  ];
+  items.push({ key: 'angel', text: '', vals: String(11 - p.lifePath) });
+  return items;
+}
+
+/* ============================ UI: LANGUAGE ============================== */
+/* Language switching is done by Noor.i18n (noor.js). This runs after each switch. */
+function onLangChange() {
+  if (lastResult) render(false);
+  if ($('coupleModal').classList.contains('is-open')) renderCoupleModal();
+}
+
+/* ============================ UI: HELPERS =============================== */
+const state = { 1: { gender: '' }, 2: { gender: '' } };
+let lastResult = null;
+function showErr(i, field, msg) {
+  const el = $('p' + i + field + 'Err');
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = false;
+}
+function hideErr(i, field) {
+  const el = $('p' + i + field + 'Err');
+  if (el) el.hidden = true;
+}
+function readData(i) {
+  return {
+    name: $('p' + i + 'name').value,
+    mother: $('p' + i + 'mother').value,
+    dobStr: $('p' + i + 'dob').value,
+    timeStr: $('p' + i + 'time').value || '',
+    gender: state[i].gender
+  };
+}
+function validatePerson(i) {
+  const s = L();
+  let ok = true;
+  const nameVal = $('p' + i + 'name').value.trim();
+  if (!nameVal) { showErr(i, 'name', s.errName); ok = false; }
+  else if (!normalizeUrdu(nameVal)) { showErr(i, 'name', s.errNameLetters); ok = false; }
+  else hideErr(i, 'name');
+  const motherVal = $('p' + i + 'mother').value.trim();
+  if (!motherVal) { showErr(i, 'mother', s.errMother); ok = false; }
+  else if (!normalizeUrdu(motherVal)) { showErr(i, 'mother', s.errMotherLetters); ok = false; }
+  else hideErr(i, 'mother');
+  const dobVal = $('p' + i + 'dob').value;
+  if (!dobVal) hideErr(i, 'dob');
+  else {
+    const d = parseYmd(dobVal);
+    if (!d) { showErr(i, 'dob', s.errDobBad); ok = false; }
+    else if (d.y < 1900) { showErr(i, 'dob', s.errDobOld); ok = false; }
+    else if (dobVal > todayStr()) { showErr(i, 'dob', s.errDobFuture); ok = false; }
+    else hideErr(i, 'dob');
+  }
+  if (!state[i].gender) { showErr(i, 'gender', s.errGender); ok = false; }
+  else hideErr(i, 'gender');
+  return ok;
+}
+
+/* ============================= UI: RENDER =============================== */
+function brkTable(rows, total) {
+  const s = L();
+  if (!rows.length) return '<p class="n-tiny">' + s.noLetters + '</p>';
+  let h = '<div class="n-table-wrap"><table class="n-table n-table--center"><thead><tr><th>' + s.letter + '</th><th>' + s.value + '</th><th>' + s.element + '</th></tr></thead><tbody>';
+  rows.forEach(function (r) {
+    h += '<tr><td class="is-letter">' + esc(r.ch) + '</td><td class="is-num">' + r.v + '</td><td>' + s.elements[r.e] + '</td></tr>';
+  });
+  return h + '</tbody><tfoot><tr><td>' + s.totalRow + '</td><td class="is-num">' + total + '</td><td>' + rows.length + '</td></tr></tfoot></table></div>';
+}
+function factorLabelHtml(key) {
+  const s = L();
+  return '<b>' + s.factorName[key] + '</b>' + (s.factorSource[key] ? '<span class="srcLine">' + esc(s.factorSource[key]) + '</span>' : '');
+}
+function factorLabel(key) {
+  const s = L();
+  return s.factorName[key] + ' ' + (s.factorSource[key] || '');
+}
+function compareText(key, a, b, pair) {
+  const s = L();
+  switch (key) {
+    case 'lifePath': return a.lifePath + ' ↔ ' + b.lifePath;
+    case 'nameNumber': return a.nameNumber + ' ↔ ' + b.nameNumber;
+    case 'combinedNumber': return a.combinedNumber + ' ↔ ' + b.combinedNumber;
+    case 'crossNameCombined': return pair.crossParts.map(function (x) { return Math.round(sh(x)); }).join(' · ');
+    case 'cross': return pair.crossParts.map(function (x) { return Math.round(sh(x)); }).join(' · ');
+    case 'dayNumber': return a.dayNumber + ' ↔ ' + b.dayNumber;
+    case 'abjadElement': return dominantLabel(a.valueDominant, s) + ' ↔ ' + dominantLabel(b.valueDominant, s);
+    case 'sun': return s.zodiac[a.sunSign] + ' ↔ ' + s.zodiac[b.sunSign];
+    case 'moon':
+      return a.moonSigns.map(function (x) { return s.zodiac[x]; }).join('/') + ' ↔ ' +
+             b.moonSigns.map(function (x) { return s.zodiac[x]; }).join('/');
+    case 'burj': return s.zodiac[a.burj - 1] + ' ↔ ' + s.zodiac[b.burj - 1];
+    case 'couple': {
+      return String(dr(personalNumber(a) + personalNumber(b)) || 1);
+    }
+    default: return '';
+  }
+}
+function valsPill(text) {
+  return '<span class="n-pill">' + esc(text) + '</span>';
+}
+function couplePillHtml(a, b, pillOnly) {
+  const s = L();
+  const personalA = personalNumber(a);
+  const personalB = personalNumber(b);
+  const root = dr(personalA + personalB) || 1;
+  const meaning = s.coupleMeanings[root - 1];
+  return '<div class="coupleExplainWrap">' +
+    '<button type="button" class="n-pill n-pill--button" data-couple-pill="1" aria-haspopup="dialog" aria-controls="coupleModal" title="' + esc(s.coupleQualityHint) + '">' +
+    '<strong class="n-pill__strong">' + root + '</strong>' + ' <span class="n-pill__hint">' + esc(s.coupleQualityHint) + '</span></button>' +
+    (pillOnly ? '' : '<div class="coupleMeaningInline"><strong>' + esc(meaning.label) + '</strong> - ' + esc(meaning.text) + '</div>') +
+    '</div>';
+}
+function coupleMeaningText(a, b) {
+  const meaning = L().coupleMeanings[(dr(personalNumber(a) + personalNumber(b)) || 1) - 1];
+  return '<strong>' + esc(meaning.label) + '</strong> - ' + esc(meaning.text);
+}
+
+function renderCoupleModal() {
+  if (!lastResult) return;
+  const s = L();
+  const a = lastResult.a, b = lastResult.b;
+  const cur = lastResult.pair.coupleNum;
+  const personalA = personalNumber(a);
+  const personalB = personalNumber(b);
+  $('coupleModalTitle').textContent = s.coupleQualityTitle;
+  $('coupleModalIntro').textContent = s.coupleQualityIntro;
+  $('coupleModalClose').textContent = '✕';
+  $('coupleModalClose').setAttribute('aria-label', s.coupleQualityClose);
+  let rows = '';
+  for (let n = 1; n <= 9; n++) {
+    const q = CONFIG.coupleQuality[n] || 55;
+    const isCur = n === cur;
+    const meaning = s.coupleMeanings[n - 1];
+    rows += '<tr class="' + (isCur ? 'is-current' : '') + '">' +
+      '<td class="is-num">' + n + '</td>' +
+      '<td class="is-num">' + q + '%</td>' +
+      '<td class="coupleMeaningCell"><strong>' + esc(meaning.label) + '</strong>' + esc(meaning.text) + '</td>' +
+      '<td>' + (isCur ? '<span class="coupleCurrent">' + esc(s.coupleMeaningCurrent) + ' — ' + esc(fmt(s.coupleExplain, { p1: personalA, p2: personalB, root: cur })) + '</span>' : '—') + '</td>' +
+      '</tr>';
+  }
+  $('coupleModalBody').innerHTML =
+    '<div class="n-table-wrap"><table class="n-table n-table--center coupleTable"><thead><tr>' +
+    '<th>' + s.coupleQualityNumber + '</th>' +
+    '<th>' + s.coupleQualityScore + '</th>' +
+    '<th>' + s.coupleMeaningHeader + '</th>' +
+    '<th>' + s.coupleMeaningCurrent + '</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="n-tiny">' + s.coupleQualityNote + '</p>';
+}
+function openCoupleModal() {
+  renderCoupleModal();
+  Noor.modal.open('coupleModal');
+}
+function closeCoupleModal() {
+  Noor.modal.close('coupleModal');
+}
+function factorTable(pair, a, b) {
+  const s = L();
+  let h = '<div class="n-table-wrap"><table class="n-table factorTable"><thead><tr>' +
+          '<th class="fcFactor">' + s.factor + '</th>' +
+          '<th class="fcCompare">' + s.compared + '</th>' +
+          '<th class="is-num fcScore">' + s.rawScore + '</th>' +
+          '<th class="is-num fcWeight">' + s.weight + '</th>' +
+          '</tr></thead><tbody>';
+  // best scores first
+  const rows = pair.factors.slice().sort(function (x, y) { return y.shown - x.shown; });
+  let weightTotal = 0;
+  rows.forEach(function (f) {
+    weightTotal += f.weight;
+    const comparedCell = f.key === 'couple' ? couplePillHtml(a, b, true) : esc(compareText(f.key, a, b, pair));
+    h += '<tr>' +
+         '<td>' + factorLabelHtml(f.key) + '</td>' +
+         '<td>' + comparedCell + '</td>' +
+         '<td class="is-num n-tier-' + tierOf(f.shown) + ' n-tier-text"><b>' + Math.round(f.shown) + '%</b></td>' +
+         '<td class="is-num">' + f.weight + '</td>' +
+         '</tr>';
+    if (f.key === 'couple') h += '<tr><td colspan="4" class="coupleMeaningRow">' + coupleMeaningText(a, b) + '</td></tr>';
+  });
+  h += '</tbody><tfoot><tr>' +
+       '<td colspan="2">' + s.totalRow + ' — ' + s.finalScore + '</td>' +
+       '<td class="is-num n-tier-' + tierOf(pair.total) + ' n-tier-text"><b>' + pair.total + '</b></td>' +
+       '<td class="is-num">' + weightTotal + '</td>' +
+       '</tr></tfoot></table></div>';
+  h += '<p class="n-tiny">' + s.scoreFormula + '</p>';
+  h += '<p class="n-tiny">' + (lastResult.mode === 'nameOnly' ? s.nameOnlyCrossOrderNote : s.crossOrderNote) + '</p>';
+  return h;
+}
+function elementTableGeneric(aName, aCounts, aProfile, aCountDom, aValueDom, bName, bCounts, bProfile, bCountDom, bValueDom, titleText, profileLabel) {
+  const s = L();
+  let h = '<h5>' + esc(titleText) + '</h5>';
+  h += '<div class="n-table-wrap"><table class="n-table"><thead><tr>' +
+       '<th>' + s.element + '</th>' +
+       '<th class="is-num">' + esc(aName) + '</th>' +
+       '<th class="is-num">' + esc(bName) + '</th>' +
+       '</tr></thead><tbody>';
+  [0, 1, 2, 3].forEach(function (e) {
+    h += '<tr><td>' + s.elements[e] + '</td>' +
+         '<td class="is-num">' + aCounts[e] + ' · ' + Math.round(aProfile[e] * 100) + '%</td>' +
+         '<td class="is-num">' + bCounts[e] + ' · ' + Math.round(bProfile[e] * 100) + '%</td></tr>';
+  });
+  h += '</tbody><tfoot>' +
+       '<tr><td><b>' + s.dominantCount + '</b></td>' +
+       '<td class="is-num"><b>' + esc(dominantLabel(aCountDom, s)) + '</b></td>' +
+       '<td class="is-num"><b>' + esc(dominantLabel(bCountDom, s)) + '</b></td></tr>' +
+       '<tr><td><b>' + (profileLabel || s.dominantValue) + '</b></td>' +
+       '<td class="is-num"><b>' + esc(dominantLabel(aValueDom, s)) + '</b></td>' +
+       '<td class="is-num"><b>' + esc(dominantLabel(bValueDom, s)) + '</b></td></tr>' +
+       '</tfoot></table></div>';
+  return h;
+}
+
+function numberCompareTable(a, b, pair, mode) {
+  const s = L();
+  const n = CONFIG.numberMatrix;
+  if (mode === 'nameOnly') {
+    const score = expectedElementScore(a.scoreProfile, b.scoreProfile, CONFIG.elementMatrix);
+    let h = '<div class="n-table-wrap"><table class="n-table"><thead><tr>' +
+            '<th>' + s.numberLabel + '</th>' +
+            '<th class="is-num">' + esc(a.name) + '</th>' +
+            '<th class="is-num">' + esc(b.name) + '</th>' +
+            '<th class="is-num">' + s.matchLabel + '</th>' +
+            '</tr></thead><tbody>';
+    h += '<tr><td><b>' + s.nameNumber + '</b></td><td class="is-num">' + a.nameNumber + '</td><td class="is-num">' + b.nameNumber + '</td><td class="is-num">' + Math.round(sh(n[a.nameNumber - 1][b.nameNumber - 1])) + '%</td></tr>';
+    h += '<tr><td><b>' + s.combinedNumber + '</b></td><td class="is-num">' + a.combinedNumber + '</td><td class="is-num">' + b.combinedNumber + '</td><td class="is-num">' + Math.round(sh(n[a.combinedNumber - 1][b.combinedNumber - 1])) + '%</td></tr>';
+    h += '<tr><td><b>' + s.nameLineageElement + '</b></td><td class="is-num">' + esc(dominantLabel(a.scoreProfileDominant, s)) + '</td><td class="is-num">' + esc(dominantLabel(b.scoreProfileDominant, s)) + '</td><td class="is-num">' + Math.round(sh(score)) + '%</td></tr>';
+    h += '</tbody></table></div><p class="n-tiny">' + s.nameOnlyNumberCompareNote + '</p>';
+    return h;
+  }
+  const em = CONFIG.elementMatrix;
+  function row(label, v1, v2, match) {
+    return '<tr><td><b>' + label + '</b></td>' +
+           '<td class="is-num">' + v1 + '</td>' +
+           '<td class="is-num">' + v2 + '</td>' +
+           '<td class="is-num">' + (match == null ? '—' : Math.round(sh(match)) + '%') + '</td></tr>';
+  }
+  function elemFromTotal(total) { return ((total - 1) % 4 + 4) % 4; }
+  const nameElemA = elemFromTotal(a.N);
+  const nameElemB = elemFromTotal(b.N);
+  const persA = personalNumber(a);
+  const persB = personalNumber(b);
+  const numElemA = elemFromTotal(persA);
+  const numElemB = elemFromTotal(persB);
+  let h = '<div class="n-table-wrap"><table class="n-table"><thead><tr>' +
+          '<th>' + s.numberLabel + '</th>' +
+          '<th class="is-num">' + esc(a.name) + '</th>' +
+          '<th class="is-num">' + esc(b.name) + '</th>' +
+          '<th class="is-num">' + s.matchLabel + '</th>' +
+          '</tr></thead><tbody>';
+  h += row(s.nameNumber, a.nameNumber, b.nameNumber, n[a.nameNumber - 1][b.nameNumber - 1]);
+  h += row(s.lifePath, a.lifePath, b.lifePath, n[a.lifePath - 1][b.lifePath - 1]);
+  h += row(s.dayNumber, a.dayNumber, b.dayNumber, n[a.dayNumber - 1][b.dayNumber - 1]);
+  h += '<tr><td><b>' + s.elementNameBased + '</b></td><td class="is-num">' + esc(s.elements[nameElemA]) + '</td><td class="is-num">' + esc(s.elements[nameElemB]) + '</td><td class="is-num">' + Math.round(sh(em[nameElemA][nameElemB])) + '%</td></tr>';
+  h += '<tr><td><b>' + s.elementNumberBased + '</b></td><td class="is-num">' + esc(s.elements[numElemA]) + '</td><td class="is-num">' + esc(s.elements[numElemB]) + '</td><td class="is-num">' + Math.round(sh(em[numElemA][numElemB])) + '%</td></tr>';
+  h += '</tbody></table></div>';
+  h += '<p class="n-tiny">' + s.numberCompareNote + '</p>';
+  return h;
+}
+function personBlock(p, title) {
+  const s = L();
+  let h = '<h4>' + esc(title) + ': <span class="lt">' + esc(p.name) + '</span></h4>';
+  h += '<div class="n-grid n-grid--2-sm"><div><h5>' + s.brkName + '</h5>' + brkTable(p.nameRows, p.N) + '</div>' +
+       '<div><h5>' + s.brkMother + '</h5>' + brkTable(p.motherRows, p.M) + '</div></div>';
+  h += '<ul class="n-kv">';
+  h += '<li>' + s.nameTotal + ': <b>' + p.N + '</b></li>';
+  h += '<li>' + s.motherTotal + ': <b>' + p.M + '</b></li>';
+  h += '<li>' + s.combinedTotal + ': ' + p.N + ' + ' + p.M + ' = <b>' + p.J + '</b></li>';
+  h += '<li>' + s.nameNumber + ' ' + s.srcName + ': <b>' + p.nameNumber + '</b></li>';
+  if (p.hasDob) {
+    h += '<li>' + s.lifePath + ' ' + s.srcDob + ': ' + p.lifeSteps.dd + ' + ' + p.lifeSteps.mm + ' + ' + p.lifeSteps.yy +
+         ' = ' + p.lifeSteps.s + ' → <b>' + p.lifePath + '</b>' +
+         (p.masters.length ? ' <span class="n-tiny">(' + s.masterNote + ': ' + p.masters.join(', ') + ')</span>' : '') + '</li>';
+    h += '<li>' + s.dayNumber + ' ' + s.srcDob + ': <b>' + p.dayNumber + '</b></li>';
+  } else {
+    h += '<li>' + s.combinedNumber + ': <b>' + p.combinedNumber + '</b></li>';
+  }
+  h += '<li>' + s.dominantCount + ' ' + s.srcCombined + ': <b>' + esc(dominantLabel(p.countDominant, s)) + '</b></li>';
+  h += '<li>' + s.dominantValue + ' ' + s.srcCombined + ': <b>' + esc(dominantLabel(p.valueDominant, s)) + '</b></li>';
+  h += '<li>' + s.abjadBurj + ' ' + s.srcCombined + ': <b>' + s.zodiac[p.burj - 1] + '</b> (' + p.burj + ')</li>';
+  h += '<li>' + s.rulingPlanet + ' ' + s.rulingPlanetSrc + ': <b>' + s.planets[p.planetIdx] + '</b></li>';
+  if (p.hasDob) {
+    h += '<li>' + s.sunSign + ' ' + s.srcDob + ': <b>' + s.zodiac[p.sunSign] + '</b></li>';
+    h += '<li>' + s.moonSign + ' ' + s.srcTime + ': <b>' +
+         p.moonSigns.map(function (x) { return s.zodiac[x]; }).join(' / ') + '</b>' +
+         (p.moonAmbiguous ? ' (' + s.ambiguous + ')' : '') + '</li>';
+  }
+  h += '</ul>';
+  return h;
+}
+
+function detailsHtml() {
+  const s = L();
+  const r = lastResult;
+  let h = '';
+  h += '<h4>' + s.elementsTitle + '</h4>';
+  h += elementTableGeneric(r.a.name, r.a.nameCounts, r.a.nameProfile, r.a.nameCountDominant, r.a.nameValueDominant, r.b.name, r.b.nameCounts, r.b.nameProfile, r.b.nameCountDominant, r.b.nameValueDominant, s.elementsIndividual);
+  if (r.mode === 'nameOnly') {
+    h += elementTableGeneric(r.a.name, r.a.counts, r.a.scoreProfile, r.a.countDominant, r.a.scoreProfileDominant, r.b.name, r.b.counts, r.b.scoreProfile, r.b.countDominant, r.b.scoreProfileDominant, s.elementsScoringProfile, s.dominantScoreProfile);
+    h += '<p class="n-tiny">' + s.scoreProfileNote + '</p>';
+  } else {
+    h += elementTableGeneric(r.a.name, r.a.counts, r.a.profile, r.a.countDominant, r.a.valueDominant, r.b.name, r.b.counts, r.b.profile, r.b.countDominant, r.b.valueDominant, s.elementsCombined);
+    h += '<p class="n-tiny">' + s.dominantNote + '</p>';
+  }
+  h += '<h4>' + s.factorTable + '</h4>';
+  h += factorTable(r.pair, r.a, r.b);
+  h += '<h4>' + s.numberAnalysisTitle + '</h4>';
+  h += numberCompareTable(r.a, r.b, r.pair, r.mode);
+  h += '<h4>' + s.lettersTitle + '</h4>';
+  h += personBlock(r.a, s.person1);
+  h += personBlock(r.b, s.person2);
+  h += '<p class="n-tiny">' + (r.mode === 'nameOnly' ? s.nameOnlyEffectiveInfluence : s.effectiveInfluence) + '</p>';
+  return h;
+}
+function selfBlock(p) {
+  const s = L();
+  const items = selfInsights(p);
+  const title = fmt(s.selfTitle, { name: p.name });
+  let h = '<div class="n-panel"><h3 class="n-panel__title">' + esc(title) + '</h3><ul class="n-list">';
+  items.forEach(function (it) {
+    if (it.key === 'angel') {
+      h += '<li>' + valsPill(s.angelLabel + ' ' + it.vals) + '</li>';
+    } else {
+      h += '<li>' + esc(it.text) + '<br>' + valsPill(it.vals) + '</li>';
+    }
+  });
+  return h + '</ul></div>';
+}
+function render(scroll) {
+  if (!lastResult) return;
+  const s = L();
+  const pair = lastResult.pair;
+  const tier = lastResult.tier;
+  const a = lastResult.a;
+  const b = lastResult.b;
+  const sorted = pair.factors.slice().sort(function (x, y) { return y.shown - x.shown; });
+  const highlightCount = lastResult.mode === 'nameOnly' ? 2 : 3;
+  const top = sorted.slice(0, highlightCount);
+  const bottom = sorted.slice(-highlightCount).reverse();
+  function li(f) {
+    const pill = f.key === 'couple' ? couplePillHtml(a, b) : valsPill(compareText(f.key, a, b, pair));
+    return '<li>' +
+           '<span class="n-kicker">' + factorLabel(f.key) + '</span>' +
+           s.factorText[f.key][bandOf(f.shown)] +
+           '<br>' + pill +
+           '</li>';
+  }
+  let h = '';
+  h += '<div class="n-hero n-rise">';
+  h += '  <div class="n-score n-tier-' + tier + '" style="--p:0">';
+  h += '    <div class="n-score__inner"><span class="n-score__num">0</span><span class="n-score__of">/ 100</span></div>';
+  h += '  </div>';
+  h += '  <div class="n-verdict n-tier-' + tier + '">';
+  h += '    <div class="n-verdict__label">' + s['tier' + tier] + '</div>';
+  h += '    <p class="n-verdict__text">' + s['verdict' + tier] + '</p>';
+  h += '  </div>';
+  h += '</div>';
+  if (lastResult.mode === 'nameOnly') h += '<p class="n-note">' + s.nameOnlyDisclaimer + '</p>';
+  h += '<div class="n-grid n-grid--2-sm n-section n-rise n-delay-1">';
+  h += '  <div class="n-panel"><h3 class="n-panel__title">' + s.strengths + '</h3><ul class="n-list">' + top.map(li).join('') + '</ul></div>';
+  h += '  <div class="n-panel"><h3 class="n-panel__title">' + s.cautions + '</h3><ul class="n-list">' + bottom.map(li).join('') + '</ul></div>';
+  h += '</div>';
+  h += '<p class="n-callout n-rise n-delay-2">' + s['advice' + tier] + '</p>';
+  h += '<div class="n-grid n-grid--2-sm n-section n-rise n-delay-1">';
+  h += selfBlock(a);
+  h += selfBlock(b);
+  h += '</div>';
+  const notes = [];
+  if (a.timeEstimated || b.timeEstimated) notes.push(s.estimateTime);
+  if (a.moonAmbiguous || b.moonAmbiguous) notes.push(s.estimateMoon);
+  if (notes.length) h += '<p class="n-note">' + notes.join(' ') + '</p>';
+  h += '<details class="n-details"><summary>' + s.details + '</summary>';
+  h += '<div class="n-details__body" data-lazy="1"></div></details>';
+  $('resultBody').innerHTML = h;
+  Noor.score.animate($('resultBody').querySelector('.n-score'), pair.total, { tier: tier, label: s['tier' + tier] });
+
+  const _details = $('resultBody').querySelector('details.n-details');
+  if (_details) {
+    _details.addEventListener('toggle', function () {
+      if (_details.open && !_details.dataset.built) {
+        _details.querySelector('.n-details__body').innerHTML = detailsHtml();
+        _details.dataset.built = '1';
+      }
+    });
+  }
+  const resultEl = $('result');
+  resultEl.hidden = false;
+  if (scroll) {
+    setTimeout(function () {
+      try { resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { resultEl.scrollIntoView(); }
+    }, 60);
+  }
+}
+
+/* ============================== ACTIONS ================================= */
+function onCalc() {
+  const ok1 = validatePerson(1);
+  const ok2 = validatePerson(2);
+  if (!ok1 || !ok2) {
+    const first = document.querySelector('.n-error:not([hidden])');
+    if (first) {
+      try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (e) { first.scrollIntoView(); }
+    }
+    return;
+  }
+  const dataA = readData(1);
+  const dataB = readData(2);
+  const useDob = !!(dataA.dobStr && dataB.dobStr);
+  const a = buildPerson(dataA, useDob);
+  const b = buildPerson(dataB, useDob);
+  const mode = useDob ? 'full' : 'nameOnly';
+  const pair = scorePair(a, b, !useDob);
+  lastResult = { a: a, b: b, pair: pair, mode: mode, tier: tierOf(pair.total) };
+  render(true);
+}
+function onReset() {
+  [1, 2].forEach(function (i) {
+    $('p' + i + 'name').value = '';
+    $('p' + i + 'mother').value = '';
+    $('p' + i + 'dob').value = '';
+    $('p' + i + 'time').value = '';
+    state[i].gender = '';
+    document.querySelectorAll('#card' + i + ' .n-seg__btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    ['name', 'mother', 'dob', 'gender'].forEach(function (f) { hideErr(i, f); });
+  });
+  lastResult = null;
+  $('result').hidden = true;
+  $('resultBody').innerHTML = '';
+  closeCoupleModal();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+/* ============================== INIT ==================================== */
+function init() {
+  const t = todayStr();
+  ['p1dob', 'p2dob'].forEach(function (id) {
+    const el = $(id);
+    el.min = '1900-01-01';
+    el.max = t;
+  });
+  document.querySelectorAll('.n-seg__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const card = btn.closest('.n-card');
+      const i = card.getAttribute('data-person');
+      state[i].gender = btn.getAttribute('data-g');
+      card.querySelectorAll('.n-seg__btn').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      hideErr(i, 'gender');
+    });
+  });
+  const fieldMap = [
+    ['p1name', 1, 'name'], ['p1mother', 1, 'mother'], ['p1dob', 1, 'dob'],
+    ['p2name', 2, 'name'], ['p2mother', 2, 'mother'], ['p2dob', 2, 'dob']
+  ];
+  fieldMap.forEach(function (f) {
+    $(f[0]).addEventListener('input', function () { hideErr(f[1], f[2]); });
+  });
+  $('calcBtn').addEventListener('click', onCalc);
+  $('resetBtn').addEventListener('click', onReset);
+  document.addEventListener('click', function (e) {
+    const pill = e.target.closest ? e.target.closest('[data-couple-pill]') : null;
+    if (pill) { e.preventDefault(); openCoupleModal(); }
+  });
+  Noor.i18n.init({ lang: 'ur', strings: STRINGS, onChange: onLangChange });
+}
+
+/* ============================ SELF TEST ================================= */
+function randomPersonData() {
+  const letters = Object.keys(CONFIG.abjad);
+  function mk(n) {
+    let s = '';
+    for (let i = 0; i < n; i++) s += letters[Math.floor(Math.random() * letters.length)];
+    return s;
+  }
+  const y = 1900 + Math.floor(Math.random() * 121);
+  const m = 1 + Math.floor(Math.random() * 12);
+  const d = 1 + Math.floor(Math.random() * 28);
+  const hasTime = Math.random() < 0.5;
+  const timeStr = hasTime
+    ? String(Math.floor(Math.random() * 24)).padStart(2, '0') + ':' + String(Math.floor(Math.random() * 60)).padStart(2, '0')
+    : '';
+  return {
+    name: mk(2 + Math.floor(Math.random() * 8)),
+    mother: mk(2 + Math.floor(Math.random() * 8)),
+    dobStr: y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'),
+    timeStr: timeStr,
+    gender: Math.random() < 0.5 ? 'male' : 'female'
+  };
+}
+function runSelfTest() {
+  const results = [];
+  function t(name, pass, extra) {
+    results.push({ name: name, pass: !!pass, got: extra });
+  }
+  t('محمد = 92', abjadSum('محمد') === 92, abjadSum('محمد'));
+  t('علی = 110', abjadSum('علی') === 110, abjadSum('علی'));
+  t('فاطمہ = 135', abjadSum('فاطمہ') === 135, abjadSum('فاطمہ'));
+  t('احمد = 53', abjadSum('احمد') === 53, abjadSum('احمد'));
+  t('سیدہ آئمہ = 135', abjadSum('سیدہ آئمہ') === 135, abjadSum('سیدہ آئمہ'));
+  t('محمد root = 2', dr(abjadSum('محمد')) === 2, dr(abjadSum('محمد')));
+  t('علی root = 2', dr(abjadSum('علی')) === 2, dr(abjadSum('علی')));
+  t('فاطمہ root = 9', dr(abjadSum('فاطمہ')) === 9, dr(abjadSum('فاطمہ')));
+  t('احمد root = 8', dr(abjadSum('احمد')) === 8, dr(abjadSum('احمد')));
+  const pv = buildPerson({
+    name: 'احمد', mother: 'فاطمہ', dobStr: '1990-05-15',
+    timeStr: '', gender: 'male'
+  });
+  t('DOB 1990-05-15 Day Number = 6', pv.dayNumber === 6, pv.dayNumber);
+  t('DOB 1990-05-15 Life Path = 3', pv.lifePath === 3, pv.lifePath);
+  t('DOB 1990-05-15 Sun = Taurus', pv.sunSign === 1, pv.sunSign);
+  const sl = sunLongitude(julianDay(1992, 10, 13, 0));
+  t('Sun longitude 1992-10-13 00:00 UT ≈ 199.9', Math.abs(sl - 199.9) < 0.5, sl.toFixed(3));
+  const ml = moonLongitude(julianDay(1992, 4, 12, 0));
+  t('Moon longitude 1992-04-12 00:00 UT ≈ 133.2', Math.abs(ml - 133.2) < 0.5, ml.toFixed(3));
+  let symFails = 0;
+  for (let i = 0; i < 1000; i++) {
+    const A = buildPerson(randomPersonData());
+    const B = buildPerson(randomPersonData());
+    if (scorePair(A, B).total !== scorePair(B, A).total) symFails++;
+  }
+  t('scorePair symmetry over 1000 random pairs', symFails === 0, symFails + ' mismatches');
+  const scores = [];
+  for (let i = 0; i < 10000; i++) {
+    const A = buildPerson(randomPersonData());
+    const B = buildPerson(randomPersonData());
+    scores.push(scorePair(A, B).total);
+  }
+  scores.sort(function (a, b) { return a - b; });
+  function pct(p) { return scores[Math.min(scores.length - 1, Math.floor(scores.length * p / 100))]; }
+  const p5 = pct(5), p25 = pct(25), p50 = pct(50), p75 = pct(75), p95 = pct(95);
+  let failures = 0;
+  console.log('=== Abjad Harmony self-test ===');
+  results.forEach(function (r) {
+    if (!r.pass) failures++;
+    console.log((r.pass ? 'PASS' : 'FAIL') + ' — ' + r.name + (r.got !== undefined ? '  [got: ' + r.got + ']' : ''));
+  });
+  console.log('--- Distribution of 10,000 random pair scores ---');
+  console.log('p5=' + p5 + '  p25=' + p25 + '  p50=' + p50 + '  p75=' + p75 + '  p95=' + p95);
+  console.log('Use these to tune CONFIG.tiers (currently ' + CONFIG.tiers.join(' / ') + ').');
+  console.log(failures === 0 ? 'ALL TESTS PASSED' : failures + ' TEST(S) FAILED');
+  return { failures: failures, p5: p5, p25: p25, p50: p50, p75: p75, p95: p95 };
+}
+window.runSelfTest = runSelfTest;
+
+/* ============================== BOOT ==================================== */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+<script>try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')['catch'](function(){});});}catch(e){}</script></body>
+</html>

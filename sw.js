@@ -1,0 +1,21 @@
+/* Manzil Numa offline file. Online: always fetches the newest copy. Offline: uses the saved copy. */
+var CACHE = 'mn-e09159a1bd';
+var FILES = ["./", "index.html", "abjad-name.html", "compatibility.html", "best-date.html", "business-job.html", "asma-ul-husna.html", "nanha-chiragh.html", "waqt-nama.html", "icons/apple-touch-icon.png", "icons/favicon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "manifest.webmanifest"];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  var r = e.request;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  e.respondWith(fetch(r).then(function (res) {
+    if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, copy); }); }
+    return res;
+  }).catch(function () {
+    return caches.match(r, { ignoreSearch: true }).then(function (m) { return m || caches.match('index.html'); });
+  }));
+});
