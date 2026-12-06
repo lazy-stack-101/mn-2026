@@ -1,5 +1,5 @@
 /* Manzil Numa offline file. Online: always fetches the newest copy. Offline: uses the saved copy. */
-var CACHE = 'mn-55efffe75e', FONTS = 'mn-fonts-1';
+var CACHE = 'mn-72fb610164', FONTS = 'mn-fonts-1';
 var FILES = ["./", "index.html", "abjad-name.html", "compatibility.html", "best-date.html", "business-job.html", "asma-ul-husna.html", "quran-numbers.html", "nanha-chiragh.html", "waqt-nama.html", "icons/apple-touch-icon.png", "icons/favicon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "manifest.webmanifest"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
